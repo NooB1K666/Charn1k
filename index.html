@@ -6,6 +6,7 @@
   <title>MyChar: D&amp;D 5e — Лист персонажа, Конструктор и Трекер боёв</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/dist/umd/supabase.min.js"></script>
   <style>
     :root {
       --bg-app: #0f172a;
@@ -125,12 +126,9 @@
           <i data-lucide="settings" class="w-4 h-4"></i>
         </button>
       </nav>
-      <div class="flex items-center gap-1.5 shrink-0">
-        <button id="authNavBtn" onclick="openAuthModal()" class="elevated border px-2.5 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 whitespace-nowrap hover:border-[var(--accent)] transition">
-          <i data-lucide="user" class="w-3.5 h-3.5 accent-text"></i>
-          <span id="authNavLabel">Войти</span>
-        </button>
-      </div>
+      <button id="headerAuthBtn" onclick="openAuthModal()" class="px-2.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium flex items-center gap-1.5 whitespace-nowrap border elevated hover:opacity-90 transition shrink-0" title="Аккаунт и облачная синхронизация">
+        <i data-lucide="user" class="w-4 h-4"></i><span class="hidden sm:inline">Войти</span>
+      </button>
     </div>
   </header>
 
@@ -9040,7 +9038,7 @@ function computeDerived(char) {
         ]
       },
       diceRoom: { pool: { d4: 0, d6: 0, d8: 0, d10: 0, d12: 0, d20: 1, d100: 0 }, modifier: 0, advantageMode: 'none', autoCrit: false, history: [] },
-      settings: { theme: 'dark', fontScale: 100, compactMode: false, trackEncumbrance: true, negativeHpOnDeath: false, showMountsTab: true, showInitiativeTab: false },
+      settings: { theme: 'dark', fontScale: 100, compactMode: false, trackEncumbrance: true, negativeHpOnDeath: false, showMountsTab: true, showInitiativeTab: false, autoCloudSync: false },
       builder: {
         step: 1, mode: 'rules', name: '', alignment: 'Нейтрально-добрый',
         allowedCategories: ['base', 'settings', 'adventures', 'unearthed-arcana', 'third-party', 'homebrew'],
@@ -9063,267 +9061,7 @@ function computeDerived(char) {
       } catch (e) {}
       return JSON.parse(JSON.stringify(DEFAULT_STATE));
     }
-    let authState = { user: null, mode: 'local', syncing: false, lastSyncAt: null, serverAvailable: false };
-    let _syncTimer = null;
-
-    function getStateStorageKey(username) {
-      return username ? `mychar_dnd5e_user_${username.toLowerCase()}` : 'mychar_dnd5e_state_v3';
-    }
-    function saveState() {
-      try {
-        localStorage.setItem(getStateStorageKey(authState.user), JSON.stringify(state));
-      } catch (e) {}
-      if (authState.user && authState.serverAvailable) {
-        scheduleServerSync();
-      }
-    }
-    function scheduleServerSync() {
-      if (_syncTimer) clearTimeout(_syncTimer);
-      _syncTimer = setTimeout(() => { syncStateToServer(true); }, 600);
-    }
-    async function syncStateToServer(silent = false) {
-      if (!authState.user || !authState.serverAvailable) return false;
-      authState.syncing = true;
-      updateAuthNavUi();
-      try {
-        const res = await fetch('/api/state', {
-          method: 'PUT',
-          headers: { 'Content-Type': 'application/json' },
-          credentials: 'same-origin',
-          body: JSON.stringify({ state })
-        });
-        if (!res.ok) throw new Error('Sync failed');
-        authState.lastSyncAt = new Date().toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' });
-        if (!silent) showToast('Карточки сохранены на сервере ☁️', 'success');
-        return true;
-      } catch (e) {
-        if (!silent) showToast('Не удалось сохранить на сервер (сохранено локально)', 'error');
-        return false;
-      } finally {
-        authState.syncing = false;
-        updateAuthNavUi();
-      }
-    }
-    function updateAuthNavUi() {
-      const lbl = document.getElementById('authNavLabel');
-      const btn = document.getElementById('authNavBtn');
-      if (!lbl || !btn) return;
-      if (authState.user) {
-        lbl.textContent = authState.syncing ? `${authState.user} ↻` : `${authState.user}${authState.serverAvailable ? ' ☁️' : ''}`;
-        btn.classList.add('border-[var(--accent)]');
-      } else {
-        lbl.textContent = 'Войти';
-        btn.classList.remove('border-[var(--accent)]');
-      }
-    }
-    function applyLoadedUserState(parsed) {
-      if (parsed && typeof parsed === 'object') {
-        state = {
-          ...DEFAULT_STATE,
-          ...parsed,
-          settings: { ...DEFAULT_STATE.settings, ...(parsed.settings || {}) },
-          diceRoom: { ...DEFAULT_STATE.diceRoom, ...(parsed.diceRoom || {}) },
-          builder: { ...DEFAULT_STATE.builder, ...(parsed.builder || {}) },
-          combat: { ...DEFAULT_STATE.combat, ...(parsed.combat || {}) }
-        };
-      } else {
-        state = JSON.parse(JSON.stringify(DEFAULT_STATE));
-      }
-      render();
-    }
-    async function hashLocalPassword(password, salt) {
-      if (window.crypto && crypto.subtle) {
-        const enc = new TextEncoder().encode(salt + ':' + password);
-        const buf = await crypto.subtle.digest('SHA-256', enc);
-        return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
-      }
-      return btoa(unescape(encodeURIComponent(salt + ':' + password)));
-    }
-    async function initAuthAndSync() {
-      if (location.protocol === 'http:' || location.protocol === 'https:') {
-        try {
-          const res = await fetch('/api/me', { credentials: 'same-origin' });
-          if (res.status === 200) {
-            const data = await res.json();
-            authState.serverAvailable = true;
-            if (data.authenticated && data.username) {
-              authState.user = data.username;
-              authState.mode = 'server';
-              applyLoadedUserState(data.state);
-              updateAuthNavUi();
-              return;
-            }
-          } else if (res.status === 401) {
-            authState.serverAvailable = true;
-          }
-        } catch (e) {
-          authState.serverAvailable = false;
-        }
-      }
-      const localSess = localStorage.getItem('mychar_dnd5e_local_user');
-      if (localSess) {
-        authState.user = localSess;
-        authState.mode = 'local';
-        try {
-          const raw = localStorage.getItem(getStateStorageKey(localSess));
-          if (raw) applyLoadedUserState(JSON.parse(raw));
-        } catch (e) {}
-      }
-      updateAuthNavUi();
-    }
-    function openAuthModal(tab = 'login') {
-      if (authState.user) {
-        openModal(`
-          <div class="p-4 border-b border-[var(--border-color)] flex items-center justify-between">
-            <h3 class="font-bold text-lg">👤 Аккаунт: ${esc(authState.user)}</h3>
-            <button onclick="closeModal()"><i data-lucide="x" class="w-5 h-5"></i></button>
-          </div>
-          <div class="p-5 space-y-4 text-sm">
-            <div class="elevated border rounded-xl p-3.5 space-y-1 text-xs">
-              <div>Режим хранения: <strong>${authState.serverAvailable ? '☁️ На сайте (сервер)' : '💾 Локально в браузере (профиль)'}</strong></div>
-              <div>Карточек персонажей: <strong>${(state.characters || []).length}</strong></div>
-              ${authState.lastSyncAt ? `<div class="text-muted">Последняя синхронизация: ${esc(authState.lastSyncAt)}</div>` : ''}
-            </div>
-            <div class="flex flex-wrap gap-2">
-              ${authState.serverAvailable ? `<button onclick="syncStateToServer(false)" class="flex-1 accent-bg py-2.5 rounded-xl font-bold">☁️ Сохранить сейчас</button>` : ''}
-              <button onclick="logoutUser()" class="flex-1 bg-red-600/20 text-red-400 border border-red-500/40 py-2.5 rounded-xl font-bold">Выйти из аккаунта</button>
-            </div>
-          </div>
-        `);
-        return;
-      }
-      window._authModalTab = tab;
-      openModal(`
-        <div class="p-4 border-b border-[var(--border-color)] flex items-center justify-between">
-          <h3 class="font-bold text-lg">Вход и регистрация</h3>
-          <button onclick="closeModal()"><i data-lucide="x" class="w-5 h-5"></i></button>
-        </div>
-        <div class="p-5 space-y-4 text-xs">
-          <div class="grid grid-cols-2 gap-2">
-            <button id="authTabLogin" onclick="switchAuthTab('login')" class="py-2 rounded-xl font-bold border ${tab === 'login' ? 'accent-bg border-transparent' : 'surface text-muted'}">Вход</button>
-            <button id="authTabReg" onclick="switchAuthTab('register')" class="py-2 rounded-xl font-bold border ${tab === 'register' ? 'accent-bg border-transparent' : 'surface text-muted'}">Регистрация</button>
-          </div>
-          <div class="space-y-3">
-            <div>
-              <label class="block font-semibold mb-1 text-muted">Логин (минимум 2 символа)</label>
-              <input id="authUsernameInput" type="text" autocomplete="username" placeholder="Например: Gandalf" class="w-full surface border rounded-xl px-3.5 py-2.5 text-sm font-semibold" />
-            </div>
-            <div>
-              <label class="block font-semibold mb-1 text-muted">Пароль (минимум 4 символа)</label>
-              <input id="authPasswordInput" type="password" autocomplete="current-password" placeholder="••••" onkeydown="if(event.key==='Enter'){event.preventDefault();submitAuthForm();}" class="w-full surface border rounded-xl px-3.5 py-2.5 text-sm font-semibold" />
-            </div>
-            <label id="authMigrateWrap" class="${tab === 'register' ? 'flex' : 'hidden'} items-center gap-2 elevated border rounded-xl p-2.5 cursor-pointer">
-              <input id="authMigrateChk" type="checkbox" checked />
-              <span>Перенести текущих персонажей в новый аккаунт</span>
-            </label>
-          </div>
-          <div id="authErrorBox" class="hidden text-red-400 font-semibold bg-red-500/10 border border-red-500/30 rounded-xl p-2.5"></div>
-          <button onclick="submitAuthForm()" id="authSubmitBtn" class="w-full accent-bg py-2.5 rounded-xl text-sm font-bold">${tab === 'register' ? 'Зарегистрироваться' : 'Войти'}</button>
-          <div class="text-[11px] text-muted text-center">У каждого пользователя свои карточки персонажей, которые хранятся ${authState.serverAvailable ? 'на сайте (на сервере)' : 'в отдельном профиле'}.</div>
-        </div>
-      `);
-    }
-    function switchAuthTab(tab) {
-      window._authModalTab = tab;
-      const bL = document.getElementById('authTabLogin');
-      const bR = document.getElementById('authTabReg');
-      const mig = document.getElementById('authMigrateWrap');
-      const sub = document.getElementById('authSubmitBtn');
-      if (bL) bL.className = `py-2 rounded-xl font-bold border ${tab === 'login' ? 'accent-bg border-transparent' : 'surface text-muted'}`;
-      if (bR) bR.className = `py-2 rounded-xl font-bold border ${tab === 'register' ? 'accent-bg border-transparent' : 'surface text-muted'}`;
-      if (mig) { mig.classList.toggle('hidden', tab !== 'register'); mig.classList.toggle('flex', tab === 'register'); }
-      if (sub) sub.textContent = tab === 'register' ? 'Зарегистрироваться' : 'Войти';
-    }
-    async function submitAuthForm() {
-      const tab = window._authModalTab || 'login';
-      const username = (document.getElementById('authUsernameInput')?.value || '').trim();
-      const password = document.getElementById('authPasswordInput')?.value || '';
-      const migrate = Boolean(document.getElementById('authMigrateChk')?.checked);
-      const errEl = document.getElementById('authErrorBox');
-      const showErr = (msg) => { if (errEl) { errEl.textContent = msg; errEl.classList.remove('hidden'); } };
-
-      if (username.length < 2) { showErr('Логин должен быть не короче 2 символов.'); return; }
-      if (password.length < 4) { showErr('Пароль должен быть не короче 4 символов.'); return; }
-
-      if (authState.serverAvailable) {
-        try {
-          const endpoint = tab === 'register' ? '/api/register' : '/api/login';
-          const payload = tab === 'register'
-            ? { username, password, initialState: migrate ? state : JSON.parse(JSON.stringify(DEFAULT_STATE)) }
-            : { username, password };
-          const res = await fetch(endpoint, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            credentials: 'same-origin',
-            body: JSON.stringify(payload)
-          });
-          const data = await res.json();
-          if (!res.ok) { showErr(data.error || 'Ошибка авторизации'); return; }
-          authState.user = data.username;
-          authState.mode = 'server';
-          applyLoadedUserState(data.state);
-          updateAuthNavUi();
-          closeModal();
-          showToast(tab === 'register' ? `Аккаунт «${data.username}» создан!` : `Добро пожаловать, ${data.username}!`, 'success');
-          return;
-        } catch (e) {
-          showErr('Ошибка соединения с сервером.');
-          return;
-        }
-      }
-
-      // Local fallback when opened without backend
-      let users = {};
-      try { users = JSON.parse(localStorage.getItem('mychar_dnd5e_users_v1') || '{}'); } catch (e) {}
-      const key = username.toLowerCase();
-      if (tab === 'register') {
-        if (users[key]) { showErr('Такой логин уже занят.'); return; }
-        const salt = Math.random().toString(36).slice(2);
-        const hash = await hashLocalPassword(password, salt);
-        users[key] = { username, salt, hash };
-        localStorage.setItem('mychar_dnd5e_users_v1', JSON.stringify(users));
-        const initSt = migrate ? state : JSON.parse(JSON.stringify(DEFAULT_STATE));
-        localStorage.setItem(getStateStorageKey(username), JSON.stringify(initSt));
-        localStorage.setItem('mychar_dnd5e_local_user', username);
-        authState.user = username;
-        authState.mode = 'local';
-        applyLoadedUserState(initSt);
-        updateAuthNavUi();
-        closeModal();
-        showToast(`Локальный профиль «${username}» создан!`, 'success');
-      } else {
-        const rec = users[key];
-        if (!rec) { showErr('Пользователь не найден.'); return; }
-        const hash = await hashLocalPassword(password, rec.salt);
-        if (hash !== rec.hash) { showErr('Неверный пароль.'); return; }
-        localStorage.setItem('mychar_dnd5e_local_user', rec.username);
-        authState.user = rec.username;
-        authState.mode = 'local';
-        const raw = localStorage.getItem(getStateStorageKey(rec.username));
-        applyLoadedUserState(raw ? JSON.parse(raw) : JSON.parse(JSON.stringify(DEFAULT_STATE)));
-        updateAuthNavUi();
-        closeModal();
-        showToast(`Добро пожаловать, ${rec.username}!`, 'success');
-      }
-    }
-    async function logoutUser() {
-      if (authState.serverAvailable) {
-        try { await fetch('/api/logout', { method: 'POST', credentials: 'same-origin' }); } catch (e) {}
-      }
-      localStorage.removeItem('mychar_dnd5e_local_user');
-      authState.user = null;
-      authState.mode = 'local';
-      authState.lastSyncAt = null;
-      try {
-        const guestRaw = localStorage.getItem('mychar_dnd5e_state_v3');
-        applyLoadedUserState(guestRaw ? JSON.parse(guestRaw) : JSON.parse(JSON.stringify(DEFAULT_STATE)));
-      } catch (e) {
-        applyLoadedUserState(JSON.parse(JSON.stringify(DEFAULT_STATE)));
-      }
-      updateAuthNavUi();
-      closeModal();
-      showToast('Вы вышли из аккаунта', 'info');
-    }
+    function saveState() { try { localStorage.setItem('mychar_dnd5e_state_v3', JSON.stringify(state)); } catch (e) {} if (typeof scheduleAutoCloudSync === 'function') scheduleAutoCloudSync(); }
     function applyThemeAndScale() {
       document.documentElement.setAttribute('data-theme', state.settings.theme || 'dark');
       document.documentElement.style.fontSize = `${state.settings.fontScale || 100}%`;
@@ -9346,6 +9084,7 @@ function computeDerived(char) {
       clearRollAnimations();
       const root = document.getElementById('modalRoot'); const box = document.getElementById('modalBox');
       box.innerHTML = html; root.classList.remove('hidden'); root.classList.add('flex');
+      if (typeof renderHeaderAuthBtn === 'function') renderHeaderAuthBtn();
       if (window.lucide) lucide.createIcons();
     }
     function closeModal() {
@@ -15381,7 +15120,7 @@ function computeDerived(char) {
 
     function renderSettings() {
       const s = state.settings;
-      return `<div class="max-w-3xl mx-auto space-y-5"><h1 class="text-2xl font-bold">Настройки и бэкап</h1><div class="card border rounded-2xl p-5 space-y-4"><h2 class="font-bold text-base">Тема оформления</h2><div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">${[{ id: 'dark', l: 'Тёмная' }, { id: 'light', l: 'Светлая' }, { id: 'parchment', l: 'Пергамент' }, { id: 'dungeon', l: 'Подземелье' }].map(t => `<button onclick="state.settings.theme='${t.id}';render()" class="p-3 rounded-xl border text-sm font-semibold ${s.theme === t.id ? 'accent-bg border-transparent' : 'elevated'}">${t.l}</button>`).join('')}</div><div><div class="flex justify-between text-xs mb-1"><span>Масштаб шрифта</span><span>${s.fontScale}%</span></div><input type="range" min="70" max="120" step="5" value="${s.fontScale}" oninput="state.settings.fontScale=Number(this.value);render()" class="w-full accent-[var(--accent)]" /></div></div><div class="card border rounded-2xl p-5 space-y-3"><h2 class="font-bold text-base">Правила и модули</h2>${[{ k: 'compactMode', l: 'Компактный режим' }, { k: 'trackEncumbrance', l: 'Учёт веса (СИЛ × 15 фнт)' }, { k: 'negativeHpOnDeath', l: 'Минус ХП при смерти' }, { k: 'showMountsTab', l: 'Вкладка «Скакуны»' }, { k: 'showInitiativeTab', l: 'Вкладка «Инициатива»' }].map(o => `<label class="elevated border rounded-xl p-3 flex items-center justify-between cursor-pointer text-sm"><span>${o.l}</span><input type="checkbox" ${s[o.k] ? 'checked' : ''} onchange="state.settings['${o.k}']=this.checked;render()" /></label>`).join('')}</div><div class="card border rounded-2xl p-5 flex flex-wrap gap-3"><button onclick="downloadJson('mychar_backup.json', state)" class="accent-bg px-4 py-2 rounded-xl text-sm font-semibold">Скачать бэкап JSON</button><button onclick="state=JSON.parse(JSON.stringify(DEFAULT_STATE));render()" class="bg-red-600/20 text-red-400 border border-red-500/30 px-4 py-2 rounded-xl text-sm font-semibold">Сбросить данные</button></div></div>`;
+      return `<div class="max-w-3xl mx-auto space-y-5"><h1 class="text-2xl font-bold">Настройки и бэкап</h1>${renderAuthSettingsCard()}<div class="card border rounded-2xl p-5 space-y-4"><h2 class="font-bold text-base">Тема оформления</h2><div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">${[{ id: 'dark', l: 'Тёмная' }, { id: 'light', l: 'Светлая' }, { id: 'parchment', l: 'Пергамент' }, { id: 'dungeon', l: 'Подземелье' }].map(t => `<button onclick="state.settings.theme='${t.id}';render()" class="p-3 rounded-xl border text-sm font-semibold ${s.theme === t.id ? 'accent-bg border-transparent' : 'elevated'}">${t.l}</button>`).join('')}</div><div><div class="flex justify-between text-xs mb-1"><span>Масштаб шрифта</span><span>${s.fontScale}%</span></div><input type="range" min="70" max="120" step="5" value="${s.fontScale}" oninput="state.settings.fontScale=Number(this.value);render()" class="w-full accent-[var(--accent)]" /></div></div><div class="card border rounded-2xl p-5 space-y-3"><h2 class="font-bold text-base">Правила и модули</h2>${[{ k: 'compactMode', l: 'Компактный режим' }, { k: 'trackEncumbrance', l: 'Учёт веса (СИЛ × 15 фнт)' }, { k: 'negativeHpOnDeath', l: 'Минус ХП при смерти' }, { k: 'showMountsTab', l: 'Вкладка «Скакуны»' }, { k: 'showInitiativeTab', l: 'Вкладка «Инициатива»' }].map(o => `<label class="elevated border rounded-xl p-3 flex items-center justify-between cursor-pointer text-sm"><span>${o.l}</span><input type="checkbox" ${s[o.k] ? 'checked' : ''} onchange="state.settings['${o.k}']=this.checked;render()" /></label>`).join('')}</div><div class="card border rounded-2xl p-5 flex flex-wrap gap-3"><button onclick="downloadJson('mychar_backup.json', state)" class="accent-bg px-4 py-2 rounded-xl text-sm font-semibold">Скачать бэкап JSON</button><button onclick="state=JSON.parse(JSON.stringify(DEFAULT_STATE));render()" class="bg-red-600/20 text-red-400 border border-red-500/30 px-4 py-2 rounded-xl text-sm font-semibold">Сбросить данные</button></div></div>`;
     }
 
 
@@ -15433,11 +15172,374 @@ function computeDerived(char) {
       state.shopCart = []; closeModal(); showToast('Покупка из корзины оплачена!', 'success'); render();
     }
 
+    // =========================================================================
+    // SUPABASE AUTHENTICATION & CLOUD SYNC (ПУНКТ 4)
+    // =========================================================================
+    const SUPABASE_URL = 'https://ocrgxneaumuttcxqkahj.supabase.co';
+    const SUPABASE_KEY = 'sb_publishable_PO5cQS6xgdko5fXUasv4_Q_qF4FXPa4';
+    const SUPABASE_SYNC_SQL = `CREATE TABLE IF NOT EXISTS public.mychar_states (
+  user_id uuid PRIMARY KEY REFERENCES auth.users(id) ON DELETE CASCADE,
+  state_json jsonb NOT NULL,
+  updated_at timestamptz NOT NULL DEFAULT now()
+);
+ALTER TABLE public.mychar_states ENABLE ROW LEVEL SECURITY;
+CREATE POLICY "Users manage own state" ON public.mychar_states
+  FOR ALL USING (auth.uid() = user_id) WITH CHECK (auth.uid() = user_id);`;
+
+    let authState = {
+      client: null,
+      user: null,
+      session: null,
+      loading: false,
+      syncing: false,
+      lastSyncAt: null,
+      lastError: '',
+      infoMessage: '',
+      tableMissing: false,
+      modalTab: 'login'
+    };
+    let autoSyncTimer = null;
+
+    function translateSupabaseError(err) {
+      const msg = String(err?.message || err || 'Неизвестная ошибка');
+      if (/invalid login credentials/i.test(msg)) return 'Неверный email или пароль';
+      if (/email not confirmed/i.test(msg)) return 'Email ещё не подтверждён. Проверьте почту и перейдите по ссылке из письма.';
+      if (/user already registered/i.test(msg)) return 'Пользователь с таким email уже зарегистрирован';
+      if (/password should be at least/i.test(msg)) return 'Пароль должен содержать минимум 6 символов';
+      if (/unable to validate email/i.test(msg)) return 'Введите корректный email-адрес';
+      if (/rate limit|too many requests/i.test(msg)) return 'Слишком много попыток. Подождите немного и попробуйте снова.';
+      if (/failed to fetch|networkerror/i.test(msg)) return 'Нет соединения с сервером Supabase';
+      return msg;
+    }
+
+    async function initSupabaseAuth() {
+      try {
+        if (!window.supabase || typeof window.supabase.createClient !== 'function') {
+          authState.lastError = 'Клиент Supabase не загружен (работает локальное сохранение)';
+          renderHeaderAuthBtn();
+          return;
+        }
+        authState.client = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+        const { data, error } = await authState.client.auth.getSession();
+        if (error) {
+          authState.lastError = translateSupabaseError(error);
+        } else {
+          authState.session = data?.session || null;
+          authState.user = data?.session?.user || null;
+        }
+        authState.client.auth.onAuthStateChange((_event, session) => {
+          authState.session = session || null;
+          authState.user = session?.user || null;
+          renderHeaderAuthBtn();
+          if (state.activeRoute === 'settings') render();
+        });
+      } catch (e) {
+        authState.lastError = translateSupabaseError(e);
+      }
+      renderHeaderAuthBtn();
+      if (state.activeRoute === 'settings') render();
+    }
+
+    function getUserDisplayName(user) {
+      if (!user) return '';
+      return user.user_metadata?.display_name || (user.email ? user.email.split('@')[0] : 'Игрок');
+    }
+
+    function renderHeaderAuthBtn() {
+      const btn = document.getElementById('headerAuthBtn');
+      if (!btn) return;
+      if (authState.user) {
+        const name = esc(getUserDisplayName(authState.user));
+        btn.className = 'px-2.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium flex items-center gap-1.5 whitespace-nowrap border border-emerald-500/40 bg-emerald-500/10 text-emerald-400 hover:bg-emerald-500/20 transition shrink-0';
+        btn.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-400"></span><i data-lucide="user-check" class="w-4 h-4"></i><span class="hidden sm:inline max-w-[110px] truncate">${name}</span>`;
+        btn.title = `Аккаунт: ${authState.user.email || name}`;
+      } else {
+        btn.className = 'px-2.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium flex items-center gap-1.5 whitespace-nowrap border elevated hover:opacity-90 transition shrink-0';
+        btn.innerHTML = `<i data-lucide="log-in" class="w-4 h-4 accent-text"></i><span class="hidden sm:inline">Войти</span>`;
+        btn.title = 'Вход и регистрация (Supabase)';
+      }
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function renderAuthFormHtml(prefix = 'inline') {
+      const tab = authState.modalTab || 'login';
+      const errBox = authState.lastError ? `<div class="rounded-xl border border-red-500/40 bg-red-500/10 text-red-400 px-3 py-2 text-xs">${esc(authState.lastError)}</div>` : '';
+      const infoBox = authState.infoMessage ? `<div class="rounded-xl border border-emerald-500/40 bg-emerald-500/10 text-emerald-400 px-3 py-2 text-xs">${esc(authState.infoMessage)}</div>` : '';
+      return `
+        <div class="space-y-3">
+          <div class="flex gap-1.5 p-1 rounded-xl surface border">
+            <button type="button" onclick="switchAuthTab('login','${prefix}')" class="flex-1 py-1.5 rounded-lg text-xs font-semibold transition ${tab === 'login' ? 'accent-bg' : 'text-muted hover:opacity-80'}">Вход</button>
+            <button type="button" onclick="switchAuthTab('register','${prefix}')" class="flex-1 py-1.5 rounded-lg text-xs font-semibold transition ${tab === 'register' ? 'accent-bg' : 'text-muted hover:opacity-80'}">Регистрация</button>
+            <button type="button" onclick="switchAuthTab('reset','${prefix}')" class="flex-1 py-1.5 rounded-lg text-xs font-semibold transition ${tab === 'reset' ? 'accent-bg' : 'text-muted hover:opacity-80'}">Сброс</button>
+          </div>
+          ${errBox}${infoBox}
+          <form onsubmit="event.preventDefault(); submitAuthForm('${prefix}');" class="space-y-3">
+            ${tab === 'register' ? `<div><label class="block text-xs text-muted mb-1">Имя игрока / никнейм</label><input id="${prefix}_authName" type="text" placeholder="Например, Лира" class="w-full surface border rounded-xl px-3 py-2 text-sm" /></div>` : ''}
+            <div><label class="block text-xs text-muted mb-1">Email</label><input id="${prefix}_authEmail" type="email" required placeholder="player@example.com" class="w-full surface border rounded-xl px-3 py-2 text-sm" /></div>
+            ${tab !== 'reset' ? `<div><label class="block text-xs text-muted mb-1">Пароль ${tab === 'register' ? '(минимум 6 символов)' : ''}</label><input id="${prefix}_authPass" type="password" required minlength="6" placeholder="••••••" class="w-full surface border rounded-xl px-3 py-2 text-sm" /></div>` : ''}
+            ${tab === 'register' ? `<div><label class="block text-xs text-muted mb-1">Повторите пароль</label><input id="${prefix}_authPass2" type="password" required minlength="6" placeholder="••••••" class="w-full surface border rounded-xl px-3 py-2 text-sm" /></div>` : ''}
+            <button type="submit" ${authState.loading ? 'disabled' : ''} class="w-full accent-bg py-2.5 rounded-xl text-sm font-bold disabled:opacity-50 flex items-center justify-center gap-2">
+              <i data-lucide="${tab === 'login' ? 'log-in' : tab === 'register' ? 'user-plus' : 'mail'}" class="w-4 h-4"></i>
+              <span>${authState.loading ? 'Подождите...' : tab === 'login' ? 'Войти' : tab === 'register' ? 'Зарегистрироваться' : 'Отправить письмо для сброса'}</span>
+            </button>
+          </form>
+        </div>`;
+    }
+
+    function renderSignedInAccountHtml() {
+      const u = authState.user;
+      const syncTime = authState.lastSyncAt ? new Date(authState.lastSyncAt).toLocaleTimeString('ru-RU') : 'ещё не выполнялась';
+      return `
+        <div class="space-y-3">
+          <div class="elevated border rounded-xl p-3.5 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-10 h-10 rounded-full accent-bg flex items-center justify-center font-bold text-base shrink-0">${esc(getUserDisplayName(u).slice(0, 1).toUpperCase())}</div>
+              <div class="min-w-0">
+                <div class="font-bold text-sm truncate">${esc(getUserDisplayName(u))}</div>
+                <div class="text-xs text-muted truncate">${esc(u.email || '')}</div>
+              </div>
+            </div>
+            <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">В сети</span>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="saveToCloud()" ${authState.syncing ? 'disabled' : ''} class="accent-bg px-3.5 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 disabled:opacity-50"><i data-lucide="cloud-upload" class="w-4 h-4"></i><span>${authState.syncing ? 'Синхронизация...' : 'Сохранить в облако'}</span></button>
+            <button type="button" onclick="loadFromCloud()" ${authState.syncing ? 'disabled' : ''} class="elevated border px-3.5 py-2 rounded-xl text-xs font-semibold flex items-center gap-1.5 disabled:opacity-50"><i data-lucide="cloud-download" class="w-4 h-4"></i><span>Загрузить из облака</span></button>
+            <button type="button" onclick="handleSupabaseLogout()" class="bg-red-600/15 text-red-400 border border-red-500/30 px-3.5 py-2 rounded-xl text-xs font-semibold flex items-center gap-1.5 ml-auto"><i data-lucide="log-out" class="w-4 h-4"></i><span>Выйти</span></button>
+          </div>
+          <label class="elevated border rounded-xl p-3 flex items-center justify-between cursor-pointer text-xs">
+            <span>Автоматически сохранять изменения в облако</span>
+            <input type="checkbox" ${state.settings.autoCloudSync ? 'checked' : ''} onchange="state.settings.autoCloudSync=this.checked;saveState();" />
+          </label>
+          <div class="text-[11px] text-muted">Последняя синхронизация: ${esc(syncTime)}</div>
+          ${authState.tableMissing ? `
+            <div class="rounded-xl border border-amber-500/40 bg-amber-500/10 p-3 space-y-2 text-xs">
+              <div class="font-bold text-amber-400">Требуется таблица mychar_states в Supabase</div>
+              <div class="text-muted">Выполните этот SQL-запрос в Supabase SQL Editor, чтобы включить облачное сохранение персонажей:</div>
+              <pre class="surface border rounded-lg p-2 text-[10px] overflow-x-auto select-all">${esc(SUPABASE_SYNC_SQL)}</pre>
+              <button type="button" onclick="copySupabaseSql()" class="accent-bg px-3 py-1.5 rounded-lg text-xs font-semibold">Скопировать SQL</button>
+            </div>` : ''}
+        </div>`;
+    }
+
+    function renderAuthSettingsCard() {
+      return `
+        <div class="card border rounded-2xl p-5 space-y-4">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h2 class="font-bold text-base flex items-center gap-2"><i data-lucide="shield-check" class="w-4 h-4 accent-text"></i><span>Аккаунт и облачная синхронизация</span></h2>
+              <p class="text-xs text-muted">Регистрация, вход и синхронизация листов персонажей через Supabase</p>
+            </div>
+          </div>
+          ${authState.user ? renderSignedInAccountHtml() : renderAuthFormHtml('settings')}
+        </div>`;
+    }
+
+    function switchAuthTab(tab, prefix) {
+      authState.modalTab = tab;
+      authState.lastError = '';
+      authState.infoMessage = '';
+      if (prefix === 'modal') openAuthModal(tab);
+      else render();
+    }
+
+    function openAuthModal(tab) {
+      if (tab) authState.modalTab = tab;
+      openModal(`
+        <div class="p-4 border-b border-[var(--border-color)] flex justify-between items-center">
+          <h3 class="font-bold text-lg flex items-center gap-2"><i data-lucide="user-circle" class="w-5 h-5 accent-text"></i><span>${authState.user ? 'Профиль игрока' : 'Вход и регистрация'}</span></h3>
+          <button onclick="closeModal()"><i data-lucide="x" class="w-5 h-5"></i></button>
+        </div>
+        <div class="p-5 overflow-y-auto">${authState.user ? renderSignedInAccountHtml() : renderAuthFormHtml('modal')}</div>
+      `);
+    }
+
+    async function submitAuthForm(prefix) {
+      if (!authState.client) {
+        authState.lastError = 'Клиент Supabase не инициализирован';
+        if (prefix === 'modal') openAuthModal(); else render();
+        return;
+      }
+      const tab = authState.modalTab || 'login';
+      const email = (document.getElementById(`${prefix}_authEmail`)?.value || '').trim();
+      const password = document.getElementById(`${prefix}_authPass`)?.value || '';
+      const password2 = document.getElementById(`${prefix}_authPass2`)?.value || '';
+      const displayName = (document.getElementById(`${prefix}_authName`)?.value || '').trim();
+
+      authState.lastError = '';
+      authState.infoMessage = '';
+
+      if (!email) {
+        authState.lastError = 'Введите email';
+        if (prefix === 'modal') openAuthModal(); else render();
+        return;
+      }
+      if (tab === 'register' && password !== password2) {
+        authState.lastError = 'Пароли не совпадают';
+        if (prefix === 'modal') openAuthModal(); else render();
+        return;
+      }
+
+      authState.loading = true;
+      if (prefix === 'modal') openAuthModal(); else render();
+
+      try {
+        if (tab === 'login') {
+          const { data, error } = await authState.client.auth.signInWithPassword({ email, password });
+          if (error) throw error;
+          authState.session = data.session;
+          authState.user = data.user;
+          showToast(`Добро пожаловать, ${getUserDisplayName(data.user)}!`, 'success');
+          if (prefix === 'modal') closeModal();
+        } else if (tab === 'register') {
+          const { data, error } = await authState.client.auth.signUp({
+            email,
+            password,
+            options: { data: { display_name: displayName || email.split('@')[0] } }
+          });
+          if (error) throw error;
+          if (data.session) {
+            authState.session = data.session;
+            authState.user = data.user;
+            showToast('Регистрация завершена! Вы вошли в систему.', 'success');
+            if (prefix === 'modal') closeModal();
+          } else {
+            authState.infoMessage = `Аккаунт создан! Проверьте почту ${email} и подтвердите регистрацию по ссылке.`;
+            showToast('Проверьте почту для подтверждения регистрации', 'info');
+          }
+        } else if (tab === 'reset') {
+          const { error } = await authState.client.auth.resetPasswordForEmail(email);
+          if (error) throw error;
+          authState.infoMessage = `Письмо со ссылкой для сброса пароля отправлено на ${email}.`;
+          showToast('Письмо для сброса пароля отправлено', 'success');
+        }
+      } catch (e) {
+        authState.lastError = translateSupabaseError(e);
+        showToast(authState.lastError, 'error');
+      } finally {
+        authState.loading = false;
+        renderHeaderAuthBtn();
+        if (prefix === 'modal' && !authState.user && document.getElementById('modalRoot') && !document.getElementById('modalRoot').classList.contains('hidden')) {
+          openAuthModal();
+        } else {
+          render();
+        }
+      }
+    }
+
+    async function handleSupabaseLogout() {
+      if (!authState.client) return;
+      try {
+        await authState.client.auth.signOut();
+        authState.user = null;
+        authState.session = null;
+        authState.tableMissing = false;
+        showToast('Вы вышли из аккаунта', 'info');
+        closeModal();
+        render();
+      } catch (e) {
+        showToast(translateSupabaseError(e), 'error');
+      }
+    }
+
+    async function saveToCloud(silent = false) {
+      if (!authState.client || !authState.user) {
+        if (!silent) showToast('Сначала войдите в аккаунт', 'error');
+        return;
+      }
+      authState.syncing = true;
+      if (!silent && state.activeRoute === 'settings') render();
+      try {
+        const nowIso = new Date().toISOString();
+        const { error } = await authState.client
+          .from('mychar_states')
+          .upsert({ user_id: authState.user.id, state_json: state, updated_at: nowIso }, { onConflict: 'user_id' });
+        if (error) {
+          if (error.code === '42P01' || error.code === 'PGRST205' || /mychar_states|schema cache|does not exist/i.test(error.message || '')) {
+            authState.tableMissing = true;
+            if (!silent) showToast('Создайте таблицу mychar_states в Supabase (SQL в настройках)', 'error');
+            return;
+          }
+          throw error;
+        }
+        authState.tableMissing = false;
+        authState.lastSyncAt = nowIso;
+        if (!silent) showToast('Персонажи и настройки сохранены в облако!', 'success');
+      } catch (e) {
+        if (!silent) showToast(translateSupabaseError(e), 'error');
+      } finally {
+        authState.syncing = false;
+        if (state.activeRoute === 'settings') render();
+      }
+    }
+
+    async function loadFromCloud() {
+      if (!authState.client || !authState.user) {
+        showToast('Сначала войдите в аккаунт', 'error');
+        return;
+      }
+      authState.syncing = true;
+      if (state.activeRoute === 'settings') render();
+      try {
+        const { data, error } = await authState.client
+          .from('mychar_states')
+          .select('state_json, updated_at')
+          .eq('user_id', authState.user.id)
+          .maybeSingle();
+        if (error) {
+          if (error.code === '42P01' || error.code === 'PGRST205' || /mychar_states|schema cache|does not exist/i.test(error.message || '')) {
+            authState.tableMissing = true;
+            showToast('Создайте таблицу mychar_states в Supabase (SQL в настройках)', 'error');
+            return;
+          }
+          throw error;
+        }
+        if (!data || !data.state_json) {
+          showToast('В облаке пока нет сохранённых данных', 'info');
+          return;
+        }
+        const parsed = data.state_json;
+        state = {
+          ...DEFAULT_STATE,
+          ...parsed,
+          settings: { ...DEFAULT_STATE.settings, ...(parsed.settings || {}) },
+          diceRoom: { ...DEFAULT_STATE.diceRoom, ...(parsed.diceRoom || {}) },
+          builder: { ...DEFAULT_STATE.builder, ...(parsed.builder || {}) },
+          combat: { ...DEFAULT_STATE.combat, ...(parsed.combat || {}) }
+        };
+        authState.tableMissing = false;
+        authState.lastSyncAt = data.updated_at || new Date().toISOString();
+        try { localStorage.setItem('mychar_dnd5e_state_v3', JSON.stringify(state)); } catch (e) {}
+        showToast('Данные загружены из облака!', 'success');
+        closeModal();
+        render();
+      } catch (e) {
+        showToast(translateSupabaseError(e), 'error');
+      } finally {
+        authState.syncing = false;
+        if (state.activeRoute === 'settings') render();
+      }
+    }
+
+    function scheduleAutoCloudSync() {
+      if (!state?.settings?.autoCloudSync || !authState?.user || !authState?.client || authState.tableMissing) return;
+      clearTimeout(autoSyncTimer);
+      autoSyncTimer = setTimeout(() => { saveToCloud(true); }, 2500);
+    }
+
+    async function copySupabaseSql() {
+      try {
+        await navigator.clipboard.writeText(SUPABASE_SYNC_SQL);
+        showToast('SQL-запрос скопирован в буфер обмена', 'success');
+      } catch (e) {
+        showToast('Выделите и скопируйте SQL вручную', 'info');
+      }
+    }
+
     render();
     initRichClassesPayload();
     initRichRacesPayload();
     initRichBestiaryPayload();
-    initAuthAndSync();
+    initSupabaseAuth();
   </script>
 </body>
 </html>
