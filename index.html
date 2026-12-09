@@ -10115,6 +10115,7 @@ function computeDerived(char) {
         attunedItems: [], summonedCreatures: [], mounts: [], conditions: [], customConditions: [], exhaustion: 0, deathSaves: { successes: 0, failures: 0 }, stabilized: false, arcaneRecoveryUsed: false,
         notesSections: [{ id: 'n1', title: 'Заметки', category: 'Заметки', content: '' }]
       };
+      syncCharacterSpellSlots(newChar);
       state.characters.unshift(newChar); state.activeCharacterId = newChar.id; state.activeRoute = 'sheet'; state.activeSheetTab = 'stats'; render();
     }
 
@@ -11818,7 +11819,7 @@ function computeDerived(char) {
         const sub = (c.subclass || '').toLowerCase();
 
         // Подкласс / Архетип
-        if (c.level >= cls.subclassLevel && cls.subclasses?.length) {
+        if (c.level >= cls.subclassLevel && cls.subclasses?.length && !c.subclass) {
           items.push({ id: `sub-${cls.id}`, title: `Подкласс / Архетип (${cls.shortName}, ${cls.subclassLevel} ур.)`, options: cls.subclasses, chosen: c.subclass || sel[`sub-${cls.id}`] || '', isSubclass: cls.id });
         }
 
@@ -11908,14 +11909,24 @@ function computeDerived(char) {
     function saveSelectableFeature(featId, isSubclass, grantTool = false) {
       const c = getActiveChar(); const val = document.getElementById(`selFeat_${featId}`)?.value;
       if (!val) return;
-      c.selectedFeatures = c.selectedFeatures || {}; c.selectedFeatures[featId] = val;
-      if (isSubclass) { const cl = c.classes.find(x => x.classId === isSubclass); if (cl) cl.subclass = val; }
+      c.selectedFeatures = c.selectedFeatures || {};
+      // Подкласс после первого выбора фиксируется и не может быть заменён.
+      if (isSubclass) {
+        const cl = c.classes.find(x => x.classId === isSubclass);
+        if (cl?.subclass) {
+          showToast('Подкласс уже выбран и не может быть изменён.', 'error');
+          return;
+        }
+        if (cl) cl.subclass = val;
+      }
+      c.selectedFeatures[featId] = val;
       if (grantTool) {
         c.proficiencies = c.proficiencies || {};
         c.proficiencies.tools = c.proficiencies.tools || [];
         if (!c.proficiencies.tools.includes(val)) c.proficiencies.tools.push(val);
       }
-      showToast(`Сохранено: ${val}`, 'success'); render();
+      applySelectedExpertise(c, featId, val);
+      showToast(`Сохранено и применено: ${val}`, 'success'); render();
     }
     function renderSheetBonuses(char, d) {
       const race = getRace(char); const bg = char.backgroundId === 'custom' ? char.customBackground : getBackground(char); const acc = state.bonusAccordions;
@@ -13498,6 +13509,56 @@ function computeDerived(char) {
       openModal(`<div class="p-5 space-y-3"><h3 class="font-bold text-lg text-emerald-400">Результат длинного отдыха</h3><ul class="text-sm space-y-1 list-disc list-inside"><li>Здоровье полностью восстановлено (${c.hp.max}/${c.hp.max})</li><li>Все ячейки заклинаний и ресурсы восстановлены</li><li>Напоминание: проверьте список подготовленных заклинаний!</li></ul><div class="flex justify-end pt-2"><button onclick="closeModal();render()" class="accent-bg px-4 py-2 rounded-xl text-sm font-semibold">Отлично</button></div></div>`);
     }
 
+
+    // D&D 5e (2014): таблица ячеек мультиклассового заклинателя.
+    function getMulticlassSpellSlotTotals(char) {
+      const table = {
+        1:[2],2:[3],3:[4,2],4:[4,3],5:[4,3,2],6:[4,3,3],7:[4,3,3,1],
+        8:[4,3,3,2],9:[4,3,3,3,1],10:[4,3,3,3,2],11:[4,3,3,3,2,1],
+        12:[4,3,3,3,2,1],13:[4,3,3,3,2,1,1],14:[4,3,3,3,2,1,1],
+        15:[4,3,3,3,2,1,1,1],16:[4,3,3,3,2,1,1,1],17:[4,3,3,3,2,1,1,1,1],
+        18:[4,3,3,3,3,1,1,1,1],19:[4,3,3,3,3,2,1,1,1],20:[4,3,3,3,3,2,2,1,1]
+      };
+      let casterLevel = 0;
+      (char.classes || []).forEach(entry => {
+        const id = String(entry.classId || '').toLowerCase();
+        const level = Math.max(0, Number(entry.level || 0));
+        if (['bard','cleric','druid','sorcerer','wizard'].includes(id)) casterLevel += level;
+        else if (['paladin','ranger'].includes(id)) casterLevel += Math.floor(level / 2);
+        else if (id === 'artificer') casterLevel += Math.ceil(level / 2);
+        else if (id === 'fighter' && /эк.*рыц|eldritch knight/i.test(entry.subclass || '')) casterLevel += Math.floor(level / 3);
+        else if (id === 'rogue' && /arcane trickster|мистический ловкач/i.test(entry.subclass || '')) casterLevel += Math.floor(level / 3);
+      });
+      return table[Math.min(20, casterLevel)] || [];
+    }
+    function syncCharacterSpellSlots(char) {
+      if (!char) return;
+      const totals = getMulticlassSpellSlotTotals(char);
+      const old = char.spellSlots || {};
+      const next = {};
+      totals.forEach((total, index) => {
+        const level = index + 1;
+        if (total > 0) next[level] = { total, used: Math.min(total, Math.max(0, Number(old[level]?.used || 0))) };
+      });
+      char.spellSlots = next;
+    }
+    function applySelectedExpertise(char, featureId, value) {
+      if (!char || !value || !/^(rogue-exp-|bard-exp-)/.test(featureId)) return;
+      char.proficiencies = char.proficiencies || {};
+      char.proficiencies.skills = char.proficiencies.skills || [];
+      char.proficiencies.expertise = char.proficiencies.expertise || [];
+      const skill = SKILLS.find(x => x.name === value);
+      if (skill) {
+        if (!char.proficiencies.skills.includes(skill.id)) char.proficiencies.skills.push(skill.id);
+        if (!char.proficiencies.expertise.includes(skill.id)) char.proficiencies.expertise.push(skill.id);
+      } else if (value === 'Воровские инструменты') {
+        char.proficiencies.tools = char.proficiencies.tools || [];
+        if (!char.proficiencies.tools.includes(value)) char.proficiencies.tools.push(value);
+        char.toolExpertise = char.toolExpertise || [];
+        if (!char.toolExpertise.includes(value)) char.toolExpertise.push(value);
+      }
+    }
+
     function openLevelUpModal() {
       const c = getActiveChar(); const curLvl = getTotalLevel(c); if (curLvl >= 20) return;
       openModal(`<div class="p-5 space-y-4"><h3 class="font-bold text-lg">Повышение уровня (${curLvl} → ${curLvl + 1})</h3><select id="lvlClassSelect" onchange="checkMulticlassWarning()" class="w-full surface border rounded-xl px-3 py-2 text-sm">${CLASSES_DATA.map(cl => `<option value="${cl.id}" ${c.classes[0]?.classId === cl.id ? 'selected' : ''}>${esc(cl.name)}</option>`).join('')}</select><div id="mcWarnBox" class="hidden text-xs text-red-400 bg-red-500/10 border border-red-500/30 rounded-xl p-2.5"></div><div class="flex justify-end gap-2"><button onclick="closeModal()" class="elevated border px-4 py-2 rounded-xl text-sm">Отмена</button><button onclick="applyLevelUp()" class="accent-bg px-4 py-2 rounded-xl text-sm font-semibold">Сохранить</button></div></div>`);
@@ -13527,6 +13588,7 @@ function computeDerived(char) {
         }
       }
       if ((cls.asiLevels || [4, 8, 12, 16, 19]).includes(newClsLvl)) { c.asiPendingLevels = c.asiPendingLevels || []; c.asiPendingLevels.push(newClsLvl); }
+      syncCharacterSpellSlots(c);
       closeModal(); showToast(`Уровень ${getTotalLevel(c)} получен! Примените бонусы и поднимите ХП во вкладке «Бонусы».`, 'success'); render();
     }
 
