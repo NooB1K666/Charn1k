@@ -11,7 +11,7 @@
     // MyChar automatic deployment update check.
     // The version endpoint is requested without browser caching; character data is untouched.
     (() => {
-      const MYCHAR_BUILD_VERSION = '2026.12.10.1';
+      const MYCHAR_BUILD_VERSION = '2026.12.10.2';
       const VERSION_URL = new URL('./version.json', document.baseURI);
       let checking = false;
       async function checkMyCharVersion() {
@@ -9182,7 +9182,7 @@ function computeDerived(char) {
         ]
       },
       diceRoom: { pool: { d4: 0, d6: 0, d8: 0, d10: 0, d12: 0, d20: 1, d100: 0 }, modifier: 0, advantageMode: 'none', autoCrit: false, history: [] },
-      settings: { theme: 'dark', fontScale: 100, compactMode: false, trackEncumbrance: true, negativeHpOnDeath: false, showMountsTab: true, showInitiativeTab: false, autoCloudSync: false },
+      settings: { theme: 'dark', fontScale: 100, compactMode: false, trackEncumbrance: true, negativeHpOnDeath: false, showMountsTab: true, showInitiativeTab: false, autoCloudSync: true },
       builder: {
         step: 1, mode: 'rules', name: '', alignment: 'Нейтрально-добрый',
         allowedCategories: ['base', 'settings', 'adventures', 'unearthed-arcana', 'third-party', 'homebrew'],
@@ -9200,7 +9200,15 @@ function computeDerived(char) {
         const raw = localStorage.getItem('mychar_dnd5e_state_v3');
         if (raw) {
           const parsed = JSON.parse(raw);
-          return { ...DEFAULT_STATE, ...parsed, settings: { ...DEFAULT_STATE.settings, ...(parsed.settings || {}) }, diceRoom: { ...DEFAULT_STATE.diceRoom, ...(parsed.diceRoom || {}) }, builder: { ...DEFAULT_STATE.builder, ...(parsed.builder || {}) }, combat: { ...DEFAULT_STATE.combat, ...(parsed.combat || {}) } };
+          const merged = { ...DEFAULT_STATE, ...parsed, settings: { ...DEFAULT_STATE.settings, ...(parsed.settings || {}) }, diceRoom: { ...DEFAULT_STATE.diceRoom, ...(parsed.diceRoom || {}) }, builder: { ...DEFAULT_STATE.builder, ...(parsed.builder || {}) }, combat: { ...DEFAULT_STATE.combat, ...(parsed.combat || {}) } };
+          try {
+            const migrationKey = 'mychar_cloud_autosave_migrated_v1';
+            if (!localStorage.getItem(migrationKey)) {
+              merged.settings.autoCloudSync = true;
+              localStorage.setItem(migrationKey, '1');
+            }
+          } catch (e) { merged.settings.autoCloudSync = true; }
+          return merged;
         }
       } catch (e) {}
       return JSON.parse(JSON.stringify(DEFAULT_STATE));
@@ -15618,8 +15626,12 @@ function computeDerived(char) {
   updated_at timestamptz NOT NULL DEFAULT now()
 );
 ALTER TABLE public.mychar_states ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "Users manage own state" ON public.mychar_states;
 CREATE POLICY "Users manage own state" ON public.mychar_states
-  FOR ALL USING (auth.uid() = user_id) WITH CHECK (auth.uid() = user_id);`;
+  FOR ALL TO authenticated
+  USING (auth.uid() = user_id)
+  WITH CHECK (auth.uid() = user_id);
+GRANT SELECT, INSERT, UPDATE, DELETE ON public.mychar_states TO authenticated;`;
 
     let authState = {
       client: null,
@@ -15631,9 +15643,14 @@ CREATE POLICY "Users manage own state" ON public.mychar_states
       lastError: '',
       infoMessage: '',
       tableMissing: false,
-      modalTab: 'login'
+      modalTab: 'login',
+      syncReady: false,
+      syncBootstrapPromise: null,
+      cloudHydratedUserId: null,
+      lastSyncError: ''
     };
     let autoSyncTimer = null;
+    let applyingCloudState = false;
 
     function translateSupabaseError(err) {
       const msg = String(err?.message || err || 'Неизвестная ошибка');
@@ -15654,20 +15671,29 @@ CREATE POLICY "Users manage own state" ON public.mychar_states
           renderHeaderAuthBtn();
           return;
         }
-        authState.client = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+        authState.client = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, {
+          auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
+        });
         const { data, error } = await authState.client.auth.getSession();
-        if (error) {
-          authState.lastError = translateSupabaseError(error);
-        } else {
-          authState.session = data?.session || null;
-          authState.user = data?.session?.user || null;
-        }
+        if (error) authState.lastError = translateSupabaseError(error);
+        authState.session = data?.session || null;
+        authState.user = data?.session?.user || null;
         authState.client.auth.onAuthStateChange((_event, session) => {
+          const nextUser = session?.user || null;
+          const previousId = authState.user?.id || null;
           authState.session = session || null;
-          authState.user = session?.user || null;
+          authState.user = nextUser;
+          if ((nextUser?.id || null) !== previousId) {
+            authState.syncReady = false;
+            authState.cloudHydratedUserId = null;
+            authState.syncBootstrapPromise = null;
+          }
           renderHeaderAuthBtn();
           if (state.activeRoute === 'settings') render();
+          if (nextUser) setTimeout(() => bootstrapCloudSync(), 0);
+          else { authState.syncReady = false; authState.cloudHydratedUserId = null; }
         });
+        if (authState.user) await bootstrapCloudSync();
       } catch (e) {
         authState.lastError = translateSupabaseError(e);
       }
@@ -15734,18 +15760,18 @@ CREATE POLICY "Users manage own state" ON public.mychar_states
                 <div class="text-xs text-muted truncate">${esc(u.email || '')}</div>
               </div>
             </div>
-            <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">В сети</span>
+            <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">${authState.syncReady ? 'Облако синхронизировано' : 'Подключение к облаку…'}</span>
           </div>
           <div class="flex flex-wrap gap-2">
             <button type="button" onclick="saveToCloud()" ${authState.syncing ? 'disabled' : ''} class="accent-bg px-3.5 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 disabled:opacity-50"><i data-lucide="cloud-upload" class="w-4 h-4"></i><span>${authState.syncing ? 'Синхронизация...' : 'Сохранить в облако'}</span></button>
             <button type="button" onclick="loadFromCloud()" ${authState.syncing ? 'disabled' : ''} class="elevated border px-3.5 py-2 rounded-xl text-xs font-semibold flex items-center gap-1.5 disabled:opacity-50"><i data-lucide="cloud-download" class="w-4 h-4"></i><span>Загрузить из облака</span></button>
             <button type="button" onclick="handleSupabaseLogout()" class="bg-red-600/15 text-red-400 border border-red-500/30 px-3.5 py-2 rounded-xl text-xs font-semibold flex items-center gap-1.5 ml-auto"><i data-lucide="log-out" class="w-4 h-4"></i><span>Выйти</span></button>
           </div>
-          <label class="elevated border rounded-xl p-3 flex items-center justify-between cursor-pointer text-xs">
-            <span>Автоматически сохранять изменения в облако</span>
-            <input type="checkbox" ${state.settings.autoCloudSync ? 'checked' : ''} onchange="state.settings.autoCloudSync=this.checked;saveState();" />
-          </label>
-          <div class="text-[11px] text-muted">Последняя синхронизация: ${esc(syncTime)}</div>
+          <div class="elevated border rounded-xl p-3 flex items-center gap-2 text-xs">
+            <i data-lucide="cloud-check" class="w-4 h-4 text-emerald-400"></i>
+            <span>Автосохранение включено. Все изменения листов отправляются в облако автоматически.</span>
+          </div>
+          <div class="text-[11px] text-muted">${authState.syncReady ? 'Последняя синхронизация: ' + esc(syncTime) : 'Подготавливаем облачные данные…'} Изменения сохраняются автоматически с небольшой задержкой.</div>
           ${authState.tableMissing ? `
             <div class="rounded-xl border border-amber-500/40 bg-amber-500/10 p-3 space-y-2 text-xs">
               <div class="font-bold text-amber-400">Требуется таблица mychar_states в Supabase</div>
@@ -15823,6 +15849,9 @@ CREATE POLICY "Users manage own state" ON public.mychar_states
           if (error) throw error;
           authState.session = data.session;
           authState.user = data.user;
+          authState.syncReady = false;
+          authState.cloudHydratedUserId = null;
+          await bootstrapCloudSync();
           showToast(`Добро пожаловать, ${getUserDisplayName(data.user)}!`, 'success');
           if (prefix === 'modal') closeModal();
         } else if (tab === 'register') {
@@ -15835,6 +15864,9 @@ CREATE POLICY "Users manage own state" ON public.mychar_states
           if (data.session) {
             authState.session = data.session;
             authState.user = data.user;
+            authState.syncReady = false;
+            authState.cloudHydratedUserId = null;
+            await bootstrapCloudSync();
             showToast('Регистрация завершена! Вы вошли в систему.', 'success');
             if (prefix === 'modal') closeModal();
           } else {
@@ -15868,6 +15900,9 @@ CREATE POLICY "Users manage own state" ON public.mychar_states
         authState.user = null;
         authState.session = null;
         authState.tableMissing = false;
+        authState.syncReady = false;
+        authState.cloudHydratedUserId = null;
+        authState.syncBootstrapPromise = null;
         showToast('Вы вышли из аккаунта', 'info');
         closeModal();
         render();
@@ -15876,21 +15911,114 @@ CREATE POLICY "Users manage own state" ON public.mychar_states
       }
     }
 
+    function normalizeCloudState(parsed) {
+      return {
+        ...DEFAULT_STATE,
+        ...(parsed || {}),
+        settings: { ...DEFAULT_STATE.settings, ...(parsed?.settings || {}), autoCloudSync: true },
+        diceRoom: { ...DEFAULT_STATE.diceRoom, ...(parsed?.diceRoom || {}) },
+        builder: { ...DEFAULT_STATE.builder, ...(parsed?.builder || {}) },
+        combat: { ...DEFAULT_STATE.combat, ...(parsed?.combat || {}) }
+      };
+    }
+
+    function mergeCloudAndLocalState(cloudState) {
+      const cloud = normalizeCloudState(cloudState);
+      const cloudCharacters = Array.isArray(cloud.characters) ? cloud.characters : [];
+      const localCharacters = Array.isArray(state.characters) ? state.characters : [];
+      const cloudIds = new Set(cloudCharacters.map(c => c?.id).filter(Boolean));
+      // Cloud version wins for matching IDs; local-only characters are retained to avoid data loss.
+      const localOnly = localCharacters.filter(c => c?.id && !cloudIds.has(c.id));
+      cloud.characters = [...cloudCharacters, ...localOnly];
+      return { merged: cloud, hasLocalOnlyCharacters: localOnly.length > 0 };
+    }
+
+    async function bootstrapCloudSync() {
+      const user = authState.user;
+      if (!authState.client || !user) return;
+      if (authState.cloudHydratedUserId === user.id && authState.syncReady) return;
+      if (authState.syncBootstrapPromise) return authState.syncBootstrapPromise;
+
+      authState.syncBootstrapPromise = (async () => {
+        authState.syncing = true;
+        authState.syncReady = false;
+        if (state.activeRoute === 'settings') render();
+        try {
+          const { data, error } = await authState.client
+            .from('mychar_states')
+            .select('state_json, updated_at')
+            .eq('user_id', user.id)
+            .maybeSingle();
+          if (error) {
+            if (error.code === '42P01' || error.code === 'PGRST205' || /mychar_states|schema cache|does not exist/i.test(error.message || '')) {
+              authState.tableMissing = true;
+              throw new Error('Таблица mychar_states не найдена. Выполните SQL из настроек или файла supabase-setup.sql.');
+            }
+            throw error;
+          }
+
+          if (data?.state_json) {
+            const result = mergeCloudAndLocalState(data.state_json);
+            applyingCloudState = true;
+            state = result.merged;
+            try { localStorage.setItem('mychar_dnd5e_state_v3', JSON.stringify(state)); } catch (e) {}
+            applyingCloudState = false;
+            authState.lastSyncAt = data.updated_at || new Date().toISOString();
+            authState.tableMissing = false;
+            authState.cloudHydratedUserId = user.id;
+            authState.syncReady = true;
+            if (result.hasLocalOnlyCharacters) await saveToCloud(true);
+            showToast('Листы персонажей восстановлены из облака', 'success');
+            render();
+          } else {
+            // First device / empty account: upload its local state as the initial cloud copy.
+            authState.cloudHydratedUserId = user.id;
+            authState.syncReady = true;
+            authState.tableMissing = false;
+            await saveToCloud(true);
+            showToast('Локальные листы сохранены в облако', 'success');
+            render();
+          }
+        } catch (e) {
+          applyingCloudState = false;
+          authState.lastError = translateSupabaseError(e);
+          authState.syncReady = false;
+          if (!authState.tableMissing) showToast(authState.lastError, 'error');
+          else showToast('Нужна настройка таблицы mychar_states в Supabase', 'error');
+        } finally {
+          authState.syncing = false;
+          authState.syncBootstrapPromise = null;
+          if (state.activeRoute === 'settings') render();
+        }
+      })();
+      return authState.syncBootstrapPromise;
+    }
+
     async function saveToCloud(silent = false) {
       if (!authState.client || !authState.user) {
         if (!silent) showToast('Сначала войдите в аккаунт', 'error');
         return;
       }
+      if (!authState.syncReady && !authState.syncBootstrapPromise) {
+        await bootstrapCloudSync();
+        return;
+      }
+      if (authState.syncBootstrapPromise && !authState.syncReady) {
+        await authState.syncBootstrapPromise;
+        if (!authState.syncReady) return;
+      }
       authState.syncing = true;
       if (!silent && state.activeRoute === 'settings') render();
       try {
         const nowIso = new Date().toISOString();
+        const snapshot = JSON.parse(JSON.stringify(state));
         const { error } = await authState.client
           .from('mychar_states')
-          .upsert({ user_id: authState.user.id, state_json: state, updated_at: nowIso }, { onConflict: 'user_id' });
+          .upsert({ user_id: authState.user.id, state_json: snapshot, updated_at: nowIso }, { onConflict: 'user_id' });
         if (error) {
           if (error.code === '42P01' || error.code === 'PGRST205' || /mychar_states|schema cache|does not exist/i.test(error.message || '')) {
             authState.tableMissing = true;
+            authState.syncReady = false;
             if (!silent) showToast('Создайте таблицу mychar_states в Supabase (SQL в настройках)', 'error');
             return;
           }
@@ -15898,9 +16026,11 @@ CREATE POLICY "Users manage own state" ON public.mychar_states
         }
         authState.tableMissing = false;
         authState.lastSyncAt = nowIso;
+        authState.lastError = '';
         if (!silent) showToast('Персонажи и настройки сохранены в облако!', 'success');
       } catch (e) {
-        if (!silent) showToast(translateSupabaseError(e), 'error');
+        authState.lastError = translateSupabaseError(e);
+        if (!silent) showToast(authState.lastError, 'error');
       } finally {
         authState.syncing = false;
         if (state.activeRoute === 'settings') render();
@@ -15928,26 +16058,23 @@ CREATE POLICY "Users manage own state" ON public.mychar_states
           }
           throw error;
         }
-        if (!data || !data.state_json) {
+        if (!data?.state_json) {
           showToast('В облаке пока нет сохранённых данных', 'info');
           return;
         }
-        const parsed = data.state_json;
-        state = {
-          ...DEFAULT_STATE,
-          ...parsed,
-          settings: { ...DEFAULT_STATE.settings, ...(parsed.settings || {}) },
-          diceRoom: { ...DEFAULT_STATE.diceRoom, ...(parsed.diceRoom || {}) },
-          builder: { ...DEFAULT_STATE.builder, ...(parsed.builder || {}) },
-          combat: { ...DEFAULT_STATE.combat, ...(parsed.combat || {}) }
-        };
+        applyingCloudState = true;
+        state = normalizeCloudState(data.state_json);
         authState.tableMissing = false;
         authState.lastSyncAt = data.updated_at || new Date().toISOString();
+        authState.cloudHydratedUserId = authState.user.id;
+        authState.syncReady = true;
         try { localStorage.setItem('mychar_dnd5e_state_v3', JSON.stringify(state)); } catch (e) {}
+        applyingCloudState = false;
         showToast('Данные загружены из облака!', 'success');
         closeModal();
         render();
       } catch (e) {
+        applyingCloudState = false;
         showToast(translateSupabaseError(e), 'error');
       } finally {
         authState.syncing = false;
@@ -15956,9 +16083,9 @@ CREATE POLICY "Users manage own state" ON public.mychar_states
     }
 
     function scheduleAutoCloudSync() {
-      if (!state?.settings?.autoCloudSync || !authState?.user || !authState?.client || authState.tableMissing) return;
+      if (applyingCloudState || !authState?.user || !authState?.client || !authState.syncReady || authState.tableMissing) return;
       clearTimeout(autoSyncTimer);
-      autoSyncTimer = setTimeout(() => { saveToCloud(true); }, 2500);
+      autoSyncTimer = setTimeout(() => { saveToCloud(true); }, 1400);
     }
 
     async function copySupabaseSql() {
