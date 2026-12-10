@@ -3,6 +3,41 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
+
+  <script>
+    // MyChar automatic deployment update check.
+    // The version endpoint is requested without browser caching; character data is untouched.
+    (() => {
+      const MYCHAR_BUILD_VERSION = '2026.12.10.1';
+      const VERSION_URL = new URL('./version.json', document.baseURI);
+      let checking = false;
+      async function checkMyCharVersion() {
+        if (checking || document.visibilityState === 'prerender') return;
+        checking = true;
+        try {
+          const url = new URL(VERSION_URL.href);
+          url.searchParams.set('_check', String(Date.now()));
+          const response = await fetch(url.href, { cache: 'no-store', headers: { 'Cache-Control': 'no-cache' } });
+          if (!response.ok) return;
+          const remote = await response.json();
+          if (!remote || !remote.version || remote.version === MYCHAR_BUILD_VERSION) return;
+          const guardKey = 'mychar_auto_reload_version';
+          if (sessionStorage.getItem(guardKey) === remote.version) return;
+          sessionStorage.setItem(guardKey, remote.version);
+          const reloadUrl = new URL(window.location.href);
+          reloadUrl.searchParams.set('_mychar_update', remote.version);
+          window.location.replace(reloadUrl.href);
+        } catch (error) {
+          // Offline or blocked network: leave the current working copy available.
+        } finally { checking = false; }
+      }
+      window.addEventListener('load', () => { checkMyCharVersion(); window.setInterval(checkMyCharVersion, 120000); });
+      document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') checkMyCharVersion(); });
+    })();
+  </script>
   <title>MyChar: D&amp;D 5e — Лист персонажа, Конструктор и Трекер боёв</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
@@ -141,9 +176,9 @@
     <div id="modalBox" class="card border rounded-2xl shadow-2xl w-full max-w-2xl max-h-[90vh] flex flex-col overflow-hidden"></div>
   </div>
 
-  <script src="data/classes.js"></script>
-  <script src="data/races.js"></script>
-  <script src="data/bestiary.js"></script>
+  <script src="data/classes.js?v=2026.12.10.1"></script>
+  <script src="data/races.js?v=2026.12.10.1"></script>
+  <script src="data/bestiary.js?v=2026.12.10.1"></script>
   <script>
     // =========================================================================
     // 1. CORE DATA & D&D 5e (2014) COMPENDIUM
