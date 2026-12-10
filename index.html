@@ -11,7 +11,7 @@
     // MyChar automatic deployment update check.
     // The version endpoint is requested without browser caching; character data is untouched.
     (() => {
-      const MYCHAR_BUILD_VERSION = '2026.12.10.2';
+      const MYCHAR_BUILD_VERSION = '2026.12.10.8';
       const VERSION_URL = new URL('./version.json', document.baseURI);
       let checking = false;
       async function checkMyCharVersion() {
@@ -176,9 +176,9 @@
     <div id="modalBox" class="card border rounded-2xl shadow-2xl w-full max-w-2xl max-h-[90vh] flex flex-col overflow-hidden"></div>
   </div>
 
-  <script src="data/classes.js?v=2026.12.10.1"></script>
-  <script src="data/races.js?v=2026.12.10.1"></script>
-  <script src="data/bestiary.js?v=2026.12.10.1"></script>
+  <script src="data/classes.js?v=2026.12.10.3"></script>
+  <script src="data/races.js?v=2026.12.10.3"></script>
+  <script src="data/bestiary.js?v=2026.12.10.3"></script>
   <script>
     // =========================================================================
     // 1. CORE DATA & D&D 5e (2014) COMPENDIUM
@@ -265,7 +265,7 @@
       { id: 'sorcerer', name: 'Чародей (Sorcerer)', shortName: 'Чародей', source: 'PHB-2014', category: 'base', hitDie: 6, primaryAbilities: ['CHA', 'CON', 'DEX'], savingThrows: ['CON', 'CHA'], armorProf: [], weaponProf: ['Кинжалы', 'Дротики', 'Пращи', 'Боевые посохи', 'Лёгкие арбалеты'], skillCount: 2, skillOptions: ['Arcana', 'Deception', 'Insight', 'Intimidation', 'Persuasion', 'Religion'], subclassLevel: 1, spellcasting: { ability: 'CHA', progression: 'full', preparedType: 'known' }, startGold: '3d4 × 10 зм', multiclassReq: { CHA: 13 }, asiLevels: [4, 8, 12, 16, 19], subclasses: ['Наследие Драконьей Крови (PHB)', 'Дикая Магия (PHB)', 'Аберрантный Разум (TCE)'], resources: [{ id: 'sorcery-points', name: 'Единицы чародейства', max: 2, resetOn: 'long', actionType: 'bonus' }], features: { 1: ['Использование заклинаний', 'Происхождение чародея'], 2: ['Источник магии'], 3: ['Метамагия'] } },
       { id: 'warlock', name: 'Колдун (Warlock)', shortName: 'Колдун', source: 'PHB-2014', category: 'base', hitDie: 8, primaryAbilities: ['CHA', 'CON', 'DEX'], savingThrows: ['WIS', 'CHA'], armorProf: ['Лёгкие'], weaponProf: ['Простое'], skillCount: 2, skillOptions: ['Arcana', 'Deception', 'History', 'Intimidation', 'Investigation', 'Nature', 'Religion'], subclassLevel: 1, spellcasting: { ability: 'CHA', progression: 'pact', preparedType: 'known' }, startGold: '4d4 × 10 зм', multiclassReq: { CHA: 13 }, asiLevels: [4, 8, 12, 16, 19], subclasses: ['Архифея (PHB)', 'Исчадие (PHB)', 'Великий Древний (PHB)', 'Ведьмовской Клинок (XGE)'], resources: [], features: { 1: ['Покровитель', 'Магия пакта'], 2: ['Таинственные воззвания'], 3: ['Предмет договора'] } },
       { id: 'wizard', name: 'Волшебник (Wizard)', shortName: 'Волшебник', source: 'PHB-2014', category: 'base', hitDie: 6, primaryAbilities: ['INT', 'CON', 'DEX'], savingThrows: ['INT', 'WIS'], armorProf: [], weaponProf: ['Кинжалы', 'Дротики', 'Пращи', 'Боевые посохи', 'Лёгкие арбалеты'], skillCount: 2, skillOptions: ['Arcana', 'History', 'Insight', 'Investigation', 'Medicine', 'Religion'], subclassLevel: 2, spellcasting: { ability: 'INT', progression: 'full', preparedType: 'spellbook' }, startGold: '4d4 × 10 зм', multiclassReq: { INT: 13 }, asiLevels: [4, 8, 12, 16, 19], subclasses: ['Школа Воплощения (PHB)', 'Школа Ограждения (PHB)', 'Школа Прорицания (PHB)', 'Песнь Клинка (TCE)'], resources: [{ id: 'arcane-recovery', name: 'Магическое восстановление', max: 1, resetOn: 'long', actionType: 'action' }], features: { 1: ['Использование заклинаний', 'Магическое восстановление'], 2: ['Магическая традиция'] } },
-      { id: 'artificer', name: 'Изобретатель (Artificer)', shortName: 'Изобретатель', source: 'TCE', category: 'base', hitDie: 8, primaryAbilities: ['INT', 'CON', 'DEX'], savingThrows: ['CON', 'INT'], armorProf: ['Лёгкие', 'Средние', 'Щиты'], weaponProf: ['Простое'], toolsProf: ['Воровские инструменты', 'Инструменты ремонтника', '1 ремесленный инструмент (на выбор)'], skillCount: 2, skillOptions: ['Arcana', 'History', 'Investigation', 'Medicine', 'Nature', 'Perception', 'Sleight of Hand'], subclassLevel: 3, spellcasting: { ability: 'INT', progression: 'artificer', preparedType: 'prepared' }, startGold: '5d4 × 10 зм', multiclassReq: { INT: 13 }, asiLevels: [4, 8, 12, 16, 19], subclasses: ['Алхимик (TCE)', 'Артиллерист (TCE)', 'Боевой Кузнец (TCE)'], resources: [{ id: 'infusions', name: 'Инфузии', max: 2, resetOn: 'long', actionType: 'action' }], features: { 1: ['Магический мастеровой', 'Использование заклинаний'], 2: ['Инфузии'], 3: ['Специализация'] } },
+      { id: 'artificer', name: 'Изобретатель (Artificer)', shortName: 'Изобретатель', source: 'TCE', category: 'base', hitDie: 8, primaryAbilities: ['INT', 'CON', 'DEX'], savingThrows: ['CON', 'INT'], armorProf: ['Лёгкие', 'Средние', 'Щиты'], weaponProf: ['Простое'], toolsProf: ['Воровские инструменты', 'Инструменты ремонтника', '1 ремесленный инструмент (на выбор)'], skillCount: 2, skillOptions: ['Arcana', 'History', 'Investigation', 'Medicine', 'Nature', 'Perception', 'Sleight of Hand'], subclassLevel: 3, spellcasting: { ability: 'INT', progression: 'artificer', preparedType: 'prepared' }, startGold: '5d4 × 10 зм', multiclassReq: { INT: 13 }, asiLevels: [4, 8, 12, 16, 19], subclasses: ['Алхимик (TCE)', 'Артиллерист (TCE)', 'Боевой Кузнец (TCE)'], resources: [], features: { 1: ['Магический мастеровой', 'Использование заклинаний'], 2: ['Инфузии'], 3: ['Специализация'] } },
       { id: 'blood-hunter', name: 'Кровавый охотник (Blood Hunter)', shortName: 'Кровавый охотник', source: 'CR', category: 'homebrew', hitDie: 10, primaryAbilities: ['DEX', 'INT', 'CON'], savingThrows: ['DEX', 'INT'], armorProf: ['Лёгкие', 'Средние', 'Щиты'], weaponProf: ['Простое', 'Воинское'], toolsProf: ['Инструменты алхимика'], skillCount: 3, skillOptions: ['Acrobatics', 'Arcana', 'Athletics', 'History', 'Insight', 'Investigation', 'Religion', 'Survival'], subclassLevel: 3, spellcasting: null, startGold: '4d4 × 10 зм', multiclassReq: { DEX: 13, INT: 13 }, asiLevels: [4, 8, 12, 16, 19], subclasses: ['Орден Призрачного Убийцы', 'Орден Ликана'], resources: [{ id: 'blood-maledict', name: 'Проклятие крови', max: 1, resetOn: 'short', actionType: 'bonus' }], features: { 1: ['Охотничье проклятие', 'Кровавое проклятие'], 2: ['Боевой стиль'], 3: ['Орден охотника'] } }
     ];
 
@@ -8035,11 +8035,12 @@
           singleCasterType = 'full';
           singleClassLevel = lvl;
           multiclassCasterLevel += lvl;
-        } else if (prog === 'half') {
+        } else if (prog === 'half' || prog === 'artificer' || cid === 'artificer') {
           casterClassesCount++;
           singleCasterType = 'half';
           singleClassLevel = lvl;
-          multiclassCasterLevel += (cid === 'artificer') ? Math.ceil(lvl / 2) : Math.floor(lvl / 2);
+          // Artificer is the exception among half-casters: round up, and gains slots at level 1.
+          multiclassCasterLevel += (cid === 'artificer' || prog === 'artificer') ? Math.ceil(lvl / 2) : Math.floor(lvl / 2);
         } else if (
           (cid === 'fighter' && (sub.includes('мистический рыцарь') || sub.includes('eldritch'))) ||
           (cid === 'rogue' && (sub.includes('мистический ловкач') || sub.includes('arcane trickster')))
@@ -8054,7 +8055,7 @@
       let effectiveLevel = 0;
       if (casterClassesCount === 1) {
         if (singleCasterType === 'full') effectiveLevel = singleClassLevel;
-        else if (singleCasterType === 'half' && singleClassLevel >= 2) effectiveLevel = Math.ceil(singleClassLevel / 2);
+        else if (singleCasterType === 'half' && (singleClassLevel >= 2 || classes.some(c => c.classId === 'artificer' && Number(c.level) === singleClassLevel))) effectiveLevel = Math.ceil(singleClassLevel / 2);
         else if (singleCasterType === 'third' && singleClassLevel >= 3) effectiveLevel = Math.ceil(singleClassLevel / 3);
       } else if (casterClassesCount > 1) {
         effectiveLevel = Math.min(20, multiclassCasterLevel);
@@ -8957,7 +8958,11 @@ function computeDerived(char) {
       const enrichInv = (inv) => {
         if (!inv) return null;
         const catIt = allCatItems.find(x => x.id === inv.itemId);
-        return catIt ? { ...catIt, ...inv, armorType: inv.armorType || catIt.armorType, baseAc: inv.baseAc ?? catIt.baseAc, strReq: inv.strReq ?? catIt.strReq, stealthDisadv: inv.stealthDisadv ?? catIt.stealthDisadv, plus: inv.plus ?? catIt.plus } : inv;
+        const merged = catIt ? { ...catIt, ...inv, armorType: inv.armorType || catIt.armorType, baseAc: inv.baseAc ?? catIt.baseAc, strReq: inv.strReq ?? catIt.strReq, stealthDisadv: inv.stealthDisadv ?? catIt.stealthDisadv, plus: inv.plus ?? catIt.plus } : { ...inv };
+        const infused = (char.activeInfusions || []).filter(x => (x.targetItemId && x.targetItemId === inv.id) || (x.targetName && x.targetName.toLowerCase() === String(inv.name || '').toLowerCase()));
+        merged.infusionAcBonus = infused.reduce((n, x) => { const f = getInfusionById(x.infusionId); return n + (f?.kind === 'ac' ? (Number(x.bonusOverride) || (x.source === 'artificer' && getArtificerLevel(char) >= 10 && f.bonus ? 2 : (f?.bonus || 0))) : 0); }, 0);
+        merged.infusionWeaponBonus = infused.reduce((n, x) => { const f = getInfusionById(x.infusionId); return n + (f?.kind === 'weapon' ? (Number(x.bonusOverride) || (x.source === 'artificer' && getArtificerLevel(char) >= 10 && f.bonus ? 2 : (f?.bonus || 0))) : 0); }, 0);
+        return merged;
       };
 
       let ac = 10 + mods.DEX;
@@ -8976,8 +8981,8 @@ function computeDerived(char) {
       if (!armorProfOk) armorWarnings.push(`Нет владения доспехом (${equippedArmor.name}): помеха на проверки, спасброски и атаки Силы/Ловкости, нельзя накладывать заклинания.`);
       if (!shieldProfOk) armorWarnings.push(`Нет владения щитом (${equippedShield.name}): помеха на проверки, спасброски и атаки Силы/Ловкости, нельзя накладывать заклинания.`);
 
-      const armorPlus = (equippedArmor && isItemAttunementActive(char, equippedArmor)) ? (equippedArmor.plus || 0) : 0;
-      const shieldPlus = (equippedShield && isItemAttunementActive(char, equippedShield)) ? (equippedShield.plus || 0) : 0;
+      const armorPlus = (equippedArmor && isItemAttunementActive(char, equippedArmor) ? (equippedArmor.plus || 0) : 0) + (equippedArmor?.infusionAcBonus || 0);
+      const shieldPlus = (equippedShield && isItemAttunementActive(char, equippedShield) ? (equippedShield.plus || 0) : 0) + (equippedShield?.infusionAcBonus || 0);
 
       const hasMedArmorMaster = (char.feats || []).includes('medium-armor-master');
       const hasDefenseStyle = Object.values(char.selectedFeatures || {}).some(v => String(v).includes('Оборона')) || (char.selectedFeatures?.['feat_fighting-initiate'] === 'Оборона');
@@ -9083,7 +9088,11 @@ function computeDerived(char) {
       });
       const spellDc = spellAbility ? 8 + pb + mods[spellAbility] + (char.manualSpellDcMod || 0) : null;
       const spellLimits = computeSpellLimits(char, mods);
-      const spellAttack = spellAbility ? pb + mods[spellAbility] + (char.manualSpellAttackMod || 0) : null;
+      const focusInfusion = (char.activeInfusions || []).find(x => getInfusionById(x.infusionId)?.kind === 'spellAttack' &&
+        (char.inventory || []).some(inv => (x.targetItemId && inv.id === x.targetItemId || x.targetName && String(inv.name || '').toLowerCase() === x.targetName.toLowerCase()) &&
+          (inv.equipped || (inv.slotLoc !== 'bag' && inv.slotLoc !== 'belt'))));
+      const focusInfusionBonus = focusInfusion ? (Number(focusInfusion.bonusOverride) || (focusInfusion.source === 'artificer' && getArtificerLevel(char) >= 10 ? 2 : 1)) : 0;
+      const spellAttack = spellAbility ? pb + mods[spellAbility] + (char.manualSpellAttackMod || 0) + focusInfusionBonus : null;
 
       const totalWeight = (char.inventory || []).reduce((s, i) => s + (Number(i.weight || 0) * Number(i.quantity || 1)), 0);
       const carryingCapacity = (char.abilities.STR || 10) * 15;
@@ -10490,11 +10499,604 @@ function computeDerived(char) {
       render();
     }
 
+    function getClassLevelForMechanics(char, classId) {
+      return (char.classes || []).filter(x => x.classId === classId).reduce((n, x) => n + (Number(x.level) || 0), 0);
+    }
+    function syncMartialResources(char) {
+      char.classResources = char.classResources || [];
+      const barbarianLevel = getClassLevelForMechanics(char, 'barbarian');
+      if (barbarianLevel) {
+        const max = barbarianLevel >= 17 ? 6 : barbarianLevel >= 12 ? 5 : barbarianLevel >= 6 ? 4 : barbarianLevel >= 3 ? 3 : 2;
+        let r = char.classResources.find(x => x.id === 'rage');
+        if (!r) { r = { id:'rage', name:'Ярость', current:max, max, resetOn:'long', actionType:'bonus' }; char.classResources.push(r); }
+        else { const delta = max - (Number(r.max) || max); r.max = max; r.current = Math.max(0, Math.min(max, (Number(r.current) || 0) + Math.max(0, delta))); }
+      }
+      const monkLevel = getClassLevelForMechanics(char, 'monk');
+      if (monkLevel) {
+        let r = char.classResources.find(x => x.id === 'ki');
+        if (!r) { r = { id:'ki', name:'Очки Ци', current:monkLevel, max:monkLevel, resetOn:'short', actionType:'bonus' }; char.classResources.push(r); }
+        else { const delta = monkLevel - (Number(r.max) || monkLevel); r.name = 'Очки Ци'; r.max = monkLevel; r.current = Math.max(0, Math.min(monkLevel, (Number(r.current) || 0) + Math.max(0, delta))); }
+      }
+      const druidLevel = getClassLevelForMechanics(char, 'druid');
+      if (druidLevel >= 2) {
+        let r = char.classResources.find(x => x.id === 'wild-shape');
+        if (!r) { r = { id:'wild-shape', name:'Дикий облик', current:2, max:2, resetOn:'short', actionType:'action' }; char.classResources.push(r); }
+        else { r.name = 'Дикий облик'; r.max = 2; r.current = Math.max(0, Math.min(2, Number(r.current) || 0)); }
+      }
+      const clericLevel = getClassLevelForMechanics(char, 'cleric');
+      const paladinLevel = getClassLevelForMechanics(char, 'paladin');
+      const channelMax = Math.max(clericLevel >= 2 ? (clericLevel >= 18 ? 3 : clericLevel >= 6 ? 2 : 1) : 0,
+        paladinLevel >= 3 ? (paladinLevel >= 15 ? 2 : 1) : 0);
+      if (channelMax) {
+        let r = char.classResources.find(x => x.id === 'channel-div');
+        if (!r) { r = { id:'channel-div', name:'Проведение божественной энергии', current:channelMax, max:channelMax, resetOn:'short', actionType:'action' }; char.classResources.push(r); }
+        else { const delta = channelMax - (Number(r.max) || channelMax); r.max = channelMax; r.current = Math.max(0, Math.min(channelMax, (Number(r.current) || 0) + Math.max(0, delta))); }
+      }
+      const warlockLevel = getClassLevelForMechanics(char, 'warlock');
+      if (warlockLevel >= 20) {
+        let r = char.classResources.find(x => x.id === 'eldritch-master');
+        if (!r) { r = { id:'eldritch-master', name:'Мистический мастер', current:1, max:1, resetOn:'long', actionType:'action' }; char.classResources.push(r); }
+        else { r.max=1; r.current=Math.max(0,Math.min(1,Number(r.current)||0)); }
+      }
+      const warlockEntry=(char.classes||[]).find(x=>x.classId==='warlock'&&x.subclass);
+      const warlockSub=String(warlockEntry?.subclass||'').toLowerCase();
+      const patronResource=warlockSub.includes('архифея')?'warlock-fey-presence':warlockSub.includes('ведьмов')?'warlock-hex-curse':null;
+      if(patronResource) {
+        let r=char.classResources.find(x=>x.id===patronResource);
+        if(!r) { r={id:patronResource,name:patronResource==='warlock-fey-presence'?'Присутствие фей':'Проклятие ведьмовского клинка',current:1,max:1,resetOn:'short',actionType:patronResource==='warlock-fey-presence'?'action':'bonus'}; char.classResources.push(r); }
+      }
+      const wizardLevel = getClassLevelForMechanics(char, 'wizard');
+      if (wizardLevel >= 2) {
+        let r = char.classResources.find(x => x.id === 'arcane-recovery');
+        if (!r) { r = { id:'arcane-recovery', name:'Магическое восстановление', current:1, max:1, resetOn:'long', actionType:'short-rest' }; char.classResources.push(r); }
+        else { r.max=1; r.current=Math.max(0,Math.min(1,Number(r.current)||0)); }
+      }
+      const artificerLevel = getClassLevelForMechanics(char, 'artificer');
+      if (artificerLevel >= 7) {
+        const intMod = Math.max(1, computeDerived(char).mods.INT || 0);
+        let r = char.classResources.find(x => x.id === 'flash-of-genius');
+        if (!r) { r = { id:'flash-of-genius', name:'Гениальная находчивость', current:intMod, max:intMod, resetOn:'long', actionType:'reaction' }; char.classResources.push(r); }
+        else { const delta=intMod-(Number(r.max)||intMod); r.max=intMod; r.current=Math.max(0,Math.min(intMod,(Number(r.current)||0)+Math.max(0,delta))); }
+      }
+      const bardLevel = getClassLevelForMechanics(char, 'bard');
+      if (bardLevel) {
+        const cha = Math.max(1, computeDerived(char).mods.CHA || 0);
+        const die = bardLevel >= 15 ? 12 : bardLevel >= 10 ? 10 : bardLevel >= 5 ? 8 : 6;
+        let r = char.classResources.find(x => x.id === 'bardic-insp');
+        if (!r) { r = { id:'bardic-insp', name:`Вдохновение барда (к${die})`, current:cha, max:cha, resetOn:bardLevel>=5?'short':'long', actionType:'bonus' }; char.classResources.push(r); }
+        else { const delta=cha-(Number(r.max)||cha); r.name=`Вдохновение барда (к${die})`; r.max=cha; r.resetOn=bardLevel>=5?'short':'long'; r.current=Math.max(0,Math.min(cha,(Number(r.current)||0)+Math.max(0,delta))); }
+      }
+    }
+    function toggleBarbarianRage() {
+      const c = getActiveChar(); if (!c) return;
+      syncMartialResources(c);
+      if (c.rageActive) { c.rageActive = false; addCombatLog('Ярость окончена'); showToast('Ярость окончена'); render(); return; }
+      const r = c.classResources.find(x => x.id === 'rage');
+      if (!r || r.current < 1) { showToast('Нет доступных использований Ярости', 'error'); return; }
+      if (state.combat?.combatants?.[state.combat.activeTurnIndex]?.characterId === c.id && state.combat.turnResources) {
+        if (!state.combat.turnResources.bonus) { showToast('Бонусное действие уже использовано', 'error'); return; }
+        state.combat.turnResources.bonus = false;
+      }
+      r.current--; c.rageActive = true; c.rageStartedRound = state.combat?.round || 0;
+      addCombatLog('Вошёл в Ярость'); showToast('Ярость активирована: сопротивление дробящему, колющему и рубящему урону; бонус к урону в ближнем бою Силой'); render();
+    }
+    function usePaladinDivineSmite() {
+      const c = getActiveChar(); if (!c) return;
+      const slots = Object.entries(c.spellSlots || {}).map(([l,v]) => ({ level:Number(l), available:Math.max(0,(Number(v.total)||0)-(Number(v.used)||0)) })).filter(x => x.level >= 1 && x.level <= 5 && x.available > 0).sort((a,b)=>a.level-b.level);
+      if (!slots.length) { showToast('Нет доступных ячеек для Божественной кары', 'error'); return; }
+      openModal(`<div class="p-4 border-b border-[var(--border-color)] flex items-center justify-between"><h3 class="font-bold text-lg">Божественная кара</h3><button onclick="closeModal()">✕</button></div><div class="p-4 space-y-3"><p class="text-xs text-muted">После попадания рукопашной атакой оружием выберите ячейку. Урон: 2к8 за ячейку 1-го круга + 1к8 за каждый круг выше; максимум 5к8. По исчадиям и нежити добавляется 1к8 (максимум 6к8).</p>${slots.map(x=>`<button onclick="confirmDivineSmite(${x.level},false)" class="w-full surface border rounded-xl p-3 flex justify-between"><span>${x.level} круг · доступно ${x.available}</span><b>${2+x.level-1}к8</b></button>`).join('')}<label class="flex items-center gap-2 text-sm"><input id="smiteFiendUndead" type="checkbox"> Цель — исчадие или нежить (+1к8)</label><div class="text-[11px] text-muted">Применяется только к попаданию рукопашной атакой оружием; заговоры и дальнобойные атаки не подходят.</div></div>`);
+    }
+    function confirmDivineSmite(level, ignored) {
+      const c = getActiveChar(); const slot = c?.spellSlots?.[level];
+      if (!slot || (Number(slot.total)||0) <= (Number(slot.used)||0)) { showToast('Ячейка уже недоступна', 'error'); return; }
+      const bonus = Boolean(document.getElementById('smiteFiendUndead')?.checked);
+      slot.used = (Number(slot.used)||0) + 1;
+      const dice = Math.min(5, level + 1) + (bonus ? 1 : 0);
+      const improved = getClassLevelForMechanics(c, 'paladin') >= 11;
+      const formula = `${dice}d8${improved ? '+1d8' : ''}`;
+      closeModal(); addCombatLog(`Божественная кара: ячейка ${level}-го круга, ${formula} урона излучением`);
+      showRollModal('Божественная кара · урон излучением', formula);
+      render();
+    }
+    function useClericTurnUndead() {
+      const c = getActiveChar(); syncMartialResources(c);
+      const r = c.classResources.find(x => x.id === 'channel-div');
+      if (!r || r.current < 1) { showToast('Проведение божественной энергии исчерпано', 'error'); return; }
+      if (state.combat?.combatants?.[state.combat.activeTurnIndex]?.characterId === c.id && state.combat.turnResources) {
+        if (!state.combat.turnResources.action) { showToast('Основное действие уже использовано', 'error'); return; }
+        state.combat.turnResources.action = false;
+      }
+      r.current--; const lvl = getClassLevelForMechanics(c,'cleric'); const dc = 8 + (computeDerived(c).pb || 2) + (computeDerived(c).mods.WIS || 0);
+      addCombatLog('Проведение божественной энергии: Изгнание нежити');
+      openModal(`<div class="p-5 space-y-3"><h3 class="font-bold text-lg">Изгнание нежити</h3><p class="text-sm">Каждая нежить в пределах 30 футов совершает спасбросок Мудрости Сл <b>${dc}</b>. При провале она становится изгнанной на 1 минуту или пока не получит урон.</p><p class="text-xs text-muted">Нежить не может приближаться к вам и использует действие Рывок, чтобы удалиться; если некуда двигаться, может использовать Уклонение.</p><button onclick="closeModal();render()" class="accent-bg w-full py-2 rounded-xl text-sm font-bold">Применено</button></div>`);
+    }
+    function getMonkMartialArtsDie(level) { return level >= 17 ? 10 : level >= 11 ? 8 : level >= 5 ? 6 : 4; }
+    function useMonkTechnique(kind) {
+      const c = getActiveChar(); if (!c) return;
+      const lvl = getClassLevelForMechanics(c, 'monk');
+      if (lvl < 2) return;
+      syncMartialResources(c);
+      const r = c.classResources.find(x => x.id === 'ki');
+      if (!r || r.current < 1) { showToast('Недостаточно очков Ци', 'error'); return; }
+      const tr = state.combat?.turnResources;
+      const isActive = state.combat?.combatants?.[state.combat.activeTurnIndex]?.characterId === c.id;
+      const action = kind === 'stunning' ? null : 'bonus';
+      if (isActive && tr && action && !tr.bonus) { showToast('Бонусное действие уже использовано', 'error'); return; }
+      r.current--;
+      if (isActive && tr && action) tr.bonus = false;
+      const wis = computeDerived(c).mods.WIS || 0;
+      const dc = 8 + computeDerived(c).pb + wis;
+      const die = getMonkMartialArtsDie(lvl);
+      const info = kind === 'flurry'
+        ? `До конца этого хода после действия Атака выполните две безоружные атаки бонусным действием. Каждая атака требует отдельного броска.`
+        : kind === 'patient'
+          ? 'Бонусным действием совершите Уклонение. До начала следующего хода вы получаете преимущества Уклонения и помеху атакам по вам, которые вы видите.'
+          : kind === 'step'
+            ? 'Бонусным действием совершите Отход или Рывок. Если выбрали Рывок, дистанция прыжка удваивается на этот ход.'
+            : `После попадания рукопашной атакой оружием потратьте 1 очко Ци. Цель должна пройти спасбросок Телосложения Сл ${dc}, иначе будет ошеломлена до конца вашего следующего хода.`;
+      addCombatLog(`Монах: ${kind === 'flurry' ? 'Шквал ударов' : kind === 'patient' ? 'Терпеливая оборона' : kind === 'step' ? 'Шаг ветра' : 'Ошеломляющий удар'} (−1 Ци)`);
+      openModal(`<div class="p-5 space-y-3"><h3 class="font-bold text-lg">${kind === 'flurry' ? 'Шквал ударов' : kind === 'patient' ? 'Терпеливая оборона' : kind === 'step' ? 'Шаг ветра' : 'Ошеломляющий удар'}</h3><p class="text-sm">${info}</p>${kind === 'stunning' ? `<div class="surface border rounded-xl p-3 text-sm">Сл спасброска Телосложения: <b>${dc}</b></div>` : ''}<p class="text-xs text-muted">Потрачено 1 очко Ци. Безоружный удар монаха: к${die} (если применимо).</p><button onclick="closeModal();render()" class="accent-bg w-full py-2 rounded-xl text-sm font-bold">Применено</button></div>`);
+      render();
+    }
+    function renderNatureClassMechanics(char) {
+      const monk = getClassLevelForMechanics(char, 'monk');
+      const druid = getClassLevelForMechanics(char, 'druid');
+      const ranger = getClassLevelForMechanics(char, 'ranger');
+      if (!monk && !druid && !ranger) return '';
+      syncMartialResources(char);
+      const qi = char.classResources.find(x => x.id === 'ki');
+      const wild = getWildShapeLimits(char);
+      const die = monk ? getMonkMartialArtsDie(monk) : 4;
+      return `<div class="card border rounded-2xl p-4 space-y-3"><div class="flex items-center justify-between"><h3 class="font-bold text-base">Механики природы и боевых искусств</h3><span class="text-[10px] text-muted">D&D 5e · 2014</span></div>
+        ${monk >= 2 ? `<div class="surface border rounded-xl p-3 space-y-2"><div class="flex justify-between items-center"><b>Очки Ци · Монах ${monk}</b><strong class="text-sm">${qi.current}/${qi.max}</strong></div><p class="text-xs text-muted">Восстанавливаются после короткого или продолжительного отдыха. Кость боевых искусств: к${die}. Сл Ошеломляющего удара: ${8+computeDerived(char).pb+computeDerived(char).mods.WIS}.</p><div class="grid grid-cols-2 gap-2"><button onclick="useMonkTechnique('flurry')" class="accent-bg py-2 rounded-lg text-xs font-bold">Шквал ударов · 1 Ци</button><button onclick="useMonkTechnique('patient')" class="accent-bg py-2 rounded-lg text-xs font-bold">Терпеливая оборона · 1 Ци</button><button onclick="useMonkTechnique('step')" class="accent-bg py-2 rounded-lg text-xs font-bold">Шаг ветра · 1 Ци</button><button onclick="useMonkTechnique('stunning')" class="accent-bg py-2 rounded-lg text-xs font-bold">Ошеломляющий удар · 1 Ци</button></div></div>` : ''}
+        ${druid >= 2 ? `<div class="surface border rounded-xl p-3 space-y-2"><div class="flex justify-between items-center"><b>Дикий облик · Друид ${druid}</b><strong class="text-sm">${wild.isArchdruid?'∞':`${wild.usesLeft}/${wild.usesMax}`}</strong></div><p class="text-xs text-muted">Максимальный ПО: ${wild.maxCr}. Плавание: ${wild.allowSwim?'да':'с 4 уровня'}. Полёт: ${wild.allowFly?'да':'с 8 уровня'}${wild.isMoon?' · Круг Луны':''}.</p>${char.activeWildShape ? `<div class="text-xs text-emerald-400">Сейчас: ${esc(char.activeWildShape.name)} · ${char.activeWildShape.hp.current}/${char.activeWildShape.hp.max} ХП</div><button onclick="revertCreatureForm()" class="surface border w-full py-2 rounded-lg text-xs font-bold">Вернуться в обычную форму</button>` : `<button onclick="openSummonBestiaryModal('wildshape')" class="accent-bg w-full py-2 rounded-lg text-xs font-bold">Выбрать форму зверя</button>`}</div>` : ''}
+        ${char.starryForm ? `<div class="surface border rounded-xl p-2 text-xs text-emerald-300">Звёздная форма активна: ${esc(char.starryForm.name)} · длительность 10 минут (отслеживайте окончание вручную).</div>` : ''}
+        ${char.cosmicOmen && !char.cosmicOmen.used ? `<div class="surface border rounded-xl p-2 text-xs">Космическое знамение готово: к${char.cosmicOmen.roll} · ${char.cosmicOmen.roll%2===0?'Благословение':'Несчастье'}.</div>` : ''}
+        ${ranger ? `<div class="surface border rounded-xl p-3 space-y-2"><b>Следопыт ${ranger}</b><p class="text-xs text-muted">Заклинание «Метка охотника» доступно через обычный интерфейс заклинаний и требует концентрации. Особенности архетипа доступны ниже.</p></div>` : ''}
+        ${renderSubclassMechanicCards(char,'druid','Особенности круга друида')}
+        ${renderSubclassMechanicCards(char,'monk','Особенности традиции монаха')}
+        ${renderSubclassMechanicCards(char,'ranger','Особенности архетипа следопыта')}
+      </div>`;
+    }
+
+    const SUBCLASS_ACTIVE_FEATURES_2014 = {
+      barbarian: {
+        'путь берсерка': [{key:'berserker-frenzy',name:'Бешенство',action:'bonus',cost:'rage',desc:'Пока действует Ярость, дополнительная рукопашная атака оружием бонусным действием в каждый ход. После окончания бешенства — 1 уровень истощения.'}],
+        'путь тотемного воина': [{key:'totem-bear',name:'Дух тотема: Медведь',action:'passive',cost:'rage',desc:'Во время Ярости сопротивление всему урону, кроме психического.'},{key:'totem-wolf',name:'Дух тотема: Волк',action:'passive',cost:'rage',desc:'Союзники получают преимущество на рукопашные броски атаки по враждебным существам в 5 футах от вас.'},{key:'totem-eagle',name:'Дух тотема: Орёл',action:'bonus',cost:'rage',desc:'Во время Ярости можете Рывок бонусным действием; провоцированные атаки по вам совершаются с помехой.'}],
+        'путь предков-хранителей': [{key:'ancestral-protectors',name:'Защитники предков',action:'passive',cost:'rage',desc:'Первая цель, по которой вы попали в каждый свой ход во время Ярости, отмечена духами: атаки этой цели по другим существам совершаются с помехой; сопротивление урону от её атак по другим существам.'},{key:'spirit-shield',name:'Духовный щит',action:'reaction',cost:'none',roll:'2d6',desc:'Реакцией уменьшите урон союзнику в 30 футах на 2к6 (3к6 с 10-го уровня, 4к6 с 14-го).'}],
+        'путь фанатика': [{key:'divine-fury',name:'Божественное неистовство',action:'passive',cost:'rage',roll:'1d6',desc:'Первое попадание в каждый ваш ход во время Ярости наносит дополнительно 1к6 + половина уровня варвара (округляя вниз) урона излучением или некротической энергией.'}],
+        'путь зверя': [{key:'beast-bite',name:'Форма зверя: Укус',action:'passive',cost:'rage',roll:'1d8',desc:'Естественное оружие (укус), урон 1к8. Один раз в ход при попадании укусом, если у вас меньше половины хитов, восстановите хиты в размере бонуса мастерства.'},{key:'beast-claws',name:'Форма зверя: Когти',action:'passive',cost:'rage',roll:'1d6',desc:'Естественное оружие (когти), урон 1к6. При атаке когтями действием Атака можете совершить одну дополнительную атаку когтями.'},{key:'beast-tail',name:'Форма зверя: Хвост',action:'reaction',cost:'rage',roll:'1d8',desc:'Естественное оружие (хвост), урон 1к8, досягаемость 10 футов. Реакцией при попадании по вам добавьте 1к8 к КД против этой атаки.'}],
+        'путь буревестника': [{key:'storm-desert',name:'Аура бури: Пустыня',action:'bonus',cost:'rage',roll:'barb-storm',desc:'Во время Ярости бонусным действием нанесите существам по вашему выбору в ауре 10 футов огненный урон, равный 2 + половина уровня варвара (округляя вниз).'}]
+      },
+      paladin: {
+        'клятва верности': [{key:'oath-devotion-sacred',name:'Священное оружие',action:'action',cost:'channel',desc:'На 1 минуту оружие излучает свет; добавляйте модификатор Харизмы к броскам атаки этим оружием. Считается магическим.'}],
+        'клятва древних': [{key:'oath-ancients-wrath',name:'Гнев природы',action:'action',cost:'channel',desc:'Выберите существо в 10 футах: оно совершает спасбросок Силы или Ловкости (по выбору цели) против Сл заклинаний паладина; при провале становится опутанным лозами.'},{key:'oath-ancients-turn',name:'Изгнание неверных',action:'action',cost:'channel',desc:'Исчадия и феи в пределах 30 футов совершают спасбросок Мудрости; при провале изгнаны на 1 минуту или до получения урона.'}],
+        'клятва мести': [{key:'oath-vengeance-vow',name:'Обет вражды',action:'bonus',cost:'channel',desc:'Выберите видимое существо в пределах 10 футов. В течение 1 минуты вы совершаете броски атаки по нему с преимуществом.'},{key:'oath-vengeance-abjure',name:'Отречение врага',action:'action',cost:'channel',desc:'Одно существо в пределах 60 футов совершает спасбросок Мудрости; при провале испугано на 1 минуту (исчадия и нежить — с помехой).'}],
+        'клятва завоевания': [{key:'oath-conquest-presence',name:'Завоевательное присутствие',action:'action',cost:'channel',desc:'Каждое существо по вашему выбору в пределах 30 футов совершает спасбросок Мудрости; при провале испугано на 1 минуту.'}],
+        'клятва искупления': [{key:'oath-redemption-emissary',name:'Эмиссар мира',action:'action',cost:'channel',desc:'Вы получаете +5 к проверкам Убеждения на 10 минут.'},{key:'oath-redemption-rebuke',name:'Упрёк насильнику',action:'reaction',cost:'channel',desc:'Когда существо в пределах 30 футов наносит урон другому существу, кроме вас, реакцией заставьте атакующего совершить спасбросок Мудрости. При провале он получает урон излучением, равный нанесённому урону; при успехе — половину.'}],
+        'клятва славы': [{key:'oath-glory-peerless',name:'Несравненный атлет',action:'bonus',cost:'channel',desc:'На 10 минут получаете преимущество на проверки Силы и Ловкости; грузоподъёмность и пределы подъёма/толкания/перетаскивания удваиваются, а дальность прыжков увеличивается на 10 футов.'}],
+        'клятва хранителей': [{key:'oath-watchers-watchers-will',name:'Воля стражей',action:'action',cost:'channel',desc:'Вы и выбранные существа в пределах 30 футов получаете преимущество на спасброски Интеллекта, Мудрости и Харизмы на 1 минуту.'}]
+      },
+      cleric: {
+        'домен жизни': [{key:'cleric-life-preserve',name:'Сохранение жизни',action:'action',cost:'channel',roll:'cleric-preserve',desc:'Восстановите хиты существам в пределах 30 футов на суммарно до 5 × уровень жреца. Ни одно существо не может получить больше половины максимума хитов; не действует на нежить и конструктов.'}],
+        'домен света': [{key:'cleric-light-dawn',name:'Сияние рассвета',action:'action',cost:'channel',roll:'2d10',desc:'Все выбранные существа в пределах 30 футов совершают спасбросок Телосложения; при провале получают 2к10 + уровень жреца урона излучением, при успехе — половину.'}],
+        'домен бури': [{key:'cleric-tempest-destructive',name:'Разрушительный гнев',action:'special',cost:'channel',desc:'Когда вы бросаете урон электричеством или громом, вместо броска нанесите максимальный возможный урон. Активируйте до броска урона; Проведение божественной энергии тратится.'}],
+        'домен войны': [{key:'cleric-war-guided',name:'Направленный удар',action:'reaction',cost:'channel',desc:'Когда вы или существо в пределах 30 футов совершает бросок атаки, добавьте +10 к броску после того, как увидели результат, но до объявления попадания или промаха.'}],
+        'домен знаний': [{key:'cleric-knowledge-ages',name:'Знание веков',action:'action',cost:'channel',desc:'На 10 минут получаете владение одним выбранным навыком или инструментом.'}],
+        'домен природы': [{key:'cleric-nature-charm',name:'Очарование животных и растений',action:'action',cost:'channel',desc:'Выбранные звери и растения в пределах 30 футов совершают спасбросок Мудрости; при провале очарованы вами на 1 минуту (до получения урона).'}],
+        'домен обмана': [{key:'cleric-trickery-duplicity',name:'Создать иллюзорную копию',action:'action',cost:'channel',desc:'Создайте иллюзорную копию на 1 минуту. Пока копия существует, вы можете накладывать заклинания так, будто находитесь в её пространстве; вы и союзники получаете преимущество на атаки по существу, если вы и копия расположены в пределах 5 футов от него.'}],
+        'домен кузни': [{key:'cleric-forge-blessing',name:'Благословение ремесленника',action:'hour',cost:'channel',desc:'Проведите ритуал длительностью 1 час, чтобы создать немагический предмет из металла стоимостью не более 100 зм.'}],
+        'домен упокоения': [{key:'cleric-grave-path',name:'Путь к могиле',action:'action',cost:'channel',desc:'Выберите существо в пределах 30 футов. До конца вашего следующего хода оно становится уязвимым ко всему урону от следующей атаки, которая по нему попадёт.'}],
+        'домен порядка': [{key:'cleric-order-demand',name:'Требование порядка',action:'action',cost:'channel',desc:'Каждое выбранное существо по вашему выбору в пределах 30 футов совершает спасбросок Мудрости; при провале очаровано вами до конца вашего следующего хода или пока не получит урон.'}],
+        'домен мира': [{key:'cleric-peace-balm',name:'Бальзам мира',action:'action',cost:'channel',desc:'Переместитесь на расстояние до своей скорости без провоцирования атак. Во время движения можете восстановить хиты существам, проходя в пределах 5 футов от них: суммарно 2к6 + модификатор Мудрости.'}],
+        'домен сумерек': [{key:'cleric-twilight-sanctuary',name:'Сумеречное убежище',action:'action',cost:'channel',desc:'Создайте сферу сумерек радиусом 30 футов на 1 минуту. В конце хода существа, заканчивающего ход в сфере, выберите: временные хиты 1к6 + уровень жреца или завершение эффекта испуга/очарования.'}]
+      },
+      bard: {
+        'коллегия знаний': [
+          {key:'bard-lore-cutting-words',minLevel:3,name:'Острые слова',action:'reaction',cost:'bardic',desc:'Реакцией после броска атаки, проверки характеристики или броска урона существа в пределах 60 футов потратьте кость Вдохновения барда и вычтите её результат из броска. Применяется до объявления результата.'},
+          {key:'bard-lore-peerless-skill',minLevel:14,name:'Бесподобный навык',action:'special',cost:'bardic',desc:'Когда совершаете проверку характеристики, можете добавить кость Вдохновения барда к результату после броска к20.'}
+        ],
+        'коллегия доблести': [
+          {key:'bard-valor-combat-inspiration',minLevel:3,name:'Боевое вдохновение',action:'reaction',cost:'bardic',desc:'Союзник с вашей костью Вдохновения может добавить её к броску урона оружием или реакцией добавить её к КД против одной атаки.'}
+        ],
+        'коллегия мечей': [
+          {key:'bard-swords-defensive-flourish',minLevel:3,name:'Защитный росчерк',action:'special',cost:'bardic',desc:'После попадания рукопашной атакой оружием потратьте кость Вдохновения: добавьте её к урону и к КД до начала следующего хода.'},
+          {key:'bard-swords-slashing-flourish',minLevel:3,name:'Рассеивающий росчерк',action:'special',cost:'bardic',desc:'После попадания оружием добавьте кость Вдохновения к урону цели и другому существу в пределах 5 футов от вас.'},
+          {key:'bard-swords-mobile-flourish',minLevel:3,name:'Толкающий росчерк',action:'special',cost:'bardic',desc:'После попадания оружием добавьте кость Вдохновения к урону и оттолкните цель на 5 + результат кости футов.'}
+        ],
+        'коллегия шёпотов': [
+          {key:'bard-whispers-psychic-blades',minLevel:3,name:'Психические клинки',action:'special',cost:'bardic',roll:'bard-psychic-blades',desc:'При попадании атакой оружием потратьте кость Вдохновения и нанесите дополнительный психический урон: 2к6 (3к6 с 5-го, 5к6 с 10-го, 8к6 с 15-го уровня барда).'}
+        ],
+        'коллегия красноречия': [
+          {key:'bard-eloquence-unsettling-words',minLevel:3,name:'Тревожащие слова',action:'bonus',cost:'bardic',desc:'Бонусным действием потратьте кость Вдохновения и вычтите её результат из следующего спасброска выбранной цели в пределах 60 футов до начала вашего следующего хода.'}
+        ],
+        'коллегия очарования': [
+          {key:'bard-glamour-mantle-inspiration',minLevel:3,name:'Мантия вдохновения',action:'bonus',cost:'bardic',desc:'Потратьте кость Вдохновения: число существ до модификатора Харизмы (минимум 1) в пределах 60 футов получают временные хиты: 5 (8 с 5-го уровня, 11 с 10-го, 14 с 15-го) и могут реакцией переместиться на свою скорость без провоцирования атак.'}
+        ]
+      },
+      rogue: {
+        'вор': [
+          {key:'rogue-thief-fast-hands',minLevel:3,name:'Быстрые руки',action:'bonus',cost:'none',desc:'Используйте Хитрое действие, чтобы совершить проверку Ловкости рук, использовать воровские инструменты для обезвреживания ловушки/открытия замка или взаимодействовать с предметом.'},
+          {key:'rogue-thief-second-story',minLevel:3,name:'Работа на высоте',action:'passive',cost:'none',desc:'Получаете скорость лазания, равную скорости ходьбы, а разбег для прыжка с разбега сокращается до 5 футов.'}
+        ],
+        'убийца': [
+          {key:'rogue-assassin-assassinate',minLevel:3,name:'Убийство',action:'passive',cost:'none',desc:'Преимущество атакующим броскам по существам, которые ещё не совершали ход в бою. Попадание по застигнутой врасплох цели становится критическим.'}
+        ],
+        'мистический ловкач': [
+          {key:'rogue-arcane-mage-hand',minLevel:3,name:'Ловкая рука мага',action:'special',cost:'none',desc:'Невидимая рука мага может переносить предметы, убирать их в контейнеры, доставать предметы из контейнеров и использовать воровские инструменты на расстоянии.'}
+        ],
+        'скаут': [
+          {key:'rogue-scout-skirmisher',minLevel:3,name:'Заступник',action:'reaction',cost:'none',desc:'Когда враг заканчивает ход в пределах 5 футов от вас, можете реакцией переместиться на половину скорости, не провоцируя атаки от этого существа.'}
+        ],
+        'дуэлянт': [
+          {key:'rogue-swashbuckler-fancy-footwork',minLevel:3,name:'Изящная работа ног',action:'passive',cost:'none',desc:'Существо, по которому вы совершили рукопашную атаку в свой ход, не может совершать по вам провоцированные атаки до конца этого хода.'}
+        ]
+      },
+      warlock: {
+        'архифея': [
+          {key:'warlock-fey-presence',minLevel:1,name:'Присутствие фей',action:'action',cost:'fey-presence',desc:'Каждое существо в кубе 10 футов от вас совершает спасбросок Мудрости Сл заклинаний колдуна; при провале становится очарованным или испуганным (на ваш выбор) до конца вашего следующего хода. 1/короткий или продолжительный отдых.'}
+        ],
+        'исчадие': [
+          {key:'warlock-dark-ones-blessing',minLevel:1,name:'Благословение тёмного',action:'passive',cost:'none',roll:'warlock-fiend-temp',desc:'Когда вы уменьшаете хиты враждебного существа до 0, получаете временные хиты, равные модификатору Харизмы + уровень колдуна (минимум 1).'}
+        ],
+        'великий древний': [
+          {key:'warlock-awakened-mind',minLevel:1,name:'Пробуждённый разум',action:'special',cost:'none',desc:'Можете телепатически общаться с существом, которое видите в пределах 30 футов; для понимания вас не требуется общий язык.'}
+        ],
+        'ведьмовской клинок': [
+          {key:'warlock-hexblades-curse',minLevel:1,name:'Проклятие ведьмовского клинка',action:'bonus',cost:'hex-curse',desc:'Прокляните видимое существо в пределах 30 футов на 1 минуту. Добавляйте бонус мастерства к урону по нему; критическое попадание по нему на 19–20. При его смерти восстановите хиты: уровень колдуна + модификатор Харизмы. 1/короткий или продолжительный отдых.'}
+        ]
+      },
+      druid: {
+        'круг луны': [
+          {key:'druid-moon-combat-wild-shape',minLevel:2,name:'Боевой Дикий облик',action:'bonus',cost:'none',desc:'Круг Луны позволяет превращаться в зверя бонусным действием. Выберите допустимую форму через бестиарий; ограничения ПО, плавания и полёта остаются действующими.'},
+          {key:'druid-moon-heal',minLevel:2,name:'Исцеление в зверином облике',action:'bonus',cost:'slot',roll:'druid-moon-heal',desc:'Бонусным действием потратьте ячейку заклинания, чтобы восстановить 1к8 хитов за каждый круг ячейки, максимум 5к8.'},
+          {key:'druid-moon-elemental',minLevel:10,name:'Стихийный облик',action:'bonus',cost:'none',desc:'С 10-го уровня Круга Луны потратьте оба использования Дикого облика, чтобы принять форму элементаля воздуха, земли, огня или воды.'}
+        ],
+        'круг земли': [
+          {key:'druid-land-recovery',minLevel:2,name:'Естественное восстановление',action:'special',cost:'land-recovery',desc:'Один раз после короткого отдыха восстановите ячейки заклинаний суммарного круга не выше половины уровня друида (округляя вверх); ни одна ячейка не может быть 6-го круга или выше.'}
+        ],
+        'круг звёзд': [
+          {key:'druid-starry-form',minLevel:2,name:'Звёздная форма',action:'bonus',cost:'wild-shape',desc:'Потратьте использование Дикого облика и примите звёздную форму на 10 минут. Выберите Созвездие Лучника, Чаши или Дракона; конкретный бонус зависит от выбранного созвездия.'},
+          {key:'druid-starry-archer-attack',minLevel:2,name:'Выстрел Лучника',action:'bonus',cost:'none',roll:'star-archer',desc:'Только в созвездии Лучника: бонусным действием совершите дальнобойную атаку заклинанием по существу в пределах 60 футов. При попадании урон излучением 1к8 + модификатор Мудрости.'},
+          {key:'druid-starry-chalice',minLevel:2,name:'Созвездие Чаши',action:'passive',cost:'none',desc:'Только в созвездии Чаши: когда накладываете заклинание 1-го круга или выше, восстанавливающее хиты, вы или другое существо в пределах 30 футов восстанавливаете дополнительно 1к8 + модификатор Мудрости хитов.'},
+          {key:'druid-starry-dragon',minLevel:2,name:'Созвездие Дракона',action:'passive',cost:'none',desc:'Только в созвездии Дракона: при проверке концентрации и проверках Интеллекта или Мудрости считайте результат к20 ниже 10 как 10.'},
+          {key:'druid-cosmic-omen',minLevel:6,name:'Космическое знамение',action:'reaction',cost:'none',desc:'После завершения продолжительного отдыха бросьте к6: чётное — Благословение, нечётное — Несчастье. Реакцией добавьте или вычтите выпавшее значение из видимой проверки или спасброска существа в 30 футах.'}
+        ]
+      },
+      monk: {
+        'путь открытой ладони': [
+          {key:'monk-open-hand-technique',minLevel:3,name:'Техника открытой ладони',action:'passive',cost:'none',desc:'Когда вы попадаете по существу одной из атак Шквала ударов, можете выбрать эффект: сбить с ног (спасбросок Ловкости), оттолкнуть на 15 футов (спасбросок Силы) или лишить реакций до конца вашего следующего хода.'},
+          {key:'monk-wholeness-body',minLevel:6,name:'Целостность тела',action:'action',cost:'none',roll:'monk-wholeness',desc:'С 6-го уровня действием восстановите хиты в количестве, равном утроенному уровню монаха. Использование — один раз за продолжительный отдых.'}
+        ],
+        'путь тени': [
+          {key:'monk-shadow-arts',minLevel:3,name:'Искусства тени',action:'special',cost:'ki-2',desc:'Потратьте 2 очка Ци, чтобы наложить Тьму, Тёмное зрение, Бесследное передвижение или Тишину без материальных компонентов. Требуются подходящие условия и концентрация, если она указана у заклинания.'},
+          {key:'monk-shadow-step',minLevel:6,name:'Шаг тени',action:'bonus',cost:'none',desc:'С 6-го уровня телепортируйтесь на расстояние до 60 футов из одной области тусклого света или темноты в другую видимую область тусклого света или темноты; до конца хода первая рукопашная атака совершается с преимуществом.'}
+        ],
+        'путь милосердия': [
+          {key:'monk-hand-healing',minLevel:3,name:'Рука исцеления',action:'action',cost:'ki',roll:'monk-healing',desc:'Потратьте 1 очко Ци и коснитесь существа: восстановите хиты в размере кости боевых искусств + модификатор Мудрости. Вместо одной атаки Шквала ударов можно применить это исцеление без дополнительной траты Ци.'},
+          {key:'monk-hand-harm',minLevel:3,name:'Рука вреда',action:'special',cost:'ki',roll:'monk-harm',desc:'Один раз в ход, когда вы попадаете безоружным ударом, потратьте 1 очко Ци, чтобы нанести дополнительный некротический урон в размере кости боевых искусств + модификатор Мудрости.'},
+          {key:'monk-physicians-touch',minLevel:6,name:'Прикосновение целителя',action:'passive',cost:'none',desc:'Когда применяете Руку исцеления, можете также завершить болезнь или одно из состояний: ослеплён, оглушён, парализован, отравлен или ошеломлён. Когда применяете Руку вреда, цель должна пройти спасбросок Телосложения против вашей Сл Ци или стать отравленной до конца вашего следующего хода.'}
+        ]
+      },
+      ranger: {
+        'охотник': [
+          {key:'ranger-hunter-colossus',minLevel:3,name:'Убийца великанов',action:'passive',cost:'none',roll:'ranger-colossus',desc:'Один раз в ход при попадании по существу, у которого не все хиты, нанесите дополнительно 1к8 урона.'},
+          {key:'ranger-hunter-horde',minLevel:3,name:'Разрушитель орд',action:'passive',cost:'none',desc:'Один раз в каждый свой ход при атаке оружием можете совершить ещё одну атаку тем же оружием по другому существу в пределах 5 футов от первоначальной цели и в пределах досягаемости.'},
+          {key:'ranger-hunter-defensive',minLevel:7,name:'Защита от нескольких атак',action:'passive',cost:'none',desc:'После того как существо попало по вам атакой, вы получаете +4 к КД против всех последующих атак этого существа до конца его текущего хода.'}
+        ],
+        'повелитель зверей': [
+          {key:'ranger-beast-command',minLevel:3,name:'Команда спутнику',action:'action',cost:'none',desc:'Действием прикажите зверю-спутнику совершить действие (обычно Атаку, Рывок, Отход, Уклонение или Помощь). Если у вас есть Дополнительная атака, можете заменить одну из атак командой спутнику атаковать. С 7-го уровня можете бонусным действием приказать ему совершить Рывок, Отход или Уклонение. Если не отдаёте приказ, спутник действует самостоятельно и обычно Уклоняется.'},
+          {key:'ranger-beast-exceptional-training',minLevel:7,name:'Исключительная тренировка',action:'passive',cost:'none',desc:'Когда спутник не атакует, вы можете бонусным действием приказать ему совершить Рывок, Отход или Уклонение. Его атаки считаются магическими для преодоления сопротивления и иммунитета к немагическому урону.'},
+          {key:'ranger-beast-bonus-command',minLevel:7,name:'Бонусная команда спутнику',action:'bonus',cost:'none',desc:'Бонусным действием прикажите зверю-спутнику совершить Рывок, Отход или Уклонение. Для команды атаковать по-прежнему требуется действие или замена одной из ваших атак при действии Атака.'}
+        ],
+        'сумрачный охотник': [
+          {key:'ranger-gloom-dread-ambusher',minLevel:3,name:'Засадный удар',action:'passive',cost:'none',roll:'ranger-dread',desc:'Добавьте модификатор Мудрости к инициативе. В первый ход каждого боя скорость увеличивается на 10 футов; если в этот ход вы совершаете действие Атака, одна дополнительная атака наносит ещё 1к8 урона при попадании.'},
+          {key:'ranger-gloom-umbral-sight',minLevel:3,name:'Зрение из тьмы',action:'passive',cost:'none',desc:'Получите тёмное зрение на 60 футов (или увеличьте имеющееся на 30 футов). В темноте вы невидимы для существ, полагающихся на тёмное зрение, чтобы видеть вас в этой темноте.'}
+        ]
+      }
+    };
+    function getSubclassMechanicOptions(char, classId) {
+      const cls = (char.classes || []).find(x => x.classId === classId && x.subclass);
+      if (!cls) return [];
+      const sub = String(cls.subclass).toLowerCase();
+      const map = SUBCLASS_ACTIVE_FEATURES_2014[classId] || {};
+      const key = Object.keys(map).find(k => sub.includes(k) || k.includes(sub));
+      const level = getClassLevelForMechanics(char, classId);
+      return key ? map[key].filter(f => !f.minLevel || level >= f.minLevel) : [];
+    }
+    function useSubclassFeature(key) {
+      const c = getActiveChar(); if (!c) return;
+      const all = ['barbarian','paladin','cleric','druid','monk','ranger','bard','rogue','warlock'].flatMap(id => getSubclassMechanicOptions(c,id));
+      const f = all.find(x => x.key === key); if (!f) return;
+      if (f.cost === 'rage' && !c.rageActive) { showToast('Сначала активируйте Ярость', 'error'); return; }
+      syncMartialResources(c);
+      let spentResource = null;
+      if (f.cost === 'channel') spentResource = { id:'channel-div', amount:1, label:'Проведение божественной энергии' };
+      else if (f.cost === 'ki') spentResource = { id:'ki', amount:1, label:'Очки Ци' };
+      else if (f.cost === 'ki-2') spentResource = { id:'ki', amount:2, label:'Очки Ци' };
+      else if (f.cost === 'wild-shape') spentResource = { id:'wild-shape', amount:1, label:'Дикий облик' };
+      else if (f.cost === 'wild-shape-2') spentResource = { id:'wild-shape', amount:2, label:'Дикий облик' };
+      else if (f.cost === 'bardic') spentResource = { id:'bardic-insp', amount:1, label:'Вдохновение барда' };
+      else if (f.cost === 'fey-presence') spentResource = { id:'warlock-fey-presence', amount:1, label:'Присутствие фей' };
+      else if (f.cost === 'hex-curse') spentResource = { id:'warlock-hex-curse', amount:1, label:'Проклятие ведьмовского клинка' };
+      if (spentResource) {
+        const r = c.classResources.find(x => x.id === spentResource.id);
+        if (!r || Number(r.current || 0) < spentResource.amount) { showToast(`Недостаточно ресурса: ${spentResource.label}`, 'error'); return; }
+        r.current -= spentResource.amount;
+      }
+      if (f.cost === 'slot') {
+        const available = Object.entries(c.spellSlots || {}).filter(([l,v]) => Number(l)>=1 && Number(l)<=9 && (Number(v.total)||0)>(Number(v.used)||0)).map(([l])=>Number(l)).sort((a,b)=>a-b);
+        if (!available.length) { showToast('Нет доступных ячеек заклинаний', 'error'); return; }
+        const tr = state.combat?.turnResources;
+        const isActive = state.combat?.combatants?.[state.combat.activeTurnIndex]?.characterId === c.id;
+        if (isActive && tr && f.action === 'bonus') { if (!tr.bonus) { showToast('Бонусное действие уже использовано', 'error'); return; } tr.bonus = false; }
+        const choices = available.map(l=>`<button onclick="confirmSubclassSlot('${f.key}',${l})" class="surface border rounded-lg p-2 w-full text-sm">${l}-й круг</button>`).join('');
+        openModal(`<div class="p-4 space-y-3"><h3 class="font-bold">${f.name}</h3><p class="text-xs text-muted">Выберите ячейку заклинания.</p>${choices}<button onclick="closeModal()" class="w-full py-2 surface rounded-lg">Отмена</button></div>`);
+        return;
+      }
+      if (f.cost === 'land-recovery') {
+        c.landRecoveryUsed = c.landRecoveryUsed || false;
+        if (c.landRecoveryUsed) { showToast('Естественное восстановление уже использовано до продолжительного отдыха', 'error'); return; }
+        if (!c.landRecoveryReady) { showToast('Сначала завершите короткий отдых', 'error'); return; }
+        const budget = Math.min(5, Math.ceil(getClassLevelForMechanics(c,'druid')/2));
+        const available = [1,2,3,4,5].filter(l => (Number(c.spellSlots?.[l]?.used)||0) > 0);
+        if (!available.length) { showToast('Нет потраченных ячеек 1–5 круга для восстановления', 'info'); return; }
+        window._landRecoveryPick = {};
+        const renderPick = () => {
+          const total = Object.entries(window._landRecoveryPick || {}).reduce((n,[l,count]) => n + Number(l)*count,0);
+          openModal(`<div class="p-4 space-y-3"><h3 class="font-bold">Естественное восстановление</h3><p class="text-xs text-muted">Друид ${getClassLevelForMechanics(c,'druid')}-го уровня восстанавливает ячейки суммарного круга не более ${budget}. Ячейки 6-го круга и выше недоступны.</p>${available.map(l=>{const used=Number(c.spellSlots[l].used)||0;const count=window._landRecoveryPick[l]||0;return `<div class="flex items-center justify-between surface border rounded-xl p-3"><span class="text-sm">${l}-й круг · потрачено ${used}</span><div class="flex items-center gap-2"><button onclick="window._landRecoveryPick[${l}]=Math.max(0,(window._landRecoveryPick[${l}]||0)-1);renderLandRecoveryPick()" class="px-2 py-1 surface border rounded">−</button><b>${count}</b><button onclick="window._landRecoveryPick[${l}]=Math.min(${used},(window._landRecoveryPick[${l}]||0)+1);renderLandRecoveryPick()" class="px-2 py-1 surface border rounded">+</button></div></div>`;}).join('')}<div class="text-sm font-bold text-center">Выбрано: ${total}/${budget}</div><div class="flex justify-end gap-2"><button onclick="window._landRecoveryPick=null;closeModal()" class="surface border px-3 py-2 rounded-xl text-sm">Отмена</button><button onclick="confirmLandRecovery()" ${total<1||total>budget?'disabled':''} class="accent-bg px-4 py-2 rounded-xl text-sm font-bold disabled:opacity-40">Восстановить</button></div></div>`);
+        };
+        window.renderLandRecoveryPick = renderPick; renderPick(); return;
+      }
+      if (key === 'monk-wholeness-body' && c.wholenessBodyUsed) { showToast('Целостность тела уже использована до продолжительного отдыха', 'error'); return; }
+      if (key === 'druid-cosmic-omen' && c.cosmicOmen?.used) { showToast('Космическое знамение уже использовано до продолжительного отдыха', 'error'); return; }
+      if (key === 'druid-starry-archer-attack' && c.starryForm?.kind !== 'archer') { showToast('Сначала примите Звёздную форму: Лучник', 'error'); return; }
+      if (key === 'druid-starry-chalice' && c.starryForm?.kind !== 'chalice') { showToast('Эффект действует только в созвездии Чаши', 'error'); return; }
+      if (key === 'druid-starry-dragon' && c.starryForm?.kind !== 'dragon') { showToast('Эффект действует только в созвездии Дракона', 'error'); return; }
+      const tr = state.combat?.turnResources;
+      if (tr && state.combat?.combatants?.[state.combat.activeTurnIndex]?.characterId === c.id && ['action','bonus','reaction'].includes(f.action)) {
+        if (!tr[f.action]) { showToast('Это действие уже использовано', 'error'); if (spentResource) c.classResources.find(x=>x.id===spentResource.id).current += spentResource.amount; return; }
+        tr[f.action] = false;
+      }
+      if (key === 'monk-wholeness-body') c.wholenessBodyUsed = true;
+      if (key === 'druid-moon-combat-wild-shape' || key === 'druid-moon-elemental') {
+        closeModal();
+        window._summonModalFilter = 'wildshape';
+        openSummonBestiaryModal('wildshape');
+        addCombatLog(`Круг Луны: ${f.name} — выбор формы через бестиарий`);
+        render(); return;
+      }
+      let roll = f.roll;
+      if (roll === 'barb-storm') { const bl=getClassLevelForMechanics(c,'barbarian'); roll = String(Math.min(6,2+Math.floor(Math.max(0,bl-1)/5))); }
+      if (roll === 'cleric-preserve') roll = String(5 * getClassLevelForMechanics(c,'cleric'));
+      if (roll === 'monk-wholeness') roll = String(3 * getClassLevelForMechanics(c,'monk'));
+      if (roll === 'monk-healing' || roll === 'monk-harm') roll = `1d${getMonkMartialArtsDie(getClassLevelForMechanics(c,'monk'))}${(computeDerived(c).mods.WIS||0)>=0?'+':''}${computeDerived(c).mods.WIS||0}`;
+      if (roll === 'bard-psychic-blades') { const bl=getClassLevelForMechanics(c,'bard'); roll=bl>=15?'8d6':bl>=10?'5d6':bl>=5?'3d6':'2d6'; }
+      if (roll === 'warlock-fiend-temp') {
+        const wl=getClassLevelForMechanics(c,'warlock'); const temp=Math.max(1,wl+(computeDerived(c).mods.CHA||0));
+        c.hp.temp=Math.max(Number(c.hp.temp)||0,temp); addCombatLog(`Благословение тёмного: временные хиты ${temp}`);
+        openModal(`<div class="p-5 space-y-3"><h3 class="font-bold">Благословение тёмного</h3><p class="text-sm">Получено ${temp} временных хитов. Они не складываются с другими временными хитами; сохранено большее значение.</p><button onclick="closeModal();render()" class="accent-bg w-full py-2 rounded-xl">Готово</button></div>`); render(); return;
+      }
+      if (roll === 'ranger-colossus') roll = '1d8';
+      if (roll === 'ranger-dread') roll = '1d8';
+      if (roll === 'star-archer') roll = `1d8${(computeDerived(c).mods.WIS||0)>=0?'+':''}${computeDerived(c).mods.WIS||0}`;
+      if (key === 'druid-starry-form') {
+        openModal(`<div class="p-5 space-y-3"><h3 class="font-bold text-lg">Звёздная форма</h3><p class="text-sm text-muted">Выберите созвездие. Форма длится 10 минут.</p><div class="grid grid-cols-1 gap-2"><button onclick="selectDruidStarryForm('archer')" class="surface border rounded-xl p-3 text-left"><b>Лучник</b><div class="text-xs text-muted">Бонусным действием совершайте дальнобойную атаку заклинанием.</div></button><button onclick="selectDruidStarryForm('chalice')" class="surface border rounded-xl p-3 text-left"><b>Чаша</b><div class="text-xs text-muted">Когда накладываете заклинание, восстанавливающее хиты, дополнительно исцелите себя или существо рядом.</div></button><button onclick="selectDruidStarryForm('dragon')" class="surface border rounded-xl p-3 text-left"><b>Дракон</b><div class="text-xs text-muted">При проверках концентрации и Интеллекта/Мудрости не бросайте ниже 10 на к20.</div></button></div></div>`);
+        render(); return;
+      }
+      if (key === 'druid-cosmic-omen') {
+        c.cosmicOmen = c.cosmicOmen || { roll: Math.floor(Math.random()*6)+1, used:false };
+        if (c.cosmicOmen.used) { showToast('Космическое знамение уже использовано до продолжительного отдыха', 'error'); return; }
+        const omen = c.cosmicOmen.roll % 2 === 0 ? 'Благословение: добавьте значение к броску' : 'Несчастье: вычтите значение из броска';
+        c.cosmicOmen.used = true;
+        openModal(`<div class="p-5 space-y-3"><h3 class="font-bold text-lg">Космическое знамение</h3><div class="text-center text-4xl font-black">${c.cosmicOmen.roll}</div><p class="text-sm">${omen}. Значение применяется реакцией к броску атаки, проверке характеристики или спасброску существа, которое вы видите в пределах 30 футов.</p><button onclick="closeModal();render()" class="accent-bg w-full py-2 rounded-lg">Применено</button></div>`);
+        render(); return;
+      }
+      if (roll) {
+        if (roll === '2d10') roll = `2d10+${getClassLevelForMechanics(c,'cleric')}`;
+        if (roll === 'druid-moon-heal') roll = '1d8';
+        addCombatLog(`Подкласс: ${f.name}`); closeModal(); showRollModal(f.name, roll); 
+      } else {
+        addCombatLog(`Подкласс: ${f.name}`);
+        openModal(`<div class="p-5 space-y-3"><h3 class="font-bold text-lg">${f.name}</h3><p class="text-sm">${f.desc}</p><p class="text-[11px] text-muted">Действие: ${f.action === 'passive' ? 'пассивный эффект' : f.action === 'special' ? 'особое применение' : f.action === 'bonus' ? 'бонусное действие' : f.action === 'reaction' ? 'реакция' : f.action === 'hour' ? '1 час' : 'действие'}${f.cost === 'channel' ? ' · потрачено Проведение божественной энергии' : ''}</p><button onclick="closeModal();render()" class="accent-bg w-full py-2 rounded-xl text-sm font-bold">Применено</button></div>`);
+      }
+      render();
+    }
+    function selectDruidStarryForm(kind) {
+      const c=getActiveChar(); if(!c) return;
+      const names={archer:'Лучник',chalice:'Чаша',dragon:'Дракон'};
+      c.starryForm={kind,name:names[kind]||'Лучник',startedAt:Date.now(),durationMinutes:10};
+      addCombatLog(`Друид: Звёздная форма — ${c.starryForm.name} (10 минут)`);
+      closeModal(); showToast(`Звёздная форма: ${c.starryForm.name}`, 'success'); render();
+    }
+
+    function confirmLandRecovery() {
+      const c=getActiveChar(); const pick=window._landRecoveryPick||{};
+      const total=Object.entries(pick).reduce((n,[l,count])=>n+Number(l)*count,0);
+      const budget=Math.min(5,Math.ceil(getClassLevelForMechanics(c,'druid')/2));
+      if (!c || c.landRecoveryUsed || total<1 || total>budget) return;
+      Object.entries(pick).forEach(([l,count])=>{const slot=c.spellSlots?.[l];if(slot)slot.used=Math.max(0,(Number(slot.used)||0)-count);});
+      c.landRecoveryUsed=true; c.landRecoveryReady=false; window._landRecoveryPick=null; closeModal();
+      addCombatLog('Круг Земли: Естественное восстановление'); showToast('Ячейки заклинаний восстановлены', 'success'); render();
+    }
+
+    function confirmSubclassSlot(key, level) {
+      const c = getActiveChar(); const f = getSubclassMechanicOptions(c,'druid').find(x=>x.key===key); const slot=c?.spellSlots?.[level];
+      if (!f || !slot || (Number(slot.total)||0)<=(Number(slot.used)||0)) { showToast('Ячейка недоступна', 'error'); return; }
+      slot.used=(Number(slot.used)||0)+1; closeModal();
+      if (key==='druid-moon-heal') showRollModal('Исцеление в зверином облике', `${level}d8`);
+      addCombatLog(`Круг Луны: исцеление ячейкой ${level}-го круга`); render();
+    }
+
+    function renderSubclassMechanicCards(char, classId, title) {
+      const opts = getSubclassMechanicOptions(char,classId);
+      if (!opts.length) return '';
+      return `<div class="surface border rounded-xl p-3 space-y-2"><b>${title}</b>${opts.map(f=>`<div class="elevated border rounded-lg p-2 space-y-1"><div class="flex items-center justify-between gap-2"><span class="text-xs font-semibold">${f.name}</span><span class="text-[10px] text-muted">${f.action==='bonus'?'Бонусное':f.action==='reaction'?'Реакция':f.action==='passive'?'Пассивно':f.action==='special'?'Особое':f.action==='hour'?'1 час':'Действие'}</span></div><p class="text-[11px] text-muted">${f.desc}</p><button onclick="useSubclassFeature('${f.key}')" class="accent-bg w-full py-1.5 rounded-lg text-[11px] font-bold">${f.cost==='channel'?'Использовать · Проведение':'Применить'}</button></div>`).join('')}</div>`;
+    }
+
+    function getBardInspirationDie(level) { return level>=15?12:level>=10?10:level>=5?8:6; }
+    function grantBardicInspiration() {
+      const c=getActiveChar(); if(!c) return;
+      syncMartialResources(c);
+      const r=c.classResources.find(x=>x.id==='bardic-insp');
+      if(!r || r.current<1) { showToast('Нет доступных костей Вдохновения барда','error'); return; }
+      const active=state.combat?.combatants?.[state.combat.activeTurnIndex];
+      if(active?.characterId===c.id && state.combat?.turnResources) {
+        if(!state.combat.turnResources.bonus) { showToast('Бонусное действие уже использовано','error'); return; }
+        state.combat.turnResources.bonus=false;
+      }
+      const targets=(state.combat?.combatants||[]).filter(x=>x.characterId!==c.id);
+      const die=getBardInspirationDie(getClassLevelForMechanics(c,'bard'));
+      if(!targets.length) {
+        r.current--; c.bardicInspirationGiven=(c.bardicInspirationGiven||0)+1;
+        addCombatLog(`Бард: передана кость Вдохновения к${die} (получатель отмечается вручную)`);
+        showToast(`Кость Вдохновения к${die} потрачена; отметьте её у союзника`,'success'); render(); return;
+      }
+      openModal(`<div class="p-4 space-y-3"><h3 class="font-bold text-lg">Вдохновение барда · к${die}</h3><p class="text-xs text-muted">Выберите союзника в боевом трекере. Кость можно добавить к одной проверке характеристики, броску атаки или спасброску в течение 10 минут.</p>${targets.map((t,i)=>`<button onclick="confirmBardInspiration(${i},${die})" class="surface border rounded-xl p-3 w-full text-left text-sm">${esc(t.name||'Союзник')}</button>`).join('')}<button onclick="closeModal()" class="w-full surface py-2 rounded-lg text-sm">Отмена</button></div>`);
+      window._bardInspirationTargets=targets.map(t=>t.id);
+    }
+    function confirmBardInspiration(index,die) {
+      const c=getActiveChar(); const ids=window._bardInspirationTargets||[]; const target=(state.combat?.combatants||[]).find(x=>x.id===ids[index]);
+      const r=c?.classResources?.find(x=>x.id==='bardic-insp'); if(!target||!r||r.current<1) { showToast('Не удалось передать вдохновение','error'); return; }
+      r.current--; target.bardicInspiration={die,sourceCharacterId:c.id,expiresAt:Date.now()+600000};
+      addCombatLog(`Бард передал ${target.name||'союзнику'} Вдохновение к${die}`); closeModal(); render();
+    }
+    function useRogueSneakAttack() {
+      const c=getActiveChar(); if(!c) return;
+      const lvl=getClassLevelForMechanics(c,'rogue'); if(!lvl) return;
+      const inCombat=Boolean(state.combat?.active);
+      const key=inCombat?`${state.combat?.round||0}:${state.combat?.activeTurnIndex??'free'}`:null;
+      if(key && c.sneakAttackTurnKey===key) { showToast('Скрытая атака уже применена в этом ходу','error'); return; }
+      const dice=Math.ceil(lvl/2); if(key) c.sneakAttackTurnKey=key;
+      addCombatLog(`Плут: Скрытая атака ${dice}к6 (условия попадания подтверждены игроком)`);
+      showRollModal('Скрытая атака · дополнительный урон',`${dice}d6`); render();
+    }
+    function useRogueCunningAction(kind) {
+      const c=getActiveChar(); if(!c) return;
+      const lvl=getClassLevelForMechanics(c,'rogue'); if(lvl<2) return;
+      const active=state.combat?.combatants?.[state.combat.activeTurnIndex];
+      if(active?.characterId===c.id && state.combat?.turnResources) {
+        if(!state.combat.turnResources.bonus) { showToast('Бонусное действие уже использовано','error'); return; }
+        state.combat.turnResources.bonus=false;
+      }
+      const names={dash:'Рывок',disengage:'Отход',hide:'Засада'};
+      addCombatLog(`Плут: Хитрое действие — ${names[kind]}`);
+      openModal(`<div class="p-5 space-y-3"><h3 class="font-bold">Хитрое действие: ${names[kind]}</h3><p class="text-sm">${kind==='dash'?'Совершите действие Рывок бонусным действием.':kind==='disengage'?'Совершите действие Отход бонусным действием.':'Совершите действие Засада бонусным действием; выполните проверку Ловкости (Скрытность).'}</p><button onclick="closeModal();render()" class="accent-bg w-full py-2 rounded-xl">Применено</button></div>`);
+      render();
+    }
+    function useWarlockPactSlotRecovery() {
+      const c=getActiveChar(); if(!c) return;
+      const ps=getCharPactSlots(c); if(!ps || ps.used<=0) { showToast('Все ячейки Магии договора уже восстановлены','info'); return; }
+      const r=(c.classResources||[]).find(x=>x.id==='pact-magic');
+      if(r && r.current<=0) { showToast('Нет доступных применений восстановления','error'); return; }
+      if(r) r.current--;
+      c.pactSlots=c.pactSlots||{used:0}; c.pactSlots.used=0;
+      addCombatLog('Колдун: восстановлены все ячейки Магии договора'); showToast('Ячейки Магии договора восстановлены','success'); render();
+    }
+    function useArcaneRecovery() {
+      const c=getActiveChar(); if(!c) return;
+      syncMartialResources(c);
+      const level=getClassLevelForMechanics(c,'wizard');
+      const r=c.classResources.find(x=>x.id==='arcane-recovery');
+      if(level<2 || !r || r.current<1) { showToast('Магическое восстановление недоступно','error'); return; }
+      const budget=Math.ceil(level/2);
+      const slots=Object.entries(c.spellSlots||{}).map(([k,v])=>({level:Number(k),total:Number(v.total)||0,used:Number(v.used)||0})).filter(x=>x.level>=1&&x.level<=5&&x.used>0).sort((a,b)=>a.level-b.level);
+      if(!slots.length) { showToast('Нет потраченных ячеек 1–5 кругов','info'); return; }
+      openModal(`<div class="p-4 border-b border-[var(--border-color)] flex items-center justify-between"><h3 class="font-bold text-lg">Магическое восстановление</h3><button onclick="closeModal()">✕</button></div><div class="p-4 space-y-3"><p class="text-xs text-muted">После короткого отдыха восстановите потраченные ячейки. Сумма кругов не больше ${budget}; ячейки 6-го круга и выше восстановить нельзя. Используется один раз до следующего продолжительного отдыха.</p>${slots.map(x=>`<label class="surface border rounded-xl p-3 flex items-center justify-between text-sm"><span>${x.level} круг · потрачено ${x.used}</span><input type="number" id="arcaneRecovery${x.level}" min=0 max=${x.used} value=0 class="w-16 surface border rounded-lg p-1 text-center" data-level="${x.level}"></label>`).join('')}<div class="text-xs text-muted">Бюджет кругов: ${budget}</div><button onclick="confirmArcaneRecovery(${budget})" class="accent-bg w-full py-2 rounded-xl text-sm font-bold">Восстановить выбранные ячейки</button></div>`);
+    }
+    function confirmArcaneRecovery(budget) {
+      const c=getActiveChar(); if(!c) return;
+      const r=c.classResources.find(x=>x.id==='arcane-recovery');
+      if(!r||r.current<1) { showToast('Магическое восстановление уже использовано','error'); return; }
+      let spent=0, restored=0; const selections=[];
+      for(let lvl=1;lvl<=5;lvl++) {
+        const el=document.getElementById('arcaneRecovery'+lvl); if(!el) continue;
+        const n=Math.max(0,Math.min(Number(el.max)||0,Math.floor(Number(el.value)||0)));
+        const slot=c.spellSlots?.[lvl]; const actual=Math.min(n,Number(slot?.used)||0);
+        selections.push({lvl,actual}); spent+=actual*lvl; restored+=actual;
+      }
+      if(spent>budget) { showToast(`Превышен лимит ${budget} кругов`,'error'); return; }
+      selections.forEach(({lvl,actual})=>{ if(actual>0) c.spellSlots[lvl].used=(Number(c.spellSlots[lvl].used)||0)-actual; });
+      if(!restored) { showToast('Выберите хотя бы одну ячейку','error'); return; }
+      r.current--; closeModal(); addCombatLog(`Волшебник: Магическое восстановление — восстановлено ячеек: ${restored}, кругов: ${spent}/${budget}`); showToast(`Восстановлено ячеек: ${restored}`,'success'); render();
+    }
+    function useFlashOfGenius() {
+      const c=getActiveChar(); if(!c) return;
+      syncMartialResources(c);
+      const r=c.classResources.find(x=>x.id==='flash-of-genius');
+      const bonus=Math.max(1,computeDerived(c).mods.INT||0);
+      if(!r||r.current<1) { showToast('Нет доступных применений Гениальной находчивости','error'); return; }
+      openModal(`<div class="p-4 space-y-3"><h3 class="font-bold text-lg">Гениальная находчивость</h3><p class="text-sm text-muted">Реакцией добавьте +${bonus} к проверке характеристики или спасброску, который совершаете вы или другое существо в пределах 30 футов.</p><label class="text-xs text-muted">Кому помогаете?</label><input id="flashGeniusTarget" class="w-full surface border rounded-xl p-2 text-sm" placeholder="Имя персонажа"/><button onclick="confirmFlashOfGenius()" class="accent-bg w-full py-2 rounded-xl text-sm font-bold">Потратить применение</button></div>`);
+    }
+    function confirmFlashOfGenius() {
+      const c=getActiveChar(); const r=c?.classResources?.find(x=>x.id==='flash-of-genius');
+      if(!r||r.current<1) { showToast('Ресурс исчерпан','error'); return; }
+      const target=document.getElementById('flashGeniusTarget')?.value?.trim()||'союзнику или себе';
+      const bonus=Math.max(1,computeDerived(c).mods.INT||0); r.current--;
+      closeModal(); addCombatLog(`Изобретатель: Гениальная находчивость — ${target}, +${bonus} к проверке или спасброску`); showToast(`Применено: +${bonus}`,'success'); render();
+    }
+
+    function renderArcaneArtificerMechanics(char) {
+      const wizard=getClassLevelForMechanics(char,'wizard');
+      const artificer=getClassLevelForMechanics(char,'artificer');
+      if(!wizard&&!artificer) return '';
+      syncMartialResources(char);
+      const derived=computeDerived(char);
+      const recovery=char.classResources.find(x=>x.id==='arcane-recovery');
+      const genius=char.classResources.find(x=>x.id==='flash-of-genius');
+      const infusionCount=artificer>=18?6:artificer>=14?5:artificer>=10?4:artificer>=6?3:2;
+      return `<div class="card border rounded-2xl p-4 space-y-3"><div class="flex items-center justify-between"><h3 class="font-bold text-base">Механики волшебника и изобретателя</h3><span class="text-[10px] text-muted">D&D 5e · 2014</span></div>
+      ${wizard>=2?`<div class="surface border rounded-xl p-3 space-y-2"><div class="flex justify-between"><b>Магическое восстановление · Волшебник ${wizard}</b><strong>${recovery.current}/${recovery.max}</strong></div><p class="text-xs text-muted">Один раз в день после короткого отдыха восстановите ячейки суммарным кругом до ${Math.ceil(wizard/2)}. Нельзя восстанавливать ячейки 6-го круга и выше.</p><button onclick="useArcaneRecovery()" class="accent-bg w-full py-2 rounded-lg text-xs font-bold" ${recovery.current<1?'disabled':''}>Выбрать ячейки для восстановления</button></div>`:''}
+      ${wizard>=18?`<div class="surface border rounded-xl p-3 space-y-1"><b>Мастерство заклинаний · Волшебник 18</b><p class="text-xs text-muted">Выберите один заговор? Нет: одно заклинание 1-го круга и одно 2-го круга из книги заклинаний. Эти два заклинания можно накладывать на низшем круге без расхода ячеек, если они подготовлены.</p></div>`:''}
+      ${wizard>=20?`<div class="surface border rounded-xl p-3 space-y-1"><b>Фирменные заклинания · Волшебник 20</b><p class="text-xs text-muted">Два фирменных заклинания 3-го круга можно накладывать по одному разу на низшем круге без расхода ячеек; восстанавливаются после короткого или продолжительного отдыха.</p></div>`:''}
+      ${artificer?`<div class="surface border rounded-xl p-3 space-y-2"><div class="flex justify-between"><b>Изобретатель ${artificer}</b><span class="text-xs font-bold">Инфузии: до ${infusionCount} известных / ${artificer>=18?6:artificer>=14?5:artificer>=10?4:artificer>=6?3:2} активных</span></div><p class="text-xs text-muted">Инфузии и предметы уже управляются через раздел классовых особенностей. Сл заклинаний: ${8+derived.pb+derived.mods.INT}. Фокусировка заклинаний через инструменты изобретателя.</p>${artificer>=7?`<div class="flex justify-between text-xs"><span>Гениальная находчивость</span><b>${genius.current}/${genius.max}</b></div><p class="text-xs text-muted">Реакцией добавьте +${Math.max(1,derived.mods.INT)} к проверке характеристики или спасброску существу в пределах 30 футов.</p><button onclick="useFlashOfGenius()" class="accent-bg w-full py-2 rounded-lg text-xs font-bold" ${genius.current<1?'disabled':''}>Гениальная находчивость · реакция</button>`:''}${artificer>=11?`<div class="surface border rounded-lg p-2 text-xs"><b>Предмет с хранящим заклинание (11 ур.)</b><p class="text-muted mt-1">После продолжительного отдыха вложите заклинание 1-го или 2-го круга с временем накладывания 1 действие. Предмет хранит его 10 использований или 2 × модификатор Интеллекта, если меньше.</p></div>`:''}</div>`:''}
+      ${renderSubclassMechanicCards(char,'wizard','Особенности магической школы волшебника')}${renderSubclassMechanicCards(char,'artificer','Особенности специалиста изобретателя')}</div>`;
+    }
+
+    function renderExpertClassMechanics(char) {
+      const bard=getClassLevelForMechanics(char,'bard'), rogue=getClassLevelForMechanics(char,'rogue'), warlock=getClassLevelForMechanics(char,'warlock');
+      if(!bard&&!rogue&&!warlock) return '';
+      syncMartialResources(char);
+      const insp=char.classResources.find(x=>x.id==='bardic-insp');
+      const die=bard?getBardInspirationDie(bard):6;
+      const derived=computeDerived(char);
+      const pact=warlock?getCharPactSlots(char):null;
+      const rogueDice=Math.ceil(rogue/2);
+      return `<div class="card border rounded-2xl p-4 space-y-3"><div class="flex items-center justify-between"><h3 class="font-bold text-base">Механики барда, плута и колдуна</h3><span class="text-[10px] text-muted">D&D 5e · 2014</span></div>
+      ${bard?`<div class="surface border rounded-xl p-3 space-y-2"><div class="flex justify-between"><b>Вдохновение барда · к${die}</b><strong>${insp.current}/${insp.max}</strong></div><p class="text-xs text-muted">Бонусным действием передайте союзнику кость к${die}; он может добавить её к броску атаки, проверке характеристики или спасброску в течение 10 минут. Сл восстановления: ${bard>=5?'короткий или продолжительный отдых':'продолжительный отдых'}.</p><button onclick="grantBardicInspiration()" class="accent-bg w-full py-2 rounded-lg text-xs font-bold">Передать Вдохновение</button></div>`:''}
+      ${rogue?`<div class="surface border rounded-xl p-3 space-y-2"><div class="flex justify-between"><b>Плут ${rogue} · Скрытая атака</b><strong>${rogueDice}к6</strong></div><p class="text-xs text-muted">Один раз за ход при соблюдении условий: преимущество на атаку либо подходящий союзник рядом с целью и отсутствие помехи. Оружие должно быть дальнобойным или обладать свойством «Фехтовальное».</p><button onclick="useRogueSneakAttack()" class="accent-bg w-full py-2 rounded-lg text-xs font-bold">Добавить Скрытую атаку · ${rogueDice}к6</button>${rogue>=2?`<div class="grid grid-cols-3 gap-2"><button onclick="useRogueCunningAction('dash')" class="surface border py-2 rounded-lg text-[11px]">Рывок</button><button onclick="useRogueCunningAction('disengage')" class="surface border py-2 rounded-lg text-[11px]">Отход</button><button onclick="useRogueCunningAction('hide')" class="surface border py-2 rounded-lg text-[11px]">Засада</button></div><p class="text-[10px] text-muted">Хитрое действие использует бонусное действие.</p>`:''}</div>`:''}
+      ${warlock?`<div class="surface border rounded-xl p-3 space-y-2"><div class="flex justify-between"><b>Магия договора · Колдун ${warlock}</b><strong>${pact?`${pact.total-pact.used}/${pact.total} ячеек`:'ячейки не настроены'}</strong></div><p class="text-xs text-muted">Круг ячеек договора: ${pact?.level||'—'}. Все ячейки восстанавливаются после короткого или продолжительного отдыха. Заклинания договора накладываются на максимальном доступном круге.</p>${warlock>=20?`<button onclick="useWarlockPactSlotRecovery()" class="accent-bg w-full py-2 rounded-lg text-xs font-bold">Мистический мастер · восстановить ячейки</button>`:''}</div>`:''}
+      ${renderSubclassMechanicCards(char,'bard','Особенности коллегии барда')}${renderSubclassMechanicCards(char,'rogue','Особенности архетипа плута')}${renderSubclassMechanicCards(char,'warlock','Особенности покровителя колдуна')}</div>`;
+    }
+
+    function renderUniqueMartialMechanics(char) {
+      syncMartialResources(char);
+      const barb = getClassLevelForMechanics(char,'barbarian');
+      const pal = getClassLevelForMechanics(char,'paladin');
+      const cleric = getClassLevelForMechanics(char,'cleric');
+      if (!barb && !pal && !cleric) return '';
+      const rage = char.classResources.find(x=>x.id==='rage');
+      const channel = char.classResources.find(x=>x.id==='channel-div');
+      const rageBonus = barb >= 16 ? 4 : barb >= 9 ? 3 : 2;
+      return `<div class="card border rounded-2xl p-4 space-y-3"><div class="flex items-center justify-between"><h3 class="font-bold text-base">Классовые боевые механики</h3><span class="text-[10px] text-muted">D&D 5e · 2014</span></div>
+        ${barb ? `<div class="surface border rounded-xl p-3 space-y-2"><div class="flex items-center justify-between"><b>Ярость · Варвар ${barb}</b><span class="text-xs font-bold">${rage.current}/${rage.max}</span></div><div class="text-xs text-muted">Бонусное действие. +${rageBonus} к урону рукопашными атаками оружием, использующими Силу; сопротивление дробящему, колющему и рубящему урону. Нельзя поддерживать концентрацию или накладывать заклинания. Длится до конца вашего следующего хода, если не атаковали врага и не получили урон.</div><div class="flex gap-2"><button onclick="toggleBarbarianRage()" class="${char.rageActive?'bg-red-600 text-white':'accent-bg'} flex-1 py-2 rounded-lg text-xs font-bold">${char.rageActive?'Завершить ярость':'Войти в ярость'}</button>${char.rageActive?'<span class="text-xs text-red-300 self-center">Активна</span>':''}</div></div>` : ''}
+        ${pal >= 2 ? `<div class="surface border rounded-xl p-3 space-y-2"><b>Божественная кара · Паладин ${pal}</b><p class="text-xs text-muted">После попадания рукопашной атакой оружием потратьте ячейку заклинания и бросьте урон излучением. Максимум 5к8 (6к8 против исчадий и нежити).</p><button onclick="usePaladinDivineSmite()" class="accent-bg w-full py-2 rounded-lg text-xs font-bold">Применить Божественную кару</button></div>` : ''}
+        ${(cleric >= 2 || pal >= 3) ? `<div class="surface border rounded-xl p-3 space-y-2"><div class="flex justify-between"><b>Проведение божественной энергии</b><span class="text-xs font-bold">${channel.current}/${channel.max}</span></div><p class="text-xs text-muted">Восстановление после короткого или продолжительного отдыха. Сл спасброска заклинаний: ${8+computeDerived(char).pb+computeDerived(char).mods.WIS} (жрец) / ${8+computeDerived(char).pb+computeDerived(char).mods.CHA} (паладин).</p>${cleric>=2?'<button onclick="useClericTurnUndead()" class="accent-bg w-full py-2 rounded-lg text-xs font-bold">Изгнать нежить</button>':''}</div>` : ''}
+        ${renderSubclassMechanicCards(char,'barbarian','Особенности пути варвара')}
+        ${renderSubclassMechanicCards(char,'paladin','Особенности священной клятвы')}
+        ${renderSubclassMechanicCards(char,'cleric','Особенности божественного домена')}
+        ${renderSubclassMechanicCards(char,'druid','Особенности круга друида')}
+        ${renderSubclassMechanicCards(char,'monk','Особенности традиции монаха')}
+        ${renderSubclassMechanicCards(char,'ranger','Особенности архетипа следопыта')}
+      </div>`;
+    }
+
     function renderSheetCombat(char, d) {
       const isDying = char.hp.current === 0;
       const ds = char.deathSaves || { successes: 0, failures: 0 };
       return `
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+          <div class="lg:col-span-12">${renderUniqueMartialMechanics(char)}${renderNatureClassMechanics(char)}${renderExpertClassMechanics(char)}${renderArcaneArtificerMechanics(char)}</div>
           <div class="lg:col-span-6 space-y-4">
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
               <div class="card border rounded-2xl p-3 text-center"><div class="text-xs text-muted">КД</div><div class="text-2xl font-black">${d.ac}</div><div class="text-[10px] text-muted truncate" title="${esc(d.acNote)}">${esc(d.acNote)}</div></div>
@@ -10661,7 +11263,9 @@ function computeDerived(char) {
                   const abMod = d.mods[abKey];
                   const isProf = isWeaponProficient(char, w, d.proficiencies);
                   const attOk = isItemAttunementActive(char, w);
-                  const magicPlus = attOk ? (w.plus || 0) : 0;
+                  const activeWeaponInfusion = (char.activeInfusions || []).find(x => x.targetName && x.targetName.toLowerCase() === String(w.name || '').toLowerCase() && getInfusionById(x.infusionId)?.kind === 'weapon');
+                  const infusionWeaponBonus = activeWeaponInfusion ? (Number(activeWeaponInfusion.bonusOverride) || (activeWeaponInfusion.source === 'artificer' && getArtificerLevel(char) >= 10 ? 2 : (getInfusionById(activeWeaponInfusion.infusionId)?.bonus || 0))) : 0;
+                  const magicPlus = (attOk ? (w.plus || 0) : 0) + infusionWeaponBonus;
                   const cFeats = char.feats || [];
                   const fStyles = [...Object.values(char.selectedFeatures || {})];
                   const hasArchery = fStyles.some(v => String(v).includes('Стрельба'));
@@ -10677,7 +11281,8 @@ function computeDerived(char) {
                   const singleMeleeInHands = !isRangedWep && !useTwoHands && inHands.filter(x => x._kind === 'weapon').length === 1;
                   const styleDmg = (hasDueling && singleMeleeInHands) ? 2 : 0;
                   const atkBonus = abMod + (isProf ? d.pb : 0) + magicPlus + styleAtk + (usePowerAtk ? -5 : 0);
-                  const dmgFormula = (w.twoHanded && w.versatileFormula ? w.versatileFormula : w.damageFormula) + fmtMod(abMod + magicPlus + styleDmg + (usePowerAtk ? 10 : 0));
+                  const rageDamage = char.rageActive && abKey === 'STR' && !isRangedWep ? (getClassLevelForMechanics(char, 'barbarian') >= 16 ? 4 : getClassLevelForMechanics(char, 'barbarian') >= 9 ? 3 : 2) : 0;
+                  const dmgFormula = (w.twoHanded && w.versatileFormula ? w.versatileFormula : w.damageFormula) + fmtMod(abMod + magicPlus + styleDmg + rageDamage + (usePowerAtk ? 10 : 0));
                   const rollMode = d.nonProfArmorPenalty && (abKey === 'STR' || abKey === 'DEX') ? 'disadvantage' : 'normal';
                   const legFlag = w.isLegacyWeapon ? 'true' : 'false';
                   return `<div class="elevated border rounded-xl p-3 flex flex-wrap items-center justify-between gap-2">
@@ -10961,11 +11566,12 @@ function computeDerived(char) {
         return false;
       };
       if (def.immunities.some(matches)) return { finalDmg: 0, multLabel: 'Иммунитет (×0)', multFactor: 0 };
-      const hasResistance = def.resistances.some(matches);
+      const rageResists = Boolean(char.rageActive && ['дробящий','колющий','рубящий'].includes(tLow));
+      const hasResistance = def.resistances.some(matches) || rageResists;
       const hasVulnerability = def.vulnerabilities.some(matches);
       // 2014 PHB: resistance and vulnerability to the same damage cancel out.
       if (hasResistance && hasVulnerability) return { finalDmg: val, multLabel: 'Сопротивление и уязвимость взаимно отменяются (×1)', multFactor: 1 };
-      if (hasResistance) return { finalDmg: Math.floor(val / 2), multLabel: 'Сопротивление (÷2)', multFactor: 0.5 };
+      if (hasResistance) return { finalDmg: Math.floor(val / 2), multLabel: rageResists ? 'Сопротивление Ярости (÷2)' : 'Сопротивление (÷2)', multFactor: 0.5 };
       if (hasVulnerability) return { finalDmg: val * 2, multLabel: 'Уязвимость (×2)', multFactor: 2 };
       return { finalDmg: val, multLabel: 'Обычный (×1)', multFactor: 1 };
     }
@@ -11938,6 +12544,199 @@ function computeDerived(char) {
     function addWeaponFromModal() { const name = document.getElementById('nwName').value.trim(); if (!name) return; getActiveChar().weapons.push({ id: 'w-' + Date.now(), name, ability: document.getElementById('nwAb').value, damageFormula: document.getElementById('nwFormula').value.trim() || '1d6', damageType: document.getElementById('nwType').value.trim() || 'физический' }); closeModal(); render(); }
 
     // --- TAB 3: BONUSES (5 ACCORDIONS, SELECTABLE LEVEL FEATURES & ASI CARDS) ---
+
+    // D&D 5e (2014): Artificer Infusions from Eberron: Rising from the Last War / Tasha's.
+    // These are persistent magic-item effects; a long rest is the time to apply/reapply them,
+    // not an automatic expiration timer.
+    const ARTIFICER_INFUSIONS_2014 = [
+      { id:'enhanced-defense', name:'Улучшенная защита', minLevel:2, target:'Доспех или щит', kind:'ac', bonus:1, desc:'Предмет получает +1 к КД. С 10-го уровня Изобретателя бонус становится +2.' },
+      { id:'enhanced-weapon', name:'Улучшенное оружие', minLevel:2, target:'Простое или воинское оружие', kind:'weapon', bonus:1, desc:'Оружие получает +1 к броскам атаки и урона. С 10-го уровня бонус становится +2.' },
+      { id:'enhanced-arcane-focus', name:'Улучшенная магическая фокусировка', minLevel:2, target:'Жезл, посох или палочка', kind:'spellAttack', bonus:1, desc:'Предмет даёт +1 к броскам атаки заклинаниями. С 10-го уровня бонус становится +2.' },
+      { id:'repeating-shot', name:'Повторяющийся выстрел', minLevel:2, target:'Простое или воинское оружие с боеприпасами', kind:'weapon', bonus:1, desc:'Оружие получает +1 к атаке и урону, не требует боеприпасов и игнорирует свойство «Перезарядка».' },
+      { id:'returning-weapon', name:'Возвращающееся оружие', minLevel:2, target:'Оружие со свойством «Метательное»', kind:'weapon', bonus:1, desc:'Оружие получает +1 к атаке и урону и возвращается в руку сразу после дальнобойной атаки.' },
+      { id:'mind-sharpener', name:'Заостритель разума', minLevel:2, target:'Доспех или одежда', kind:'concentration', bonus:0, desc:'Когда носитель проваливает спасбросок Телосложения для концентрации, он может реакцией превратить провал в успех. 4 заряда, восстанавливаются на рассвете.' },
+      { id:'homunculus-servant', name:'Слуга-гомункул', minLevel:6, target:'Драгоценный камень или кристалл стоимостью не менее 100 зм', kind:'companion', bonus:0, desc:'Создаёт гомункула-спутника, действующего по правилам инфузии. Требует подходящий драгоценный камень.' },
+      { id:'replicate-bag-holding', name:'Создание магического предмета: Сумка хранения', minLevel:2, target:'Сумка', kind:'utility', bonus:0, desc:'Создаёт сумку хранения — внушительное межпространственное хранилище.' },
+      { id:'replicate-goggles-night', name:'Создание магического предмета: Очки ночи', minLevel:2, target:'Очки', kind:'utility', bonus:0, desc:'Носитель получает тёмное зрение на 60 футов, если у него его нет.' },
+      { id:'replicate-rope-climbing', name:'Создание магического предмета: Верёвка лазания', minLevel:2, target:'Верёвка', kind:'utility', bonus:0, desc:'Верёвка длиной до 60 футов движется и закрепляется по команде владельца.' },
+      { id:'replicate-sending-stones', name:'Создание магического предмета: Камни послания', minLevel:2, target:'Пара камней', kind:'utility', bonus:0, desc:'Позволяют передавать короткие сообщения между владельцами пары камней.' },
+      { id:'replicate-cap-water', name:'Создание магического предмета: Шапка дыхания под водой', minLevel:2, target:'Шапка или шлем', kind:'utility', bonus:0, desc:'Позволяет дышать под водой.' },
+      { id:'replicate-wand-detection', name:'Создание магического предмета: Жезл обнаружения магии', minLevel:2, target:'Жезл', kind:'utility', bonus:0, desc:'Позволяет применять обнаружение магии по правилам предмета.' },
+      { id:'replicate-wand-secrets', name:'Создание магического предмета: Жезл секретов', minLevel:2, target:'Жезл', kind:'utility', bonus:0, desc:'Помогает обнаруживать скрытые двери и ловушки.' },
+      { id:'replicate-boots-elvenkind', name:'Создание магического предмета: Сапоги эльфийской скрытности', minLevel:6, target:'Сапоги', kind:'utility', bonus:0, desc:'Шаги носителя не издают звука; преимущество на проверки Ловкости (Скрытность), связанные с тихим передвижением.' },
+      { id:'replicate-cloak-elvenkind', name:'Создание магического предмета: Эльфийский плащ', minLevel:6, target:'Плащ', kind:'utility', bonus:0, desc:'Затрудняет обнаружение носителя и помогает скрываться.' },
+      { id:'replicate-cloak-manta', name:'Создание магического предмета: Плащ ската', minLevel:6, target:'Плащ', kind:'utility', bonus:0, desc:'Позволяет дышать под водой и плавать со скоростью 60 футов.' },
+      { id:'replicate-gloves-thievery', name:'Создание магического предмета: Перчатки воровства', minLevel:6, target:'Перчатки', kind:'utility', bonus:0, desc:'Даёт +5 к проверкам Ловкости рук и проверкам взлома замков.' },
+      { id:'replicate-lantern-revealing', name:'Создание магического предмета: Фонарь обнаружения', minLevel:6, target:'Фонарь', kind:'utility', bonus:0, desc:'Раскрывает невидимых существ и предметы в области света.' },
+      { id:'replicate-pipes-haunting', name:'Создание магического предмета: Трубки ужаса', minLevel:6, target:'Музыкальный инструмент', kind:'utility', bonus:0, desc:'Позволяет вызвать пугающий звук и напугать существ.' },
+      { id:'replicate-ring-water-walking', name:'Создание магического предмета: Кольцо хождения по воде', minLevel:6, target:'Кольцо', kind:'utility', bonus:0, desc:'Позволяет ходить по жидким поверхностям.' },
+      { id:'replicate-cloak-protection', name:'Создание магического предмета: Плащ защиты', minLevel:10, target:'Плащ', kind:'utility', bonus:0, desc:'Даёт +1 к КД и всем спасброскам (требует настройку).' },
+      { id:'replicate-gauntlets-ogre', name:'Создание магического предмета: Перчатки силы огра', minLevel:10, target:'Перчатки', kind:'utility', bonus:0, desc:'Устанавливает значение Силы носителя на 19 (требует настройку).' },
+      { id:'replicate-headband-intellect', name:'Создание магического предмета: Повязка интеллекта', minLevel:10, target:'Повязка', kind:'utility', bonus:0, desc:'Устанавливает значение Интеллекта носителя на 19 (требует настройку).' },
+      { id:'replicate-hat-disguise', name:'Создание магического предмета: Шляпа маскировки', minLevel:10, target:'Шляпа', kind:'utility', bonus:0, desc:'Позволяет накладывать маскировку по правилам предмета (требует настройку).' },
+      { id:'replicate-winged-boots', name:'Создание магического предмета: Крылатые сапоги', minLevel:10, target:'Сапоги', kind:'utility', bonus:0, desc:'Позволяют летать с ограниченной скоростью и длительностью (требует настройку).' },
+      { id:'replicate-amulet-health', name:'Создание магического предмета: Амулет здоровья', minLevel:14, target:'Амулет', kind:'utility', bonus:0, desc:'Устанавливает значение Телосложения носителя на 19 (требует настройку).' },
+      { id:'replicate-belt-hill-giant', name:'Создание магического предмета: Пояс силы холмового великана', minLevel:14, target:'Пояс', kind:'utility', bonus:0, desc:'Устанавливает значение Силы носителя на 21 (требует настройку).' },
+      { id:'replicate-ring-protection', name:'Создание магического предмета: Кольцо защиты', minLevel:14, target:'Кольцо', kind:'utility', bonus:0, desc:'Даёт +1 к КД и спасброскам (требует настройку).' },
+      { id:'replicate-ring-free-action', name:'Создание магического предмета: Кольцо свободы действий', minLevel:14, target:'Кольцо', kind:'utility', bonus:0, desc:'Защищает от магического ограничения движения и труднопроходимой местности.' },
+      { id:'replicate-common-item', name:'Создание магического предмета: Другой обычный предмет', minLevel:2, target:'Предмет по выбору (обычный магический предмет)', kind:'utility', bonus:0, desc:'По исправленным правилам можно выбрать любой обычный магический предмет из игры, кроме зелий и свитков; конкретный предмет согласуется с Мастером.' },
+      { id:'replicate-alchemy-jug', name:'Создание магического предмета: Алхимический кувшин', minLevel:2, target:'Кувшин', kind:'utility', bonus:0, desc:'Создаёт выбранную жидкость в ограниченном количестве каждый день.' },
+      { id:'replicate-eyes-charming', name:'Создание магического предмета: Очаровывающие глаза', minLevel:6, target:'Глаза / очки', kind:'utility', bonus:0, desc:'Позволяют применять очарование по правилам предмета; требуют настройки.' },
+      { id:'replicate-boots-striding', name:'Создание магического предмета: Сапоги ходьбы и прыжков', minLevel:10, target:'Сапоги', kind:'utility', bonus:0, desc:'Увеличивают длину и высоту прыжков и устанавливают скорость ходьбы 30 футов; требуют настройки.' },
+      { id:'replicate-boots-winterlands', name:'Создание магического предмета: Сапоги зимних земель', minLevel:10, target:'Сапоги', kind:'utility', bonus:0, desc:'Дают сопротивление холоду и помогают передвигаться по льду и снегу; требуют настройки.' },
+      { id:'replicate-bracers-archery', name:'Создание магического предмета: Наручи стрельбы из лука', minLevel:10, target:'Наручи', kind:'utility', bonus:0, desc:'Даёт владение длинными и короткими луками и +2 к урону атак дальнобойным оружием из лука; требует настройки.' },
+      { id:'replicate-brooch-shielding', name:'Создание магического предмета: Брошь защиты', minLevel:10, target:'Брошь', kind:'utility', bonus:0, desc:'Даёт сопротивление силовому урону и защищает от магической ракеты; требует настройки.' },
+      { id:'replicate-eyes-eagle', name:'Создание магического предмета: Глаза орла', minLevel:10, target:'Очки', kind:'utility', bonus:0, desc:'Увеличивают дальность зрения и позволяют различать мелкие детали; требуют настройки.' },
+      { id:'replicate-gloves-missile', name:'Создание магического предмета: Перчатки ловли снарядов', minLevel:10, target:'Перчатки', kind:'utility', bonus:0, desc:'Позволяют реакцией уменьшать урон от дальнобойной атаки оружием; требуют настройки.' },
+      { id:'replicate-gloves-swimming', name:'Создание магического предмета: Перчатки плавания и лазания', minLevel:10, target:'Перчатки', kind:'utility', bonus:0, desc:'Дают скорость лазания и плавания, равную скорости ходьбы; требуют настройки.' },
+      { id:'replicate-helm-telepathy', name:'Создание магического предмета: Шлем телепатии', minLevel:10, target:'Шлем', kind:'utility', bonus:0, desc:'Позволяет читать мысли и телепатически общаться; требует настройки.' },
+      { id:'replicate-medallion-thoughts', name:'Создание магического предмета: Медальон мыслей', minLevel:10, target:'Медальон', kind:'utility', bonus:0, desc:'Позволяет обнаруживать и читать поверхностные мысли; требует настройки.' },
+      { id:'replicate-necklace-adaptation', name:'Создание магического предмета: Ожерелье адаптации', minLevel:10, target:'Ожерелье', kind:'utility', bonus:0, desc:'Позволяет дышать в любой среде и даёт преимущество против вредных газов; требует настройки.' },
+      { id:'replicate-periapt-wound', name:'Создание магического предмета: Амулет закрытия ран', minLevel:10, target:'Амулет', kind:'utility', bonus:0, desc:'Стабилизирует носителя в начале его хода, если тот умирает; удваивает восстановление костями хитов; требует настройки.' },
+      { id:'replicate-pipes-sewers', name:'Создание магического предмета: Трубки канализации', minLevel:10, target:'Музыкальный инструмент', kind:'utility', bonus:0, desc:'Позволяют призывать рой крыс и управлять им; требуют настройки.' },
+      { id:'replicate-quiver-ehlonna', name:'Создание магического предмета: Колчан Элонны', minLevel:10, target:'Колчан', kind:'utility', bonus:0, desc:'Позволяет хранить большое количество стрел, болтов и другого оружия.' },
+      { id:'replicate-ring-jumping', name:'Создание магического предмета: Кольцо прыжков', minLevel:10, target:'Кольцо', kind:'utility', bonus:0, desc:'Позволяет применять усиление прыжка по правилам предмета; требует настройки.' },
+      { id:'replicate-ring-mind-shielding', name:'Создание магического предмета: Кольцо защиты разума', minLevel:10, target:'Кольцо', kind:'utility', bonus:0, desc:'Защищает мысли от чтения и препятствует магическому определению местоположения; требует настройки.' },
+      { id:'replicate-slippers-spider', name:'Создание магического предмета: Тапочки паучьего лазания', minLevel:10, target:'Обувь', kind:'utility', bonus:0, desc:'Позволяют перемещаться по вертикальным поверхностям и потолкам; требуют настройки.' },
+      { id:'replicate-ventilating-lungs', name:'Создание магического предмета: Вентилирующие лёгкие', minLevel:10, target:'Имплант / лёгкие', kind:'utility', bonus:0, desc:'Позволяют дышать в среде без воздуха и фильтровать некоторые вредные вещества; требуют настройки.' },
+      { id:'replicate-arcane-propulsion-arm', name:'Создание магического предмета: Магическая двигательная рука', minLevel:14, target:'Протез руки', kind:'utility', bonus:0, desc:'Заменяет утраченную руку, даёт силовой дальнобойный бросок и возвращается после броска; требует настройки.' },
+      { id:'replicate-boots-levitation', name:'Создание магического предмета: Сапоги левитации', minLevel:14, target:'Сапоги', kind:'utility', bonus:0, desc:'Позволяют левитировать по правилам заклинания; требуют настройки.' },
+      { id:'replicate-boots-speed', name:'Создание магического предмета: Сапоги скорости', minLevel:14, target:'Сапоги', kind:'utility', bonus:0, desc:'Позволяют удваивать скорость и затрудняют провоцированные атаки; требуют настройки.' },
+      { id:'replicate-bracers-defense', name:'Создание магического предмета: Наручи защиты', minLevel:14, target:'Наручи', kind:'utility', bonus:0, desc:'Дают +2 к КД, если носитель не носит доспех и не использует щит; требуют настройки.' },
+      { id:'replicate-cloak-bat', name:'Создание магического предмета: Плащ летучей мыши', minLevel:14, target:'Плащ', kind:'utility', bonus:0, desc:'Даёт преимущество на проверки Скрытности и позволяет ограниченно летать; требует настройки.' },
+      { id:'replicate-dimensional-shackles', name:'Создание магического предмета: Пространственные кандалы', minLevel:14, target:'Кандалы', kind:'utility', bonus:0, desc:'Ограничивают телепортацию и межпланарное перемещение скованного существа.' },
+      { id:'replicate-gem-seeing', name:'Создание магического предмета: Самоцвет зрения', minLevel:14, target:'Самоцвет', kind:'utility', bonus:0, desc:'Позволяет видеть истинную форму и обнаруживать невидимое по правилам предмета; требует настройки.' },
+      { id:'replicate-horn-blasting', name:'Создание магического предмета: Рог взрыва', minLevel:14, target:'Рог', kind:'utility', bonus:0, desc:'Создаёт мощный звуковой взрыв и наносит урон в конусе.' },
+      { id:'replicate-ring-ram', name:'Создание магического предмета: Кольцо тарана', minLevel:14, target:'Кольцо', kind:'utility', bonus:0, desc:'Позволяет атаковать силовыми ударами на расстоянии; требует настройки.' },
+      { id:'resistant-armor', name:'Устойчивый доспех', minLevel:6, target:'Доспех', kind:'resistance', bonus:0, desc:'Носитель получает сопротивление одному выбранному виду урона.' },
+      { id:'radiant-weapon', name:'Сияющее оружие', minLevel:6, target:'Простое или воинское оружие', kind:'weapon', bonus:1, desc:'Оружие получает +1 к атаке и урону; обладает излучающим свечением и может ослеплять реакцией.' },
+      { id:'repulsion-shield', name:'Щит отталкивания', minLevel:6, target:'Щит', kind:'ac', bonus:1, desc:'Щит получает +1 к КД; реакцией можно оттолкнуть атакующего после попадания.' },
+      { id:'spell-refueling-ring', name:'Кольцо восстановления заклинаний', minLevel:6, target:'Кольцо', kind:'utility', bonus:0, desc:'Раз в день после продолжительного отдыха позволяет восстановить одну потраченную ячейку заклинания не выше 3-го круга.' }
+    ];
+
+    function getArtificerLevel(char) {
+      return (char?.classes || []).filter(x => x.classId === 'artificer').reduce((n, x) => n + (Number(x.level) || 0), 0);
+    }
+    function getArtificerInfusionLimits(level) {
+      return {
+        known: level >= 18 ? 12 : level >= 14 ? 10 : level >= 10 ? 8 : level >= 6 ? 6 : level >= 2 ? 4 : 0,
+        active: level >= 18 ? 6 : level >= 14 ? 5 : level >= 10 ? 4 : level >= 6 ? 3 : level >= 2 ? 2 : 0
+      };
+    }
+    function getInfusionById(id) {
+      return ARTIFICER_INFUSIONS_2014.find(x => x.id === id) || null;
+    }
+    function updateArtInfusionDescription() {
+      const id = document.getElementById('artInfusionLearnSelect')?.value;
+      const box = document.getElementById('artInfusionDescription');
+      const inf = getInfusionById(id);
+      if (box && inf) box.textContent = `${inf.target}. ${inf.desc}`;
+    }
+    function learnArtificerInfusion(id) {
+      const c = getActiveChar(); if (!c) return;
+      const lvl = getArtificerLevel(c), limits = getArtificerInfusionLimits(lvl);
+      const known = c.artificerInfusionsKnown || [];
+      if (known.length >= limits.known) return showToast(`Лимит известных инфузий: ${limits.known}`, 'error');
+      if (!getInfusionById(id) || known.includes(id)) return;
+      if (getInfusionById(id).minLevel > lvl) return showToast('Эта инфузия ещё недоступна по уровню', 'error');
+      c.artificerInfusionsKnown = [...known, id];
+      render();
+    }
+    function forgetArtificerInfusion(id) {
+      const c = getActiveChar(); if (!c) return;
+      if (!c.artificerInfusionReplacementPending) return showToast('Заменить известную инфузию можно при повышении уровня Изобретателя.', 'error');
+      c.activeInfusions = (c.activeInfusions || []).filter(x => !(x.infusionId === id && x.source === 'artificer'));
+      c.pendingArtificerInfusions = (c.pendingArtificerInfusions || []).filter(x => x.infusionId !== id);
+      c.artificerInfusionsKnown = (c.artificerInfusionsKnown || []).filter(x => x !== id);
+      c.artificerInfusionReplacementPending = false;
+      c.artificerInfusionsKnown = c.artificerInfusionsKnown || [];
+      render();
+    }
+    function queueArtificerInfusion() {
+      const c = getActiveChar(); if (!c) return;
+      const id = document.getElementById('artInfusionSelect')?.value;
+      const itemName = (document.getElementById('artInfusionItem')?.value || '').trim();
+      const itemId = document.getElementById('artInfusionInventory')?.value || '';
+      const inf = getInfusionById(id);
+      if (!inf || !itemName) return showToast('Выберите инфузию и укажите предмет', 'error');
+      const lvl = getArtificerLevel(c), limits = getArtificerInfusionLimits(lvl);
+      const active = c.activeInfusions || [];
+      const pending = c.pendingArtificerInfusions || [];
+      if (!(c.artificerInfusionsKnown || []).includes(id)) return showToast('Сначала изучите эту инфузию', 'error');
+      if (inf.minLevel > lvl) return showToast('Инфузия недоступна по уровню', 'error');
+      // At the end of the rest, the same infusion moves to the new item, an item can
+      // carry only one infusion, and exceeding the item limit ends the oldest infusion.
+      c.pendingArtificerInfusions = [...pending, { infusionId:id, targetItemId:itemId, targetName:itemName, source:'artificer', queuedAt:Date.now() }];
+      showToast('Инфузия подготовлена: применится после завершения продолжительного отдыха.', 'success');
+      render();
+    }
+    function updateGrantedInfusionDescription() {
+      const id = document.getElementById('grantedInfusionSelect')?.value;
+      const box = document.getElementById('grantedInfusionDescription');
+      const inf = getInfusionById(id);
+      if (box && inf) box.textContent = `${inf.target}. ${inf.desc}`;
+    }
+    function addGrantedInfusion() {
+      const c = getActiveChar(); if (!c) return;
+      const id = document.getElementById('grantedInfusionSelect')?.value;
+      const itemName = (document.getElementById('grantedInfusionItem')?.value || '').trim();
+      const note = (document.getElementById('grantedInfusionNote')?.value || '').trim();
+      const inf = getInfusionById(id);
+      if (!inf || !itemName) return showToast('Выберите инфузию и укажите предмет', 'error');
+      c.activeInfusions = c.activeInfusions || [];
+      if (c.activeInfusions.some(x => x.targetName?.toLowerCase() === itemName.toLowerCase())) return showToast('На одном предмете может быть только одна инфузия.', 'error');
+      c.activeInfusions.push({ infusionId:id, targetName:itemName, source:'granted', note, bonusOverride:Number(document.getElementById('grantedInfusionBonus')?.value || 0), appliedAt:Date.now() });
+      render();
+    }
+    function removeActiveInfusion(index) {
+      const c = getActiveChar(); if (!c) return;
+      c.activeInfusions = c.activeInfusions || [];
+      c.activeInfusions.splice(Number(index), 1);
+      render();
+    }
+    function renderArtificerInfusions(char) {
+      const lvl = getArtificerLevel(char), limits = getArtificerInfusionLimits(lvl);
+      const known = char.artificerInfusionsKnown || [];
+      const active = char.activeInfusions || [];
+      const pending = char.pendingArtificerInfusions || [];
+      const available = ARTIFICER_INFUSIONS_2014.filter(x => !known.includes(x.id));
+      const inventoryOptions = (char.inventory || []).filter(x => x.name).map(x => `<option value="${esc(x.id)}">${esc(x.name)}</option>`).join('');
+      const ownPanel = lvl >= 2 ? `
+        <div class="elevated border rounded-xl p-3 space-y-2">
+          <div class="font-bold text-sm">Изобретатель: изученные инфузии (${known.length}/${limits.known})</div>
+          <div class="text-[11px] text-muted">На 2-м уровне известно 4 инфузии; далее количество растёт на 6, 10, 14 и 18-м уровнях. При повышении уровня Изобретателя можно заменить одну известную инфузию.</div>
+          ${known.length ? known.map(id => { const f=getInfusionById(id); return f ? `<div class="border rounded-lg p-2"><div class="font-semibold text-xs">${esc(f.name)}</div><div class="text-[11px] text-muted">${esc(f.desc)}</div></div>` : ''; }).join('') : '<div class="text-xs text-muted">Пока не выбраны.</div>'}
+          ${available.length ? `<div class="space-y-2 max-h-[34rem] overflow-y-auto pr-1">${available.map(f=>`<div class="border rounded-lg p-2 flex items-start justify-between gap-2"><div class="min-w-0"><div class="font-semibold text-xs">${esc(f.name)} <span class="text-[10px] text-muted">· ${esc(f.target)}</span></div><div class="text-[11px] text-muted mt-1">${esc(f.desc)}</div><div class="text-[10px] ${f.minLevel > lvl ? 'text-amber-300' : 'text-muted'} mt-1">${f.minLevel > lvl ? `Откроется на ${f.minLevel} уровне Изобретателя` : `Доступно с ${f.minLevel} уровня`}</div></div><button ${known.length >= limits.known || f.minLevel > lvl ? 'disabled' : ''} onclick="learnArtificerInfusion('${f.id}')" class="accent-bg rounded-lg px-2.5 py-1.5 text-[11px] font-bold disabled:opacity-30 disabled:cursor-not-allowed shrink-0">Изучить</button></div>`).join('')}</div>` : ''}
+          ${char.artificerInfusionReplacementPending ? `<div class="text-xs text-amber-300">Доступна замена одной известной инфузии после повышения уровня.</div><div class="flex flex-wrap gap-2">${known.map(id=>{const f=getInfusionById(id);return f?`<button onclick="forgetArtificerInfusion('${id}')" class="surface border rounded-lg px-2 py-1 text-[11px]">Заменить: ${esc(f.name)}</button>`:''}).join('')}</div>` : ''}
+          <div class="border-t pt-2 space-y-2">
+            <div class="font-semibold text-xs">Подготовить применение после продолжительного отдыха</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <select id="artInfusionSelect" class="surface border rounded-lg px-2 py-2 text-xs">${known.map(id=>{const f=getInfusionById(id);return f?`<option value="${id}">${esc(f.name)}</option>`:''}).join('')}</select>
+              <select id="artInfusionInventory" class="surface border rounded-lg px-2 py-2 text-xs"><option value="">Не связывать с предметом из сумки</option>${inventoryOptions}</select>
+              <input id="artInfusionItem" class="surface border rounded-lg px-2 py-2 text-xs sm:col-span-2" placeholder="Название предмета (например, Доспехи)" />
+            </div>
+            <button onclick="queueArtificerInfusion()" class="accent-bg rounded-lg px-3 py-2 text-xs font-bold">Подготовить инфузию</button>
+            ${pending.length ? `<div class="text-[11px] text-amber-300">Ожидают окончания отдыха: ${pending.map(x=>esc(getInfusionById(x.infusionId)?.name||x.infusionId)+' → '+esc(x.targetName)).join('; ')}</div>` : ''}
+            <div class="text-[11px] text-muted">Инфузии остаются на предметах бессрочно. Долгий отдых не снимает их автоматически.</div>
+          </div>
+        </div>` : '';
+      const activePanel = `
+        <div class="elevated border rounded-xl p-3 space-y-2">
+          <div class="font-bold text-sm">Инфузии на этом персонаже / предметах (${active.length})</div>
+          ${active.length ? active.map((x,i)=>{const f=getInfusionById(x.infusionId);return `<div class="border rounded-lg p-2 flex items-start justify-between gap-2"><div><div class="font-semibold text-xs">${esc(f?.name||x.infusionId)} → ${esc(x.targetName||'предмет')}</div><div class="text-[11px] text-muted">${esc(f?.desc||x.note||'Инфузия, полученная от другого Изобретателя.')}${x.note?` · ${esc(x.note)}`:''}</div></div><button onclick="removeActiveInfusion(${i})" class="text-red-400 text-xs">Снять</button></div>`}).join('') : '<div class="text-xs text-muted">Активных инфузий нет.</div>'}
+          <div class="border-t pt-2 space-y-2">
+            <div class="font-semibold text-xs">Добавить инфузию, полученную от другого Изобретателя</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <select id="grantedInfusionSelect" onchange="updateGrantedInfusionDescription()" class="surface border rounded-lg px-2 py-2 text-xs">${ARTIFICER_INFUSIONS_2014.map(f=>`<option value="${f.id}">${esc(f.name)} — ${esc(f.target)}</option>`).join('')}</select><div id="grantedInfusionDescription" class="text-[11px] text-muted sm:col-span-2">${esc(ARTIFICER_INFUSIONS_2014[0].desc)}</div>
+              <input id="grantedInfusionItem" class="surface border rounded-lg px-2 py-2 text-xs" placeholder="Предмет, на который наложена инфузия" />
+              <select id="grantedInfusionBonus" class="surface border rounded-lg px-2 py-2 text-xs"><option value="1">Бонус инфузии +1</option><option value="2">Бонус инфузии +2 (Изобретатель 10+)</option><option value="0">Без числового бонуса</option></select><input id="grantedInfusionNote" class="surface border rounded-lg px-2 py-2 text-xs sm:col-span-2" placeholder="Примечание / выбранное сопротивление (необязательно)" />
+            </div>
+            <button onclick="addGrantedInfusion()" class="surface border rounded-lg px-3 py-2 text-xs font-semibold">Добавить полученную инфузию</button>
+          </div>
+        </div>`;
+      return `<div class="card border rounded-2xl p-3 space-y-3"><div class="font-bold text-sm accent-text">ИНФУЗИИ · D&D 5e 2014</div>${ownPanel}${activePanel}</div>`;
+    }
+
     function getFeatureUnlockLevel(text) {
       const str = String(text || '');
       const mParen = str.match(/\((\d+)(?:\s*,\s*\d+)*\s*ур\.?\)/i);
@@ -12021,7 +12820,22 @@ function computeDerived(char) {
 
         // Мастер боевых искусств (Воин)
         if (cls.id === 'fighter' && c.level >= 3 && sub.includes('мастер боевых')) {
-          items.push({ id: 'bm-maneuvers-3', title: 'Боевые приёмы (Мастер боевых искусств, 3 ур.)', options: ['Точный удар', 'Отвлекающий удар', 'Парирование', 'Опрокидывающая атака', 'Разоружающая атака', 'Командирский удар', 'Ответный удар', 'Устрашающая атака'], chosen: sel['bm-maneuvers-3'] || '' });
+          const maneuverOpts = ['Точный удар', 'Отвлекающий удар', 'Парирование', 'Опрокидывающая атака', 'Разоружающая атака', 'Командирский удар', 'Ответный удар', 'Устрашающая атака', 'Обманная атака', 'Подбадривающая атака', 'Атака с выпадом', 'Маневрирующая атака', 'Угрожающая атака', 'Толкающая атака', 'Сметающая атака', 'Атака с подсечкой'];
+          items.push({ id: 'bm-maneuvers-3', title: 'Боевой приём 1 (Мастер боевых искусств, 3 ур.)', options: maneuverOpts, chosen: sel['bm-maneuvers-3'] || '' });
+          items.push({ id: 'bm-maneuvers-3b', title: 'Боевой приём 2 (Мастер боевых искусств, 3 ур.)', options: maneuverOpts, chosen: sel['bm-maneuvers-3b'] || '' });
+          items.push({ id: 'bm-maneuvers-3c', title: 'Боевой приём 3 (Мастер боевых искусств, 3 ур.)', options: maneuverOpts, chosen: sel['bm-maneuvers-3c'] || '' });
+          if (c.level >= 7) {
+            items.push({ id: 'bm-maneuvers-7a', title: 'Боевой приём 4 (7 ур.)', options: maneuverOpts, chosen: sel['bm-maneuvers-7a'] || '' });
+            items.push({ id: 'bm-maneuvers-7b', title: 'Боевой приём 5 (7 ур.)', options: maneuverOpts, chosen: sel['bm-maneuvers-7b'] || '' });
+          }
+          if (c.level >= 10) {
+            items.push({ id: 'bm-maneuvers-10a', title: 'Боевой приём 6 (10 ур.)', options: maneuverOpts, chosen: sel['bm-maneuvers-10a'] || '' });
+            items.push({ id: 'bm-maneuvers-10b', title: 'Боевой приём 7 (10 ур.)', options: maneuverOpts, chosen: sel['bm-maneuvers-10b'] || '' });
+          }
+          if (c.level >= 15) {
+            items.push({ id: 'bm-maneuvers-15a', title: 'Боевой приём 8 (15 ур.)', options: maneuverOpts, chosen: sel['bm-maneuvers-15a'] || '' });
+            items.push({ id: 'bm-maneuvers-15b', title: 'Боевой приём 9 (15 ур.)', options: maneuverOpts, chosen: sel['bm-maneuvers-15b'] || '' });
+          }
         }
 
         // Варвар: Тотемный воин
@@ -12029,6 +12843,15 @@ function computeDerived(char) {
           items.push({ id: 'barb-totem-3', title: 'Дух тотема (3 ур.)', options: ['Медведь (сопр. всему урону кроме психического)', 'Орёл (рывок бонусом, помеха провоцированным)', 'Волк (преимущество союзникам в ближнем бою)'], chosen: sel['barb-totem-3'] || '' });
           if (c.level >= 6) items.push({ id: 'barb-totem-6', title: 'Звериный облик (6 ур.)', options: ['Медведь (удвоенная грузоподъёмность)', 'Орёл (зрение на 1 милю)', 'Волк (выслеживание на быстром темпе)'], chosen: sel['barb-totem-6'] || '' });
           if (c.level >= 14) items.push({ id: 'barb-totem-14', title: 'Тотемное единение (14 ур.)', options: ['Медведь (помеха врагам по союзникам)', 'Орёл (полёт на скорость ходьбы)', 'Волк (сбивание с ног бонусом)'], chosen: sel['barb-totem-14'] || '' });
+        }
+
+        // Монах: дисциплины Пути четырёх стихий (D&D 5e 2014).
+        if (cls.id === 'monk' && c.level >= 3 && sub.includes('четыр')) {
+          const elementalDisciplines = ['Клыки огненной змеи', 'Кулак четырёх громов', 'Порыв духов ветра', 'Формирование текущей реки', 'Размашистый удар пепла', 'Водяной хлыст', 'Объятия пламени', 'Вечная защита горы', 'Гонг вершины', 'Стойка тумана', 'Оседлать ветер', 'Река голодного пламени', 'Волна катящейся земли', 'Сцепление северного ветра'];
+          items.push({ id: 'monk-elements-3', title: 'Стихийная дисциплина (Монах, 3 ур.)', options: elementalDisciplines, chosen: sel['monk-elements-3'] || '' });
+          if (c.level >= 6) items.push({ id: 'monk-elements-6', title: 'Стихийная дисциплина (Монах, 6 ур.)', options: elementalDisciplines, chosen: sel['monk-elements-6'] || '' });
+          if (c.level >= 11) items.push({ id: 'monk-elements-11', title: 'Стихийная дисциплина (Монах, 11 ур.)', options: elementalDisciplines, chosen: sel['monk-elements-11'] || '' });
+          if (c.level >= 17) items.push({ id: 'monk-elements-17', title: 'Стихийная дисциплина (Монах, 17 ур.)', options: elementalDisciplines, chosen: sel['monk-elements-17'] || '' });
         }
 
         // Следопыт: Избранный враг и местность
@@ -12083,19 +12906,44 @@ function computeDerived(char) {
 
         // Колдун: Воззвания и Предмет договора
         if (cls.id === 'warlock' && c.level >= 2) {
-          const invOpts = ['Мучительный взрыв', 'Дьявольское зрение', 'Маска многих лиц', 'Доспехи теней', 'Взгляд двух разумов', 'Потустороннее копьё', 'Отталкивающий взрыв', 'Звериная речь', 'Знак дурного предзнаменования'];
-          items.push({ id: 'invocation-1', title: 'Таинственное воззвание 1 (2 ур.)', options: invOpts, chosen: sel['invocation-1'] || '' });
-          items.push({ id: 'invocation-2', title: 'Таинственное воззвание 2 (2 ур.)', options: invOpts, chosen: sel['invocation-2'] || '' });
+          const invBase = ['Мучительный взрыв', 'Дьявольское зрение', 'Маска многих лиц', 'Доспехи теней', 'Взгляд двух разумов', 'Потустороннее копьё', 'Отталкивающий взрыв', 'Звериная речь', 'Знак дурного предзнаменования', 'Шёпот могил', 'Голос цепного владыки', 'Видения далёких миров', 'Мастер бесчисленных обликов', 'Похититель пяти судеб', 'Ужасный разум', 'Одно с тенями'];
+          const invAt5 = [...invBase, 'Жаждущий клинок', 'Проклятие миров'];
+          const invAt7 = [...invAt5, 'Скульптор плоти'];
+          const invAt9 = [...invAt7, 'Прыжок иных миров'];
+          items.push({ id: 'invocation-1', title: 'Таинственное воззвание 1 (2 ур.)', options: invBase, chosen: sel['invocation-1'] || '' });
+          items.push({ id: 'invocation-2', title: 'Таинственное воззвание 2 (2 ур.)', options: invBase, chosen: sel['invocation-2'] || '' });
           if (c.level >= 3) items.push({ id: 'warlock-pact-3', title: 'Предмет договора (Колдун, 3 ур.)', options: ['Договор клинка', 'Договор цепи', 'Договор гримуара'], chosen: sel['warlock-pact-3'] || '' });
-          if (c.level >= 5) items.push({ id: 'invocation-5', title: 'Таинственное воззвание 3 (5 ур.)', options: [...invOpts, 'Жаждущий клинок', 'Проклятие миров'], chosen: sel['invocation-5'] || '' });
-          if (c.level >= 7) items.push({ id: 'invocation-7', title: 'Таинственное воззвание 4 (7 ур.)', options: [...invOpts, 'Скульптор плоти'], chosen: sel['invocation-7'] || '' });
-          if (c.level >= 9) items.push({ id: 'invocation-9', title: 'Таинственное воззвание 5 (9 ур.)', options: [...invOpts, 'Шепот могил'], chosen: sel['invocation-9'] || '' });
+          if (c.level >= 5) items.push({ id: 'invocation-5', title: 'Таинственное воззвание 3 (5 ур.)', options: invAt5, chosen: sel['invocation-5'] || '' });
+          if (c.level >= 7) items.push({ id: 'invocation-7', title: 'Таинственное воззвание 4 (7 ур.)', options: invAt7, chosen: sel['invocation-7'] || '' });
+          if (c.level >= 9) items.push({ id: 'invocation-9', title: 'Таинственное воззвание 5 (9 ур.)', options: invAt9, chosen: sel['invocation-9'] || '' });
+          if (c.level >= 12) items.push({ id: 'invocation-12', title: 'Таинственное воззвание 6 (12 ур.)', options: invAt9, chosen: sel['invocation-12'] || '' });
+          if (c.level >= 15) items.push({ id: 'invocation-15', title: 'Таинственное воззвание 7 (15 ур.)', options: invAt9, chosen: sel['invocation-15'] || '' });
+          if (c.level >= 18) items.push({ id: 'invocation-18', title: 'Таинственное воззвание 8 (18 ур.)', options: invAt9, chosen: sel['invocation-18'] || '' });
         }
 
         // Изобретатель: Инфузии
         if (cls.id === 'artificer' && c.level >= 2) {
           items.push({ id: 'artificer-inf-2', title: 'Инфузия (Изобретатель, 2 ур.)', options: ['Улучшенная защита (+1 КД)', 'Улучшенное оружие (+1)', 'Улучшенная магическая фокусировка', 'Сумка хранения', 'Очки ночи', 'Возвращающееся оружие'], chosen: sel['artificer-inf-2'] || '' });
         }
+      });
+      // Choices that represent a distinct pick (styles, maneuvers, metamagic, invocations,
+      // expertise and favored terrain/enemy) cannot be selected twice unless this is the
+      // already-saved choice in the same slot.
+      const uniqueFamily = id => {
+        if (/^(fs-|metamagic-|invocation-|bm-maneuvers|rogue-exp-|bard-exp-)/.test(id)) return id.startsWith('fs-') ? 'fighting-style' :
+          id.startsWith('metamagic-') ? 'metamagic' : id.startsWith('invocation-') ? 'invocation' :
+          id.startsWith('bm-') ? 'maneuver' : 'expertise';
+        if (/^ranger-enemy-/.test(id)) return 'ranger-enemy';
+        if (/^ranger-terrain-/.test(id)) return 'ranger-terrain';
+        if (/^monk-elements-/.test(id)) return 'monk-elements';
+        if (/^druid-land-/.test(id)) return 'druid-land';
+        return '';
+      };
+      items.forEach(item => {
+        const family = uniqueFamily(item.id);
+        if (!family) return;
+        const already = new Set(items.filter(other => other !== item && uniqueFamily(other.id) === family && other.chosen).map(other => other.chosen));
+        item.options = item.options.filter(option => option === item.chosen || !already.has(option));
       });
       return items;
     }
@@ -12268,6 +13116,7 @@ function computeDerived(char) {
           })()}
           ${hpPendingCard}
           ${asiCards}
+          ${renderArtificerInfusions(char)}
           ${selectableCards.map(sf => `
             <div class="elevated border ${sf.chosen ? 'border-[var(--border-color)]' : 'border-amber-500/50'} rounded-xl p-3 flex flex-wrap items-center justify-between gap-2 text-xs">
               <div class="flex items-center gap-2">
@@ -12909,6 +13758,7 @@ function computeDerived(char) {
 
     function openCastModal(spellId, castLevel = null, usePact = false) {
       const c = getActiveChar(); const d = computeDerived(c);
+      if (c.rageActive) { showToast('Во время Ярости нельзя накладывать заклинания или поддерживать концентрацию', 'error'); return; }
       if (d.nonProfArmorPenalty) { showToast('Нельзя накладывать заклинания в доспехе или со щитом без владения (D&D 5e).', 'error'); return; }
       const sp = getAllSpells().find(x => x.id === spellId); if (!sp) return;
       const lvl = castLevel || sp.level;
@@ -13702,7 +14552,9 @@ function computeDerived(char) {
     }
 
     function finishShortRest() {
-      const c = getActiveChar(); (c.classResources || []).forEach(r => { if (r.resetOn === 'short') r.current = r.max; });
+      const c = getActiveChar();
+      if (getClassLevelForMechanics(c,'druid') >= 2 && String((c.classes||[]).find(x=>x.classId==='druid')?.subclass||'').toLowerCase().includes('круг земли')) c.landRecoveryReady = true;
+      (c.classResources || []).forEach(r => { if (r.resetOn === 'short') r.current = r.max; });
       if (getWarlockPactSlotsSpec(c)) {
         c.pactSlots = c.pactSlots || { used: 0 };
         c.pactSlots.used = 0;
@@ -13745,7 +14597,17 @@ function computeDerived(char) {
       c.hp.temp = 0;
       c.exhaustion = Math.max(0, (c.exhaustion || 0) - 1);
       c.arcaneRecoveryUsed = false;
+      c.landRecoveryUsed = false;
+      c.landRecoveryReady = false;
+      c.wholenessBodyUsed = false;
+      c.cosmicOmen = null;
+      c.starryForm = null;
       c.classes = c.classes || [];
+      const druidEntry = c.classes.find(x => x.classId === 'druid');
+      if (druidEntry && Number(druidEntry.level || 0) >= 2 && String(druidEntry.subclass || '').toLowerCase().includes('звёзд')) {
+        const omenRoll = Math.floor(Math.random()*6)+1;
+        c.cosmicOmen = { roll: omenRoll, used: false };
+      }
       const totalHD = c.classes.reduce((n, x) => n + (Number(x.level) || 0), 0);
       let regain = Math.max(1, Math.floor(totalHD / 2));
       let regained = 0;
@@ -13764,6 +14626,25 @@ function computeDerived(char) {
       if (c.pactSlots) c.pactSlots.used = 0;
       c.stabilized = false;
       c.deathSaves = { successes: 0, failures: 0 };
+      // Infusions are permanent until replaced or the infusion knowledge is changed.
+      // Apply newly prepared infusions at the end of this long rest; older ones remain.
+      c.activeInfusions = c.activeInfusions || [];
+      const queuedInfusions = c.pendingArtificerInfusions || [];
+      if (queuedInfusions.length) {
+        const limits = getArtificerInfusionLimits(getArtificerLevel(c));
+        queuedInfusions.forEach(next => {
+          c.activeInfusions = c.activeInfusions.filter(old => old.infusionId !== next.infusionId &&
+            !(old.targetItemId && next.targetItemId && old.targetItemId === next.targetItemId) &&
+            (old.targetName || '').toLowerCase() !== (next.targetName || '').toLowerCase());
+          c.activeInfusions.push({ ...next, appliedAt: Date.now() });
+        });
+        while (c.activeInfusions.filter(x => x.source === 'artificer').length > limits.active) {
+          const oldest = c.activeInfusions.findIndex(x => x.source === 'artificer');
+          if (oldest < 0) break;
+          c.activeInfusions.splice(oldest, 1);
+        }
+        c.pendingArtificerInfusions = [];
+      }
       openModal(`<div class="p-5 space-y-3"><h3 class="font-bold text-lg text-emerald-400">Результат длинного отдыха</h3><ul class="text-sm space-y-1 list-disc list-inside"><li>Хиты восстановлены: ${c.hp.current}/${effectiveMax}</li><li>Восстановлено костей хитов: ${regained} (по правилу половины общего запаса)</li><li>Ресурсы короткого и длинного отдыха, ячейки и ячейки договора восстановлены</li><li>Истощение уменьшено на 1 уровень</li><li>Концентрация прекращена; активные эффекты с длительностью нужно проверить</li></ul><p class="text-xs text-muted">Длинный отдых длится не менее 8 часов. Транс эльфа заменяет сон, но не сокращает длительность отдыха до 4 часов.</p><div class="flex justify-end pt-2"><button onclick="closeModal();render()" class="accent-bg px-4 py-2 rounded-xl text-sm font-semibold">Отлично</button></div></div>`);
     }
 
@@ -13790,6 +14671,9 @@ function computeDerived(char) {
       syncSpellSlots2014(c);
       c.hpPendingLevels = c.hpPendingLevels || [];
       c.hpPendingLevels.push({ classId: targetId, className: cls.shortName, hitDie: cls.hitDie, newClassLevel: newClsLvl, totalLevel: getTotalLevel(c) });
+      if (targetId === 'artificer' && existing && newClsLvl >= 3) {
+        c.artificerInfusionReplacementPending = true;
+      }
       if (targetId === 'warlock' && newClsLvl >= 20) {
         c.classResources = c.classResources || [];
         if (!c.classResources.some(r => r.id === 'eldritch-master')) {
