@@ -7933,15 +7933,21 @@
       tick();
     }
 
-    function getSystemDisadvantageSources(char) {
+    function getSystemDisadvantageSources(char, title = '') {
       const sources = [];
       const conds = char.conditions || [];
-      if (conds.includes('poisoned')) sources.push('Отравлен');
-      if (conds.includes('blinded')) sources.push('Ослеплён');
-      if (conds.includes('frightened')) sources.push('Испуган');
-      if (conds.includes('prone')) sources.push('Сбит с ног');
-      if (conds.includes('restrained')) sources.push('Опутан');
-      if ((char.exhaustion || 0) >= 1) sources.push(`Истощение ${char.exhaustion}`);
+      const t = String(title || '').toLowerCase();
+      const isAttack = t.includes('атак');
+      const isSave = t.includes('спасброс');
+      const isCheck = t.includes('провер') || t.includes('навык');
+      if (conds.includes('poisoned') && (isAttack || isCheck)) sources.push('Отравлен');
+      if (conds.includes('blinded') && (isAttack || (isCheck && (t.includes('вниматель') || t.includes('зрение'))))) sources.push('Ослеплён (проверка зависит от зрения)');
+      if (conds.includes('frightened') && (isAttack || isCheck)) sources.push('Испуган (если источник страха виден)');
+      if (conds.includes('restrained') && (isAttack || (isSave && (t.includes('ловк') || t.includes('dex'))))) sources.push('Опутан');
+      if (conds.includes('prone') && isAttack) sources.push('Ничком');
+      const ex = Number(char.exhaustion) || 0;
+      if (ex >= 1 && isCheck) sources.push(`Истощение ${ex}: проверки характеристик`);
+      if (ex >= 3 && (isAttack || isSave)) sources.push(`Истощение ${ex}: атаки и спасброски`);
       return sources;
     }
 
@@ -9198,19 +9204,19 @@ function computeDerived(char) {
 
     function showRollModal(title, formula, requestedMode = 'normal', checkSystemDisadv = false) {
       const c = getActiveChar();
-      const sysDisadv = checkSystemDisadv && c ? getSystemDisadvantageSources(c) : [];
+      const sysDisadv = checkSystemDisadv && c ? getSystemDisadvantageSources(c, title) : [];
+      const sysAdv = checkSystemDisadv && c && String(title).toLowerCase().includes('атак') && (c.conditions || []).includes('invisible') ? ['Невидимость'] : [];
       let effectiveMode = requestedMode;
       let compensationNote = '';
-
-      if (sysDisadv.length > 0) {
-        if (requestedMode === 'advantage') {
-          effectiveMode = 'normal';
-          compensationNote = `Авто-компенсация: Преимущество + Помеха (${sysDisadv.join(', ')}) взаимно аннулировались → нейтральный бросок 1d20.`;
-        } else if (requestedMode === 'normal') {
-          effectiveMode = 'disadvantage';
-          compensationNote = `Активна системная помеха: ${sysDisadv.join(', ')}.`;
-        }
-      }
+      const advCount = (requestedMode === 'advantage' ? 1 : 0) + sysAdv.length;
+      const disadvCount = (requestedMode === 'disadvantage' ? 1 : 0) + sysDisadv.length;
+      if (advCount > 0 && disadvCount > 0) {
+        effectiveMode = 'normal';
+        compensationNote = `Преимущество и помеха взаимно аннулировались${sysAdv.length || sysDisadv.length ? ` (преимущество: ${sysAdv.join(', ') || (requestedMode === 'advantage' ? 'условие броска' : 'нет')}; помеха: ${sysDisadv.join(', ') || (requestedMode === 'disadvantage' ? 'условие броска' : 'нет')})` : ''}.`;
+      } else if (advCount > 0) effectiveMode = 'advantage';
+      else if (disadvCount > 0) effectiveMode = 'disadvantage';
+      if (sysDisadv.length && !compensationNote) compensationNote = `Активна системная помеха: ${sysDisadv.join(', ')}.`;
+      if (sysAdv.length && !compensationNote) compensationNote = `Активно системное преимущество: ${sysAdv.join(', ')}.`;
 
       const r1 = rollFormula(formula);
       const r2 = effectiveMode !== 'normal' ? rollFormula(formula) : null;
@@ -10912,8 +10918,12 @@ function computeDerived(char) {
         return false;
       };
       if (def.immunities.some(matches)) return { finalDmg: 0, multLabel: 'Иммунитет (×0)', multFactor: 0 };
-      if (def.resistances.some(matches)) return { finalDmg: Math.floor(val / 2), multLabel: 'Сопротивление (÷2)', multFactor: 0.5 };
-      if (def.vulnerabilities.some(matches)) return { finalDmg: val * 2, multLabel: 'Уязвимость (×2)', multFactor: 2 };
+      const hasResistance = def.resistances.some(matches);
+      const hasVulnerability = def.vulnerabilities.some(matches);
+      // 2014 PHB: resistance and vulnerability to the same damage cancel out.
+      if (hasResistance && hasVulnerability) return { finalDmg: val, multLabel: 'Сопротивление и уязвимость взаимно отменяются (×1)', multFactor: 1 };
+      if (hasResistance) return { finalDmg: Math.floor(val / 2), multLabel: 'Сопротивление (÷2)', multFactor: 0.5 };
+      if (hasVulnerability) return { finalDmg: val * 2, multLabel: 'Уязвимость (×2)', multFactor: 2 };
       return { finalDmg: val, multLabel: 'Обычный (×1)', multFactor: 1 };
     }
 
@@ -11149,6 +11159,7 @@ function computeDerived(char) {
       const calc = computeTypedDamageAmount(c, st.amount, st.dmgType, st.isNonMagical);
       const finalDmg = calc.finalDmg;
       const wasAtZero = c.hp.current === 0;
+      if (state.combat?.combatants?.length) addCombatLog(`Получено ${finalDmg} урона (${st.dmgType})`);
 
       let rem = finalDmg;
       if (c.activeWildShape && rem > 0) {
@@ -11238,7 +11249,7 @@ function computeDerived(char) {
       const c = state.characters.find(x => x.id === charId) || getActiveChar();
       if (!c) return;
       const debuffs = c.activeDebuffs || [];
-      if (debuffs.length === 0) { showToast('Новый ход (активных дебаффов нет)', 'info'); return; }
+      if (debuffs.length === 0) { showToast('Новый ход (активных дебаффов нет)', 'info'); render(); return; }
 
       const dotDebuffs = debuffs.filter(db => db.dotFormula);
       const finishTurnTick = () => {
@@ -11314,15 +11325,16 @@ function computeDerived(char) {
       animateRollValue('deathSaveAnimVal', r, 1, 20, 2000, () => {
         const stEl = document.getElementById('deathSaveAnimStatus');
         if (r === 20) {
-          wakeUpChar();
-          if (stEl) stEl.innerHTML = '<span class="text-emerald-400 font-bold">Натуральная 20! +1 ХП и в сознании!</span>';
-          showToast('Натуральная 20! +1 ХП и в сознании!', 'success');
-          return;
-        } else if (r === 1) {
+          c.hp.current = 1; c.deathSaves = { successes: 0, failures: 0 }; c.stabilized = false;
+          if (stEl) stEl.innerHTML = '<span class="text-emerald-400 font-bold">Натуральная 20: персонаж восстанавливает 1 ХП!</span>';
+          render(); return;
+        }
+        if (r === 1) {
           adjustDeathSave('failures', 2);
-          if (stEl) stEl.innerHTML = '<span class="text-red-400 font-bold">Критическая 1: +2 провала</span>';
-          showToast('Критическая 1: +2 провала', 'error');
-        } else if (r >= 10) {
+          if (stEl) stEl.innerHTML = '<span class="text-red-400 font-bold">Натуральная 1: два провала спасброска от смерти.</span>';
+          return;
+        }
+        if (r >= 10) {
           adjustDeathSave('successes', 1);
           if (stEl) stEl.innerHTML = `<span class="text-emerald-400 font-bold">Выпало ${r}: Успех!</span>`;
           showToast(`Выпало ${r}: Успех`, 'success');
@@ -11864,7 +11876,21 @@ function computeDerived(char) {
       showToast(`Наложение рук: +${amt} ХП (осталось в пуле ${r.current})`, 'success');
       render();
     }
-    function toggleCharCondition(condId) { const c = getActiveChar(); c.conditions = c.conditions || []; if (c.conditions.includes(condId)) c.conditions = c.conditions.filter(x => x !== condId); else c.conditions.push(condId); render(); }
+    function toggleCharCondition(condId) {
+      const c = getActiveChar(); c.conditions = c.conditions || [];
+      if (c.conditions.includes(condId)) c.conditions = c.conditions.filter(x => x !== condId);
+      else {
+        c.conditions.push(condId);
+        // Incapacitated (and therefore stunned, paralyzed, petrified, unconscious)
+        // ends concentration under the 2014 spellcasting rules.
+        const concentrationBreaking = new Set(['incapacitated','stunned','paralyzed','petrified','unconscious','incapacitated-condition']);
+        if (concentrationBreaking.has(condId) && c.activeConcentration) {
+          c.activeConcentration = null;
+          showToast('Концентрация прекращена: персонаж недееспособен', 'warning');
+        }
+      }
+      render();
+    }
     function openAddWeaponModal() { openModal(`<div class="p-5 space-y-3"><h3 class="font-bold text-lg">Добавить оружие</h3><input id="nwName" type="text" placeholder="Название" class="w-full surface border rounded-xl px-3 py-2 text-sm" /><div class="grid grid-cols-2 gap-2"><input id="nwFormula" type="text" value="1d8" class="surface border rounded-xl px-3 py-2 text-sm" /><select id="nwAb" class="surface border rounded-xl px-3 py-2 text-sm"><option value="STR">STR</option><option value="DEX">DEX</option></select></div><input id="nwType" type="text" value="рубящий" class="w-full surface border rounded-xl px-3 py-2 text-sm" /><div class="flex justify-end gap-2"><button onclick="closeModal()" class="elevated border px-4 py-2 rounded-xl text-sm">Отмена</button><button onclick="addWeaponFromModal()" class="accent-bg px-4 py-2 rounded-xl text-sm font-semibold">Добавить</button></div></div>`); }
     function addWeaponFromModal() { const name = document.getElementById('nwName').value.trim(); if (!name) return; getActiveChar().weapons.push({ id: 'w-' + Date.now(), name, ability: document.getElementById('nwAb').value, damageFormula: document.getElementById('nwFormula').value.trim() || '1d6', damageType: document.getElementById('nwType').value.trim() || 'физический' }); closeModal(); render(); }
 
@@ -12859,7 +12885,13 @@ function computeDerived(char) {
           c.spellSlots[lvl].used += 1;
         }
       }
-      if (sp.concentration) c.activeConcentration = sp.id;
+      if (sp.concentration) {
+        if (c.activeConcentration && c.activeConcentration !== sp.id) {
+          const previous = getAllSpells().find(x => x.id === c.activeConcentration);
+          showToast(`Концентрация на «${previous?.name || 'предыдущем заклинании'}» прекращена`, 'info');
+        }
+        c.activeConcentration = sp.id;
+      }
       let scaledDmg = sp.damageFormula || '';
       const charLvl = d.level || getTotalLevel(c);
       if (sp.level === 0 && scaledDmg && sp.id !== 'eldritch-blast') {
@@ -13576,56 +13608,56 @@ function computeDerived(char) {
     // --- REST ENGINE (UPGRADED FROM _3.docx: HIT DICE POOL, ARCANE RECOVERY, ELF TRANCE 4H) ---
     function openRestModal() {
       const c = getActiveChar(); const cls = getPrimaryClass(c); const d = computeDerived(c); const race = getRace(c);
-      const totalHD = c.classes[0]?.level || 1;
-      const usedHD = c.classes[0]?.hitDiceUsed || 0;
+      const totalHD = (c.classes || []).reduce((n, x) => n + (Number(x.level) || 0), 0);
+      const usedHD = (c.classes || []).reduce((n, x) => n + (Number(x.hitDiceUsed) || 0), 0);
       const availHD = Math.max(0, totalHD - usedHD);
       const isWizard = c.classes.some(x => x.classId === 'wizard');
-      const longHours = race.isElf ? 4 : 8;
+      const longHours = 8;
+      const hdSummary = (c.classes || []).map(x => { const cl = getAllClasses().find(z => z.id === x.classId); return `${esc(cl?.shortName || cl?.name || x.classId)}: ${Math.max(0,(x.level||0)-(x.hitDiceUsed||0))}/${x.level} к${cl?.hitDie || 8}`; }).join(' · ');
 
       openModal(`
         <div class="p-4 border-b border-[var(--border-color)] flex items-center justify-between"><h3 class="font-bold text-lg">Модуль отдыха</h3><button onclick="closeModal()"><i data-lucide="x" class="w-5 h-5"></i></button></div>
         <div class="p-5 space-y-4 overflow-y-auto">
           <div class="elevated border rounded-xl p-4 space-y-3">
-            <div class="flex items-center justify-between"><span class="font-bold text-sm">Короткий отдых (1 час)</span><span class="text-xs text-muted">Кости хитов: ${availHD}/${totalHD} (к${cls.hitDie})</span></div>
+            <div class="flex items-center justify-between"><span class="font-bold text-sm">Короткий отдых (1 час)</span><span class="text-xs text-muted">Кости хитов: ${availHD}/${totalHD}</span></div>
+            <div class="text-[11px] text-muted">${hdSummary || 'Кости хитов не найдены'}</div>
             <div class="flex flex-wrap gap-2">
-              <button onclick="spendHitDieShortRest()" ${availHD <= 0 ? 'disabled' : ''} class="accent-bg px-3.5 py-2 rounded-xl text-xs font-semibold disabled:opacity-40">Потратить к${cls.hitDie}${fmtMod(d.mods.CON)}</button>
+              <button onclick="spendHitDieShortRest()" ${availHD <= 0 ? 'disabled' : ''} class="accent-bg px-3.5 py-2 rounded-xl text-xs font-semibold disabled:opacity-40">Потратить кость хитов</button>
               <button onclick="finishShortRest()" class="surface border px-3.5 py-2 rounded-xl text-xs font-semibold">Сбросить shortRest умения</button>
               ${isWizard ? `<button onclick="useArcaneRecovery()" ${c.arcaneRecoveryUsed ? 'disabled' : ''} class="elevated border px-3.5 py-2 rounded-xl text-xs font-semibold disabled:opacity-50">${c.arcaneRecoveryUsed ? 'Маг. восст. (Уже использовано)' : 'Магическое восстановление'}</button>` : ''}
             </div>
           </div>
           <div class="elevated border rounded-xl p-4 space-y-2">
-            <div class="flex items-center justify-between"><span class="font-bold text-sm">Длинный отдых (${longHours} ч${race.isElf ? ' — Транс Эльфа' : ''})</span><button onclick="doLongRest()" class="bg-indigo-600 text-white px-4 py-2 rounded-xl text-xs font-bold">Провести длинный отдых</button></div>
-            <div class="text-xs text-muted">Восстанавливает все ХП, половину костей хитов, все ячейки заклинаний и снижает истощение на 1.</div>
+            <div class="flex items-center justify-between"><span class="font-bold text-sm">Длинный отдых (${longHours} ч${race.isElf ? ' — Транс эльфа' : ''})</span><button onclick="doLongRest()" class="bg-indigo-600 text-white px-4 py-2 rounded-xl text-xs font-bold">Провести длинный отдых</button></div>
+            <div class="text-xs text-muted">Восстанавливает ХП и ячейки, возвращает до половины общего запаса костей хитов (минимум 1), снижает истощение на 1 и восстанавливает ресурсы по их условиям.</div>
           </div>
         </div>
       `);
     }
-    function spendHitDieShortRest() {
-      const c = getActiveChar(); const cls = getPrimaryClass(c); const d = computeDerived(c);
-      const total = c.classes[0].level; const used = c.classes[0].hitDiceUsed || 0;
-      if (used >= total) return;
-      const raw = rollDie(cls.hitDie);
-      const heal = Math.max(1, raw + d.mods.CON);
-      openModal(`
-        <div class="p-4 border-b border-[var(--border-color)] flex items-center justify-between">
-          <h3 class="font-bold text-lg">Кость хитов (1к${cls.hitDie}${fmtMod(d.mods.CON)})</h3>
-          <button onclick="openRestModal()"><i data-lucide="x" class="w-5 h-5"></i></button>
-        </div>
-        <div class="p-6 text-center space-y-3">
-          <div id="hitDieRollVal" class="text-5xl font-black text-emerald-400 inline-block">${heal}</div>
-          <div id="hitDieRollDet" class="text-xs text-muted">Бросок 1к${cls.hitDie}...</div>
-        </div>
-      `);
-      animateRollValue('hitDieRollVal', heal, Math.max(1, 1 + d.mods.CON), Math.max(1, cls.hitDie + d.mods.CON), 2000, () => {
-        c.classes[0].hitDiceUsed = used + 1;
-        c.hp.current = Math.min(c.hp.max, c.hp.current + heal);
+    function spendHitDieShortRest(classId = null) {
+      const c = getActiveChar(); const d = computeDerived(c);
+      c.classes = c.classes || [];
+      const eligible = c.classes.filter(x => (Number(x.level) || 0) > (Number(x.hitDiceUsed) || 0));
+      if (!eligible.length) { showToast('Нет доступных костей хитов', 'error'); return; }
+      const selected = classId ? eligible.find(x => x.classId === classId) : (eligible.length === 1 ? eligible[0] : null);
+      if (!selected) {
+        openModal(`<div class="p-4 border-b border-[var(--border-color)] flex items-center justify-between"><h3 class="font-bold text-lg">Выберите кость хитов</h3><button onclick="closeModal()">✕</button></div><div class="p-4 space-y-2">${eligible.map(x => { const cl = getAllClasses().find(z => z.id === x.classId); const die = cl?.hitDie || 8; return `<button onclick="spendHitDieShortRest('${x.classId}')" class="w-full surface border rounded-xl p-3 flex justify-between"><span>${esc(cl?.shortName || cl?.name || x.classId)}</span><strong>к${die} · ${x.level - (x.hitDiceUsed || 0)} доступно</strong></button>`; }).join('')}</div>`);
+        return;
+      }
+      const cls = getAllClasses().find(x => x.id === selected.classId); const die = cls?.hitDie || 8;
+      const raw = rollDie(die); const heal = Math.max(0, raw + (d.mods.CON || 0));
+      openModal(`<div class="p-4 border-b border-[var(--border-color)] flex items-center justify-between"><h3 class="font-bold text-lg">Кость хитов (1к${die}${fmtMod(d.mods.CON)})</h3><button onclick="closeModal()">✕</button></div><div class="p-6 text-center space-y-3"><div id="hitDieRollVal" class="text-5xl font-black text-emerald-400 inline-block">${heal}</div><div id="hitDieRollDet" class="text-xs text-muted">Бросок 1к${die}...</div></div>`);
+      animateRollValue('hitDieRollVal', heal, Math.max(0, 1 + d.mods.CON), Math.max(0, die + d.mods.CON), 1400, () => {
+        selected.hitDiceUsed = (selected.hitDiceUsed || 0) + 1;
+        const maxHp = computeDerived(c).effectiveMaxHp;
+        c.hp.current = Math.min(maxHp, Math.max(0, c.hp.current) + heal);
         const detEl = document.getElementById('hitDieRollDet');
         if (detEl) detEl.innerHTML = `<span class="text-emerald-400 font-bold">Восстановлено ${heal} ХП (${raw} ${fmtMod(d.mods.CON)})</span>`;
-        showToast(`Потрачена к${cls.hitDie}: восстановлено ${heal} ХП`, 'success');
-        const tid = setTimeout(() => { openRestModal(); render(); }, 650);
-        window._activeRollAnimTimers.push(tid);
+        showToast(`Потрачена к${die}: восстановлено ${heal} ХП`, 'success');
+        const tid = setTimeout(() => { openRestModal(); render(); }, 650); window._activeRollAnimTimers.push(tid);
       });
     }
+
     function finishShortRest() {
       const c = getActiveChar(); (c.classResources || []).forEach(r => { if (r.resetOn === 'short') r.current = r.max; });
       if (getWarlockPactSlotsSpec(c)) {
@@ -13635,21 +13667,61 @@ function computeDerived(char) {
       closeModal(); showToast('Умения короткого отдыха и ячейки Магии договора восстановлены', 'success'); render();
     }
     function useArcaneRecovery() {
-      const c = getActiveChar(); if (c.arcaneRecoveryUsed) return;
-      c.arcaneRecoveryUsed = true;
-      if (c.spellSlots?.[1] && c.spellSlots[1].used > 0) c.spellSlots[1].used = 0;
-      showToast('Магическое восстановление: ячейки 1 круга восстановлены', 'success');
-      openRestModal(); render();
+      const c = getActiveChar();
+      if (c.arcaneRecoveryUsed) { showToast('Магическое восстановление уже использовано до длинного отдыха', 'error'); return; }
+      const wizardLevel = (c.classes || []).filter(x => x.classId === 'wizard').reduce((n,x) => n + (Number(x.level)||0), 0);
+      if (!wizardLevel) return;
+      const budget = Math.ceil(wizardLevel / 2);
+      const available = [1,2,3,4,5].filter(l => (c.spellSlots?.[l]?.used || 0) > 0);
+      if (!available.length) { showToast('Нет потраченных ячеек 1–5 круга для восстановления', 'info'); return; }
+      window._arcaneRecoveryPick = {};
+      const renderPick = () => {
+        const total = Object.entries(window._arcaneRecoveryPick).reduce((n,[l,count]) => n + Number(l)*count,0);
+        openModal(`<div class="p-4 border-b border-[var(--border-color)] flex items-center justify-between"><h3 class="font-bold text-lg">Магическое восстановление</h3><button onclick="closeModal()">✕</button></div><div class="p-4 space-y-3"><p class="text-xs text-muted">Волшебник ${wizardLevel}-го уровня восстанавливает ячейки суммарного круга не более ${budget}. Можно восстановить ячейки только до 5-го круга.</p>${available.map(l => { const used = c.spellSlots[l].used || 0; const count = window._arcaneRecoveryPick[l] || 0; return `<div class="flex items-center justify-between surface border rounded-xl p-3"><span class="font-semibold">${l} круг · потрачено ${used}</span><div class="flex items-center gap-2"><button onclick="window._arcaneRecoveryPick[${l}]=Math.max(0,(window._arcaneRecoveryPick[${l}]||0)-1);useArcaneRecoveryRender()" class="px-2 py-1 surface border rounded">−</button><strong>${count}</strong><button onclick="window._arcaneRecoveryPick[${l}]=Math.min(${used},(window._arcaneRecoveryPick[${l}]||0)+1);useArcaneRecoveryRender()" class="px-2 py-1 surface border rounded">+</button></div></div>`; }).join('')}<div class="text-sm font-bold text-center">Использовано: ${total}/${budget}</div><div class="flex justify-end gap-2"><button onclick="closeModal()" class="surface border px-3 py-2 rounded-xl text-sm">Отмена</button><button onclick="confirmArcaneRecoveryQuick()" ${total < 1 || total > budget ? 'disabled' : ''} class="accent-bg px-4 py-2 rounded-xl text-sm font-bold disabled:opacity-40">Восстановить</button></div></div>`);
+      };
+      window.useArcaneRecoveryRender = renderPick;
+      renderPick();
+    }
+    function confirmArcaneRecoveryQuick() {
+      const c = getActiveChar(); const pick = window._arcaneRecoveryPick || {};
+      const total = Object.entries(pick).reduce((n,[l,count]) => n + Number(l)*count,0);
+      const wizardLevel = (c.classes || []).filter(x => x.classId === 'wizard').reduce((n,x) => n + (Number(x.level)||0), 0);
+      if (c.arcaneRecoveryUsed || total < 1 || total > Math.ceil(wizardLevel/2)) return;
+      Object.entries(pick).forEach(([l,count]) => { const slot = c.spellSlots?.[l]; if (slot) slot.used = Math.max(0, slot.used - count); });
+      c.arcaneRecoveryUsed = true; window._arcaneRecoveryPick = null;
+      showToast('Магическое восстановление применено', 'success'); closeModal(); openRestModal(); render();
     }
     function doLongRest() {
       const c = getActiveChar();
-      c.hp.maxHpPenalty = 0; c.hp.current = c.hp.max; c.hp.temp = 0; c.exhaustion = Math.max(0, (c.exhaustion || 0) - 1); c.arcaneRecoveryUsed = false;
-      const totalHD = c.classes[0]?.level || 1;
-      c.classes[0].hitDiceUsed = Math.max(0, (c.classes[0].hitDiceUsed || 0) - Math.max(1, Math.floor(totalHD / 2)));
-      (c.classResources || []).forEach(r => { r.current = r.max; });
-      Object.values(c.spellSlots || {}).forEach(s => { s.used = 0; });
+      if (!c) return;
+      // Long rest restores HP, removes one exhaustion level and regains up to
+      // half of total Hit Dice (minimum one), distributed by class.
+      c.hp.maxHpPenalty = 0;
+      const effectiveMax = computeDerived(c).effectiveMaxHp;
+      c.hp.current = effectiveMax;
+      c.hp.temp = 0;
+      c.exhaustion = Math.max(0, (c.exhaustion || 0) - 1);
+      c.arcaneRecoveryUsed = false;
+      c.classes = c.classes || [];
+      const totalHD = c.classes.reduce((n, x) => n + (Number(x.level) || 0), 0);
+      let regain = Math.max(1, Math.floor(totalHD / 2));
+      let regained = 0;
+      // Restore the most depleted class pools first; never exceed class level.
+      const pools = c.classes.slice().sort((a,b) => ((b.hitDiceUsed||0) / Math.max(1,b.level)) - ((a.hitDiceUsed||0) / Math.max(1,a.level)));
+      for (const cl of pools) {
+        if (regain <= 0) break;
+        const used = Math.max(0, Number(cl.hitDiceUsed) || 0);
+        const take = Math.min(used, regain);
+        cl.hitDiceUsed = used - take; regain -= take; regained += take;
+      }
+      (c.classResources || []).forEach(r => {
+        if (r.resetOn === 'long' || r.resetOn === 'short' || !r.resetOn) r.current = r.max;
+      });
+      Object.values(c.spellSlots || {}).forEach(slot => { slot.used = 0; });
       if (c.pactSlots) c.pactSlots.used = 0;
-      openModal(`<div class="p-5 space-y-3"><h3 class="font-bold text-lg text-emerald-400">Результат длинного отдыха</h3><ul class="text-sm space-y-1 list-disc list-inside"><li>Здоровье полностью восстановлено (${c.hp.max}/${c.hp.max})</li><li>Все ячейки заклинаний и ресурсы восстановлены</li><li>Напоминание: проверьте список подготовленных заклинаний!</li></ul><div class="flex justify-end pt-2"><button onclick="closeModal();render()" class="accent-bg px-4 py-2 rounded-xl text-sm font-semibold">Отлично</button></div></div>`);
+      c.stabilized = false;
+      c.deathSaves = { successes: 0, failures: 0 };
+      openModal(`<div class="p-5 space-y-3"><h3 class="font-bold text-lg text-emerald-400">Результат длинного отдыха</h3><ul class="text-sm space-y-1 list-disc list-inside"><li>Хиты восстановлены: ${c.hp.current}/${effectiveMax}</li><li>Восстановлено костей хитов: ${regained} (по правилу половины общего запаса)</li><li>Ресурсы короткого и длинного отдыха, ячейки и ячейки договора восстановлены</li><li>Истощение уменьшено на 1 уровень</li><li>Концентрация прекращена; активные эффекты с длительностью нужно проверить</li></ul><p class="text-xs text-muted">Длинный отдых длится не менее 8 часов. Транс эльфа заменяет сон, но не сокращает длительность отдыха до 4 часов.</p><div class="flex justify-end pt-2"><button onclick="closeModal();render()" class="accent-bg px-4 py-2 rounded-xl text-sm font-semibold">Отлично</button></div></div>`);
     }
 
     function openLevelUpModal() {
@@ -13690,75 +13762,169 @@ function computeDerived(char) {
     // =========================================================================
     function renderCombat() {
       const cb = state.combat;
+      cb.combatants = cb.combatants || [];
+      cb.activeTurnIndex = Math.max(0, Math.min(cb.activeTurnIndex || 0, Math.max(0, cb.combatants.length - 1)));
       const activeUnit = cb.combatants[cb.activeTurnIndex];
-      const isPlayerTurn = activeUnit?.entityType === 'player';
-      const playerChar = isPlayerTurn ? (state.characters.find(c => c.id === activeUnit.characterId) || getActiveChar()) : null;
+      const isPlayerTurn = activeUnit?.entityType === 'player' && !!activeUnit.characterId;
+      const playerChar = isPlayerTurn ? (state.characters.find(c => c.id === activeUnit.characterId) || null) : null;
+      if (playerChar && state.activeCharacterId !== playerChar.id) state.activeCharacterId = playerChar.id;
       const pd = playerChar ? computeDerived(playerChar) : null;
 
       return `
         <div class="space-y-4">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div><h1 class="text-2xl font-bold">Трекер боёв (Сценарий Игрока)</h1><p class="text-sm text-muted">Раунд: <strong class="accent-text">${cb.round}</strong></p></div>
+            <div><h1 class="text-2xl font-bold">Трекер боёв</h1><p class="text-sm text-muted">Раунд: <strong class="accent-text">${cb.round || 1}</strong>${activeUnit ? ` · Сейчас ходит: <strong>${esc(activeUnit.name)}</strong>` : ''}</p></div>
             <div class="flex flex-wrap gap-2">
-              <button onclick="rollHeroInitiativeIntoCombat()" class="elevated border px-3 py-2 rounded-xl text-xs font-semibold flex items-center gap-1.5"><i data-lucide="dices" class="w-4 h-4 accent-text"></i> Бросок инициативы</button>
+              <button onclick="addHeroToCombatModal()" class="accent-bg px-3 py-2 rounded-xl text-xs font-semibold">+ Добавить моего героя</button>
+              <button onclick="rollHeroInitiativeIntoCombat()" class="elevated border px-3 py-2 rounded-xl text-xs font-semibold flex items-center gap-1.5"><i data-lucide="dices" class="w-4 h-4 accent-text"></i> Бросить инициативу</button>
               <button onclick="quickAddCombatant('enemy')" class="bg-red-600/20 text-red-400 border border-red-500/30 px-3 py-2 rounded-xl text-xs font-semibold">+ Враг</button>
               <button onclick="quickAddCombatant('ally')" class="bg-emerald-600/20 text-emerald-400 border border-emerald-500/30 px-3 py-2 rounded-xl text-xs font-semibold">+ Союзник</button>
-              <button onclick="nextCombatTurn()" class="accent-bg px-4 py-2 rounded-xl text-xs font-semibold">Следующий ход</button>
-              <button onclick="state.combat.combatants=[];state.combat.round=1;state.combat.activeTurnIndex=0;render()" class="surface border px-3 py-2 rounded-xl text-xs text-muted">Закончить бой</button>
+              <button onclick="state.combat.combatants=[];state.combat.round=1;state.combat.activeTurnIndex=0;state.combat.turnResources={action:true,bonus:true,reaction:true,move:30};render()" class="surface border px-3 py-2 rounded-xl text-xs text-muted">Закончить бой</button>
             </div>
           </div>
 
+          ${(cb.log || []).length ? `<div class="card border rounded-2xl p-3 space-y-2"><div class="flex items-center justify-between"><h3 class="font-bold text-sm">Журнал боя</h3><button onclick="state.combat.log=[];render()" class="text-[11px] text-muted underline">Очистить</button></div><div class="space-y-1 max-h-32 overflow-y-auto">${cb.log.slice(0,8).map(x => `<div class="text-[11px] text-muted"><strong class="text-main">Раунд ${x.round} · ${esc(x.actor)}:</strong> ${esc(x.message)}</div>`).join('')}</div></div>` : ''}
+
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
-            <div class="lg:col-span-7 space-y-2.5">
+            <div class="lg:col-span-4 space-y-2.5">
+              <div class="flex items-center justify-between"><h3 class="font-bold text-sm">Очередность</h3><span class="text-[11px] text-muted">${cb.combatants.length} участников</span></div>
               ${cb.combatants.map((unit, idx) => {
                 const isTurn = idx === cb.activeTurnIndex;
                 return `
-                  <div class="card border rounded-2xl p-3.5 ${isTurn ? 'border-[var(--accent)] ring-2 ring-[var(--accent)]/30' : ''}">
-                    <div class="flex flex-wrap items-center justify-between gap-3">
-                      <div class="flex items-center gap-3">
-                        <input type="number" value="${unit.initiative}" onchange="state.combat.combatants[${idx}].initiative=Number(this.value);state.combat.combatants.sort((a,b)=>b.initiative-a.initiative);render()" class="w-12 h-10 rounded-xl elevated border text-center font-black text-sm" />
-                        <div>
-                          <div class="flex items-center gap-2"><span class="font-bold text-sm">${esc(unit.name)}</span>${isTurn ? '<span class="text-[10px] px-2 py-0.5 rounded-full accent-bg font-bold">ХОД</span>' : ''}</div>
-                          ${unit.entityType === 'enemy' ? `<div class="text-xs text-muted">Нанесено урона: <strong class="text-red-400">${unit.damageDealt || 0}</strong></div>` : ''}
-                        </div>
-                      </div>
-                      <div class="flex items-center gap-1.5">
-                        ${unit.entityType === 'enemy' ? `<button onclick="state.combat.combatants[${idx}].damageDealt=(state.combat.combatants[${idx}].damageDealt||0)+5;render()" class="bg-red-600/20 text-red-400 border border-red-500/30 px-2 py-1 rounded-lg text-xs font-semibold">+5 урон</button>` : ''}
-                        <button onclick="state.combat.combatants.splice(${idx},1);render()" class="p-1.5 text-red-400"><i data-lucide="x" class="w-4 h-4"></i></button>
-                      </div>
+                  <div class="card border rounded-2xl p-3 ${isTurn ? 'border-[var(--accent)] ring-2 ring-[var(--accent)]/30' : ''}">
+                    <div class="flex items-center gap-2">
+                      <input aria-label="Инициатива ${esc(unit.name)}" type="number" value="${Number(unit.initiative) || 0}" onchange="updateCombatantInitiative('${unit.id}',this.value)" class="w-14 h-10 rounded-xl elevated border text-center font-black text-sm" />
+                      <button onclick="setCombatActiveTurn('${unit.id}')" class="min-w-0 flex-1 text-left">
+                        <div class="flex items-center gap-2"><span class="font-bold text-sm truncate">${esc(unit.name)}</span>${isTurn ? '<span class="text-[10px] px-2 py-0.5 rounded-full accent-bg font-bold">ХОД</span>' : ''}</div>
+                        <div class="text-[10px] text-muted">${unit.entityType === 'player' ? 'Герой' : unit.entityType === 'enemy' ? 'Противник' : 'Союзник'}</div>
+                      </button>
+                      <button onclick="removeCombatant('${unit.id}')" class="p-1.5 text-red-400" aria-label="Удалить участника"><i data-lucide="x" class="w-4 h-4"></i></button>
                     </div>
+                    ${unit.entityType === 'enemy' ? `
+                      <div class="mt-2 grid grid-cols-[1fr_auto] items-center gap-2">
+                        <label class="text-[11px] text-muted" for="enemyDamage_${idx}">Нанесённый противнику урон</label>
+                        <input id="enemyDamage_${idx}" type="number" min="0" step="1" value="${Math.max(0, Number(unit.damageDealt) || 0)}" onchange="updateCombatantDamage('${unit.id}',this.value)" class="w-24 elevated border rounded-lg px-2 py-1.5 text-sm font-bold text-right" />
+                      </div>` : ''}
                   </div>
                 `;
-              }).join('') || '<div class="card border rounded-2xl p-8 text-center text-muted">Бой завершён. Добавьте участников.</div>'}
+              }).join('') || '<div class="card border rounded-2xl p-8 text-center text-muted">Добавьте героя, противника или союзника, чтобы начать бой.</div>'}
+              ${activeUnit ? `<button onclick="nextCombatTurn()" class="w-full accent-bg px-4 py-3 rounded-xl text-sm font-bold">Конец хода · Далее <i data-lucide="arrow-right" class="inline w-4 h-4 ml-1"></i></button>` : ''}
             </div>
 
-            <div class="lg:col-span-5">
+            <div class="lg:col-span-8 space-y-3">
               ${isPlayerTurn && playerChar ? `
-                <div class="card border border-[var(--accent)]/50 rounded-2xl p-4 space-y-3">
-                  <div class="flex items-center justify-between"><div><div class="text-xs uppercase font-bold accent-text">Помощник хода игрока</div><h3 class="font-bold text-base">${esc(playerChar.name)}</h3></div><span class="text-xs elevated border px-2.5 py-1 rounded-lg">${cb.turnResources.move} фт</span></div>
-                  <div class="grid grid-cols-3 gap-1.5 text-xs">
-                    <button onclick="state.combat.actionTab='action';render()" class="py-1.5 rounded-lg border font-semibold ${cb.actionTab === 'action' ? 'accent-bg border-transparent' : 'elevated'}">Основное (${cb.turnResources.action ? '1/1' : '0/1'})</button>
-                    <button onclick="state.combat.actionTab='bonus';render()" class="py-1.5 rounded-lg border font-semibold ${cb.actionTab === 'bonus' ? 'accent-bg border-transparent' : 'elevated'}">Бонусное (${cb.turnResources.bonus ? '1/1' : '0/1'})</button>
-                    <button onclick="state.combat.turnResources.reaction=!state.combat.turnResources.reaction;render()" class="py-1.5 rounded-lg border font-semibold ${cb.turnResources.reaction ? 'bg-emerald-600/20 text-emerald-400 border-emerald-500/30' : 'elevated text-muted'}">Реакция</button>
+                <div class="card border border-[var(--accent)]/50 rounded-2xl p-3">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div><div class="text-[11px] uppercase font-bold accent-text">Ход персонажа</div><h2 class="font-bold text-lg">${esc(playerChar.name)}</h2></div>
+                    <div class="flex items-center gap-2 text-xs">
+                      <span class="elevated border rounded-lg px-2 py-1">Действие: ${cb.turnResources?.action ? 'доступно' : 'потрачено'}</span>
+                      <span class="elevated border rounded-lg px-2 py-1">Бонус: ${cb.turnResources?.bonus ? 'доступно' : 'потрачено'}</span>
+                      <span class="elevated border rounded-lg px-2 py-1">Реакция: ${cb.turnResources?.reaction ? 'доступна' : 'потрачена'}</span>
+                    </div>
                   </div>
-                  ${cb.actionTab === 'action' ? `<div class="space-y-2 text-xs">${(() => {
-                    const allCat = getAllItems();
-                    const invWeps = (playerChar.inventory || []).filter(i => !i.hidden).map(i => { const cIt = allCat.find(x => x.id === i.itemId); return cIt ? { ...cIt, ...i } : i; }).filter(w => w.itemCategory === 'weapon' && w.damageFormula && !w.isAmmunition);
-                    return [...(playerChar.weapons || []), ...invWeps].map(w => {
-                      const abKey = w.ability || (w.isRanged ? 'DEX' : (w.isFinesse && pd.mods.DEX >= pd.mods.STR ? 'DEX' : 'STR'));
-                      const isProf = isWeaponProficient(playerChar, w, pd.proficiencies);
-                      const atkMod = pd.mods[abKey] + (isProf ? pd.pb : 0) + (isItemAttunementActive(playerChar, w) ? (w.plus || 0) : 0);
-                      const rMode = pd.nonProfArmorPenalty && (abKey === 'STR' || abKey === 'DEX') ? 'disadvantage' : 'normal';
-                      return `<div class="elevated border rounded-xl p-2.5 flex justify-between items-center gap-2"><span class="font-semibold truncate">${esc(w.name)}${!isProf ? ' <span class="text-[10px] text-red-400">(без влад.)</span>' : ''}</span><button onclick="state.combat.turnResources.action=false;showRollModal('Атака: ${esc(w.name)}','1d20${fmtMod(atkMod)}','${rMode}',true);render()" class="accent-bg px-2.5 py-1 rounded-lg font-semibold shrink-0">Атака ${fmtMod(atkMod)}${rMode === 'disadvantage' ? ' (П-)' : ''}</button></div>`;
-                    }).join('');
-                  })()}${(playerChar.spellsPrepared || []).map(sId => SPELLS_DATA.find(s => s.id === sId && s.actionCat === 'action')).filter(Boolean).map(sp => `<div class="elevated border rounded-xl p-2.5 flex justify-between items-center"><span>${esc(sp.name)}</span><button onclick="state.combat.turnResources.action=false;openCastModal('${sp.id}')" class="accent-soft px-2.5 py-1 rounded-lg font-semibold">Каст</button></div>`).join('')}</div>` : `<div class="space-y-2 text-xs">${(playerChar.classResources || []).filter(r => r.actionType === 'bonus').map(r => `<div class="elevated border rounded-xl p-2.5 flex justify-between items-center"><span>${esc(r.name)} (${r.current}/${r.max})</span><button onclick="useCombatClassResource('${playerChar.id}','${r.id}')" class="accent-bg px-2.5 py-1 rounded-lg font-semibold">Трата</button></div>`).join('')}</div>`}
                 </div>
-              ` : `<div class="card border rounded-2xl p-6 text-center text-sm text-muted">Помощник хода активен во время хода вашего героя.</div>`}
+                <div class="card border rounded-2xl p-3">
+                  <div class="flex items-center justify-between gap-2 mb-3">
+                    <h3 class="font-bold text-sm">Боевой лист персонажа</h3>
+                    <span class="text-xs text-muted">Все функции вкладки «Бой»</span>
+                  </div>
+                  ${renderSheetCombat(playerChar, pd)}
+                </div>
+                <button onclick="nextCombatTurn()" class="w-full accent-bg px-4 py-3 rounded-xl text-sm font-bold">Конец хода · Передать ход следующему</button>
+              ` : activeUnit ? `
+                <div class="card border border-amber-500/30 rounded-2xl p-4 space-y-3">
+                  <div><div class="text-[11px] uppercase font-bold text-amber-400">Ход участника</div><h2 class="font-bold text-lg">${esc(activeUnit.name)}</h2><p class="text-xs text-muted">${activeUnit.entityType === 'enemy' ? 'Ход противника. Внесите полученный им урон в поле слева.' : 'Ход союзника.'}</p></div>
+                  <button onclick="nextCombatTurn()" class="w-full accent-bg px-4 py-3 rounded-xl text-sm font-bold">Конец хода · Передать ход следующему</button>
+                </div>
+              ` : `
+                <div class="card border rounded-2xl p-8 text-center text-muted">Добавьте участников боя. Своего героя можно добавить без броска инициативы.</div>
+              `}
             </div>
           </div>
         </div>
       `;
     }
+    function addHeroToCombatModal() {
+      const available = (state.characters || []).filter(c => !c.isArchived);
+      if (!available.length) { showToast('Сначала создайте персонажа', 'error'); return; }
+      openModal(`
+        <div class="p-4 border-b border-[var(--border-color)] flex items-center justify-between">
+          <h3 class="font-bold text-lg">Добавить героя в бой</h3>
+          <button onclick="closeModal()"><i data-lucide="x" class="w-5 h-5"></i></button>
+        </div>
+        <div class="p-4 space-y-3">
+          <p class="text-xs text-muted">Герой добавится без броска инициативы. Установите значение вручную или оставьте 0 и измените его позже в списке участников.</p>
+          <label class="block text-xs font-semibold">Персонаж</label>
+          <select id="combatHeroSelect" class="w-full surface border rounded-xl p-3 text-sm">
+            ${available.map(c => `<option value="${c.id}" ${c.id === state.activeCharacterId ? 'selected' : ''}>${esc(c.name)} · ур. ${getTotalLevel(c)}</option>`).join('')}
+          </select>
+          <label class="block text-xs font-semibold">Инициатива (без броска)</label>
+          <input id="combatHeroInitiative" type="number" value="0" class="w-full surface border rounded-xl p-3 text-sm" />
+          <button onclick="addHeroToCombat(document.getElementById('combatHeroSelect').value,document.getElementById('combatHeroInitiative').value)" class="w-full accent-bg rounded-xl p-3 text-sm font-bold">Добавить героя</button>
+        </div>
+      `);
+    }
+    function addHeroToCombat(characterId, initiativeValue = 0) {
+      const c = state.characters.find(x => x.id === characterId);
+      if (!c) return;
+      const cb = state.combat;
+      cb.combatants = cb.combatants || [];
+      if (cb.combatants.some(x => x.characterId === c.id)) { showToast('Этот герой уже участвует в бою', 'error'); return; }
+      const currentId = cb.combatants[cb.activeTurnIndex]?.id;
+      const initiative = Number.isFinite(Number(initiativeValue)) ? Number(initiativeValue) : 0;
+      cb.combatants.push({ id: 'cb-' + Date.now(), name: c.name, entityType: 'player', characterId: c.id, initiative, damageDealt: 0, conditions: [] });
+      cb.combatants.sort((a,b) => (Number(b.initiative)||0) - (Number(a.initiative)||0));
+      if (currentId) cb.activeTurnIndex = Math.max(0, cb.combatants.findIndex(x => x.id === currentId));
+      else cb.activeTurnIndex = Math.max(0, cb.combatants.findIndex(x => x.characterId === c.id));
+      if (!currentId && cb.combatants[cb.activeTurnIndex]?.characterId) {
+        cb.turnResources = { action: true, bonus: true, reaction: true, move: computeDerived(c).speed || 30, dodging: false, disengaging: false, helping: false, hiding: false, searching: false };
+      }
+      closeModal();
+      showToast(`${c.name} добавлен без броска инициативы`, 'success');
+      render();
+    }
+    function updateCombatantDamage(id, value) {
+      const unit = state.combat.combatants.find(x => x.id === id);
+      if (!unit) return;
+      unit.damageDealt = Math.max(0, Number(value) || 0);
+      addCombatLog(`${unit.name}: внесён урон ${unit.damageDealt}`);
+      render();
+    }
+    function updateCombatantInitiative(id, value) {
+      const cb = state.combat;
+      const currentId = cb.combatants[cb.activeTurnIndex]?.id;
+      const unit = cb.combatants.find(x => x.id === id);
+      if (!unit) return;
+      unit.initiative = Number(value) || 0;
+      cb.combatants.sort((a,b) => (Number(b.initiative)||0) - (Number(a.initiative)||0));
+      if (currentId) cb.activeTurnIndex = Math.max(0, cb.combatants.findIndex(x => x.id === currentId));
+      render();
+    }
+    function setCombatActiveTurn(id) {
+      const cb = state.combat;
+      const idx = cb.combatants.findIndex(x => x.id === id);
+      if (idx < 0) return;
+      cb.activeTurnIndex = idx;
+      const unit = cb.combatants[idx];
+      if (unit.characterId) {
+        const c = state.characters.find(x => x.id === unit.characterId);
+        if (c) {
+          state.activeCharacterId = c.id;
+          cb.turnResources = { action: true, bonus: true, reaction: true, move: computeDerived(c).speed || 30, dodging: false, disengaging: false, helping: false, hiding: false, searching: false };
+        }
+      }
+      addCombatLog(`Ход вручную передан участнику: ${unit.name}`);
+      render();
+    }
+    function removeCombatant(id) {
+      const cb = state.combat;
+      const oldIndex = cb.activeTurnIndex;
+      cb.combatants = cb.combatants.filter(x => x.id !== id);
+      cb.activeTurnIndex = Math.min(oldIndex, Math.max(0, cb.combatants.length - 1));
+      if (!cb.combatants.length) cb.turnResources = { action: true, bonus: true, reaction: true, move: 30 };
+      render();
+    }
+
     function rollHeroInitiativeIntoCombat() {
       const c = getActiveChar(); if (!c) return;
       const d = computeDerived(c); const raw = rollDie(20); const init = raw + d.initBonus;
@@ -13774,10 +13940,12 @@ function computeDerived(char) {
         </div>
       `);
       animateRollValue('combatInitAnimVal', init, 1 + d.initBonus, 20 + d.initBonus, 2000, () => {
+        const currentId = state.combat.combatants[state.combat.activeTurnIndex]?.id;
         const existing = state.combat.combatants.find(x => x.characterId === c.id);
         if (existing) existing.initiative = init;
         else state.combat.combatants.push({ id: 'cb-' + Date.now(), name: c.name, entityType: 'player', characterId: c.id, initiative: init, damageDealt: 0, conditions: [] });
-        state.combat.combatants.sort((a, b) => b.initiative - a.initiative);
+        state.combat.combatants.sort((a, b) => (Number(b.initiative)||0) - (Number(a.initiative)||0));
+        if (currentId) state.combat.activeTurnIndex = Math.max(0, state.combat.combatants.findIndex(x => x.id === currentId));
         const detEl = document.getElementById('combatInitAnimDet');
         if (detEl) detEl.innerHTML = `<span class="text-emerald-400 font-bold">Итого: ${init} (d20[${raw}] ${fmtMod(d.initBonus)})</span>`;
         showToast(`Инициатива ${c.name}: ${init}`, 'success');
@@ -13785,18 +13953,95 @@ function computeDerived(char) {
       });
     }
     function quickAddCombatant(type) {
-      const count = state.combat.combatants.filter(x => x.entityType === type).length + 1;
-      state.combat.combatants.push({ id: 'cb-' + Date.now(), name: type === 'enemy' ? `Враг ${count}` : `Союзник ${count}`, entityType: type, characterId: null, initiative: 10, damageDealt: 0, conditions: [] });
-      state.combat.combatants.sort((a, b) => b.initiative - a.initiative); render();
+      const cb = state.combat;
+      const currentId = cb.combatants[cb.activeTurnIndex]?.id;
+      const count = cb.combatants.filter(x => x.entityType === type).length + 1;
+      cb.combatants.push({ id: 'cb-' + Date.now(), name: type === 'enemy' ? `Враг ${count}` : `Союзник ${count}`, entityType: type, characterId: null, initiative: 10, damageDealt: 0, conditions: [] });
+      cb.combatants.sort((a, b) => (Number(b.initiative)||0) - (Number(a.initiative)||0));
+      if (currentId) cb.activeTurnIndex = Math.max(0, cb.combatants.findIndex(x => x.id === currentId));
+      render();
     }
-    function useCombatClassResource(charId, resId) { const c = state.characters.find(x => x.id === charId); const r = c?.classResources?.find(x => x.id === resId); if (!r || r.current <= 0) return; r.current -= 1; state.combat.turnResources.bonus = false; render(); }
+    function addCombatLog(message) {
+      const cb = state.combat; if (!cb) return;
+      cb.log = cb.log || [];
+      const unit = cb.combatants?.[cb.activeTurnIndex];
+      cb.log.unshift({ id: 'log-' + Date.now() + '-' + Math.random().toString(36).slice(2,6), round: cb.round || 1, actor: unit?.name || getActiveChar()?.name || 'Игра', message: String(message), at: new Date().toISOString() });
+      cb.log = cb.log.slice(0, 100);
+    }
+    function performOpportunityAttack() {
+      const c = getCombatActiveCharacter();
+      if (!c || !canCombatCharacterAct(c)) return;
+      if (!state.combat.turnResources?.reaction) { showToast('Реакция уже использована', 'error'); return; }
+      const allCat = getAllItems();
+      const invWeps = (c.inventory || []).filter(i => !i.hidden).map(i => { const it = allCat.find(x => x.id === i.itemId); return it ? { ...it, ...i } : i; }).filter(w => w.itemCategory === 'weapon' && w.damageFormula && !w.isAmmunition && !w.isRanged);
+      const weapons = [...(c.weapons || []).filter(w => !w.isRanged), ...invWeps];
+      if (!weapons.length) { showToast('Нет доступного оружия ближнего боя', 'error'); return; }
+      openModal(`<div class="p-4 border-b border-[var(--border-color)] flex items-center justify-between"><h3 class="font-bold text-lg">Атака по возможности</h3><button onclick="closeModal()">✕</button></div><div class="p-4 space-y-2"><p class="text-xs text-muted">Используйте реакцию, когда видимое враждебное существо покидает вашу досягаемость. Выберите рукопашную атаку.</p>${weapons.map((w,i) => { const d=computeDerived(c); const ab=w.ability || (w.isFinesse && d.mods.DEX>d.mods.STR?'DEX':'STR'); const prof=isWeaponProficient(c,w,d.proficiencies); const bonus=d.mods[ab]+(prof?d.pb:0)+(isItemAttunementActive(c,w)?(w.plus||0):0); return `<button onclick="closeModal();state.combat.turnResources.reaction=false;addCombatLog('Атака по возможности: ${esc(w.name)}');showRollModal('Атака по возможности: ${esc(w.name)}','1d20${fmtMod(bonus)}','normal',true);render()" class="w-full surface border rounded-xl p-3 flex justify-between"><span>${esc(w.name)}</span><strong>Атака ${fmtMod(bonus)}</strong></button>`; }).join('')}</div>`);
+    }
+    function getCombatActiveCharacter() {
+      const unit = state.combat?.combatants?.[state.combat.activeTurnIndex];
+      return unit?.characterId ? state.characters.find(x => x.id === unit.characterId) : getActiveChar();
+    }
+    function canCombatCharacterAct(char = getCombatActiveCharacter()) {
+      const blocked = ['incapacitated','paralyzed','petrified','stunned','unconscious'];
+      if (char && (char.conditions || []).some(x => blocked.includes(x))) {
+        showToast('Персонаж недееспособен и не может совершать действия или реакции', 'error');
+        return false;
+      }
+      return true;
+    }
+    function spendCombatAction(actionId, label) {
+      const tr = state.combat.turnResources;
+      if (!canCombatCharacterAct()) return;
+      if (!tr || !tr.action) { showToast('Основное действие уже использовано', 'error'); return; }
+      tr.action = false;
+      tr.lastAction = { id: actionId, label, round: state.combat.round };
+      addCombatLog(`Действие: ${label}`);
+      if (actionId === 'dodge') tr.dodging = true;
+      if (actionId === 'disengage') tr.disengaging = true;
+      if (actionId === 'help') tr.helping = true;
+      if (actionId === 'hide') tr.hiding = true;
+      if (actionId === 'search') tr.searching = true;
+      showToast(`Использовано действие: ${label}`, 'success');
+      render();
+    }
+    function spendCombatReaction(label = 'Реакция') {
+      const tr = state.combat.turnResources;
+      if (!canCombatCharacterAct()) return;
+      if (!tr?.reaction) { showToast('Реакция уже использована', 'error'); return; }
+      tr.reaction = false;
+      tr.lastReaction = { label, round: state.combat.round };
+      addCombatLog(`Реакция: ${label}`);
+      showToast(`Использована реакция: ${label}`, 'success');
+      render();
+    }
+    function useCombatClassResource(charId, resId) {
+      const c = state.characters.find(x => x.id === charId); const r = c?.classResources?.find(x => x.id === resId);
+      if (!r || r.current <= 0) return;
+      if (!canCombatCharacterAct(c)) return;
+      const actionType = r.actionType || 'none';
+      if (actionType === 'bonus' && !state.combat.turnResources.bonus) { showToast('Бонусное действие уже использовано', 'error'); return; }
+      if (actionType === 'action' && !state.combat.turnResources.action) { showToast('Основное действие уже использовано', 'error'); return; }
+      if (actionType === 'reaction' && !state.combat.turnResources.reaction) { showToast('Реакция уже использована', 'error'); return; }
+      r.current -= 1;
+      if (actionType === 'bonus') state.combat.turnResources.bonus = false;
+      if (actionType === 'action') state.combat.turnResources.action = false;
+      if (actionType === 'reaction') state.combat.turnResources.reaction = false;
+      addCombatLog(`Ресурс «${r.name}» использован`);
+      render();
+    }
     function nextCombatTurn() {
       const cb = state.combat; if (cb.combatants.length === 0) return;
       cb.activeTurnIndex = (cb.activeTurnIndex + 1) % cb.combatants.length;
       if (cb.activeTurnIndex === 0) cb.round += 1;
-      cb.turnResources = { action: true, bonus: true, reaction: true, move: 30 };
+      addCombatLog(`Начало хода${cb.activeTurnIndex === 0 ? ` · раунд ${cb.round}` : ''}`);
       const cur = cb.combatants[cb.activeTurnIndex];
+      // A character's action/bonus action refresh on their own turn. Reaction
+      // refreshes at the start of that character's turn, not every creature turn.
       if (cur && cur.characterId) {
+        const turnChar = state.characters.find(x => x.id === cur.characterId);
+        cb.turnResources = { action: true, bonus: true, reaction: true, move: turnChar ? computeDerived(turnChar).speed : 30, dodging: false, disengaging: false, helping: false, hiding: false, searching: false };
+        state.activeCharacterId = cur.characterId;
         advanceCharCombatTurn(cur.characterId);
         return;
       }
