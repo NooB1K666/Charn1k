@@ -11,7 +11,7 @@
     // MyChar automatic deployment update check.
     // The version endpoint is requested without browser caching; character data is untouched.
     (() => {
-      const MYCHAR_BUILD_VERSION = '2026.12.10.13';
+      const MYCHAR_BUILD_VERSION = '2026.12.10.18';
       const VERSION_URL = new URL('./version.json', document.baseURI);
       let checking = false;
       async function checkMyCharVersion() {
@@ -261,7 +261,7 @@
       { id: 'monk', name: 'Монах (Monk)', shortName: 'Монах', source: 'PHB-2014', category: 'base', hitDie: 8, primaryAbilities: ['DEX', 'WIS', 'CON'], savingThrows: ['STR', 'DEX'], armorProf: [], weaponProf: ['Простое', 'Короткие мечи'], toolsProf: ['1 ремесленный или музыкальный инструмент (на выбор)'], skillCount: 2, skillOptions: ['Acrobatics', 'Athletics', 'History', 'Insight', 'Religion', 'Stealth'], subclassLevel: 3, spellcasting: null, startGold: '5d4 зм', multiclassReq: { DEX: 13, WIS: 13 }, asiLevels: [4, 8, 12, 16, 19], subclasses: ['Путь Открытой Ладони (PHB)', 'Путь Тени (PHB)', 'Путь Милосердия (TCE)'], resources: [{ id: 'ki', name: 'Очки Ци', max: 2, resetOn: 'short', actionType: 'bonus' }], features: { 1: ['Защита без доспехов (10 + ЛОВ + МУД)', 'Боевые искусства (к4)'], 2: ['Очки Ци', 'Движение без доспехов (+10 фт)'], 3: ['Монашеская традиция'], 5: ['Дополнительная атака', 'Оглушающий удар'] } },
       { id: 'paladin', name: 'Паладин (Paladin)', shortName: 'Паладин', source: 'PHB-2014', category: 'base', hitDie: 10, primaryAbilities: ['STR', 'CHA', 'CON'], savingThrows: ['WIS', 'CHA'], armorProf: ['Лёгкие', 'Средние', 'Тяжёлые', 'Щиты'], weaponProf: ['Простое', 'Воинское'], skillCount: 2, skillOptions: ['Athletics', 'Insight', 'Intimidation', 'Medicine', 'Persuasion', 'Religion'], subclassLevel: 3, spellcasting: { ability: 'CHA', progression: 'half', preparedType: 'prepared' }, startGold: '5d4 × 10 зм', multiclassReq: { STR: 13, CHA: 13 }, asiLevels: [4, 8, 12, 16, 19], subclasses: ['Клятва Преданности (PHB)', 'Клятва Древних (PHB)', 'Клятва Мести (PHB)'], resources: [{ id: 'lay-on-hands', name: 'Наложение рук (пул ХП)', max: 5, resetOn: 'long', actionType: 'action' }], features: { 1: ['Божественное чувство', 'Наложение рук'], 2: ['Боевой стиль', 'Использование заклинаний', 'Божественная кара'], 3: ['Священная клятва'], 5: ['Дополнительная атака'] } },
       { id: 'ranger', name: 'Следопыт (Ranger)', shortName: 'Следопыт', source: 'PHB-2014', category: 'base', hitDie: 10, primaryAbilities: ['DEX', 'WIS', 'CON'], savingThrows: ['STR', 'DEX'], armorProf: ['Лёгкие', 'Средние', 'Щиты'], weaponProf: ['Простое', 'Воинское'], skillCount: 3, skillOptions: ['Animal Handling', 'Athletics', 'Insight', 'Investigation', 'Nature', 'Perception', 'Stealth', 'Survival'], subclassLevel: 3, spellcasting: { ability: 'WIS', progression: 'half', preparedType: 'known' }, startGold: '5d4 × 10 зм', multiclassReq: { DEX: 13, WIS: 13 }, asiLevels: [4, 8, 12, 16, 19], subclasses: ['Охотник (PHB)', 'Повелитель Зверей (PHB)', 'Сумрачный Охотник (XGE)'], resources: [{ id: 'favored-foe', name: 'Избранный враг (TCE)', max: 2, resetOn: 'long', actionType: 'bonus' }], features: { 1: ['Избранный враг', 'Исследователь природы'], 2: ['Боевой стиль', 'Использование заклинаний'], 3: ['Архетип следопыта'], 5: ['Дополнительная атака'] } },
-      { id: 'rogue', name: 'Плут (Rogue)', shortName: 'Плут', source: 'PHB-2014', category: 'base', hitDie: 8, primaryAbilities: ['DEX', 'CON', 'INT'], savingThrows: ['DEX', 'INT'], armorProf: ['Лёгкие'], weaponProf: ['Простое', 'Ручные арбалеты', 'Длинные мечи', 'Рапиры', 'Короткие мечи'], toolsProf: ['Воровские инструменты'], languagesProf: ['Воровской жаргон'], skillCount: 4, skillOptions: ['Acrobatics', 'Athletics', 'Deception', 'Insight', 'Intimidation', 'Investigation', 'Perception', 'Performance', 'Persuasion', 'Sleight of Hand', 'Stealth'], subclassLevel: 3, spellcasting: null, startGold: '4d4 × 10 зм', multiclassReq: { DEX: 13 }, asiLevels: [4, 8, 10, 12, 16, 19], subclasses: ['Вор (PHB)', 'Убийца (PHB)', 'Мистический Ловкач (PHB)', 'Фантом (TCE)'], resources: [{ id: 'cunning-action', name: 'Хитрое действие', max: 1, resetOn: 'short', actionType: 'bonus' }], features: { 1: ['Компетентность (2 навыка)', 'Скрытая атака (1к6)'], 2: ['Хитрое действие'], 3: ['Архетип плута'], 5: ['Невероятное уклонение'] } },
+      { id: 'rogue', name: 'Плут (Rogue)', shortName: 'Плут', source: 'PHB-2014', category: 'base', hitDie: 8, primaryAbilities: ['DEX', 'CON', 'INT'], savingThrows: ['DEX', 'INT'], armorProf: ['Лёгкие'], weaponProf: ['Простое', 'Ручные арбалеты', 'Длинные мечи', 'Рапиры', 'Короткие мечи'], toolsProf: ['Воровские инструменты'], languagesProf: ['Воровской жаргон'], skillCount: 4, skillOptions: ['Acrobatics', 'Athletics', 'Deception', 'Insight', 'Intimidation', 'Investigation', 'Perception', 'Performance', 'Persuasion', 'Sleight of Hand', 'Stealth'], subclassLevel: 3, spellcasting: null, startGold: '4d4 × 10 зм', multiclassReq: { DEX: 13 }, asiLevels: [4, 8, 10, 12, 16, 19], subclasses: ['Вор (PHB)', 'Убийца (PHB)', 'Мистический Ловкач (PHB)', 'Фантом (TCE)'], resources: [], features: { 1: ['Компетентность (2 навыка)', 'Скрытая атака (1к6)'], 2: ['Хитрое действие'], 3: ['Архетип плута'], 5: ['Невероятное уклонение'] } },
       { id: 'sorcerer', name: 'Чародей (Sorcerer)', shortName: 'Чародей', source: 'PHB-2014', category: 'base', hitDie: 6, primaryAbilities: ['CHA', 'CON', 'DEX'], savingThrows: ['CON', 'CHA'], armorProf: [], weaponProf: ['Кинжалы', 'Дротики', 'Пращи', 'Боевые посохи', 'Лёгкие арбалеты'], skillCount: 2, skillOptions: ['Arcana', 'Deception', 'Insight', 'Intimidation', 'Persuasion', 'Religion'], subclassLevel: 1, spellcasting: { ability: 'CHA', progression: 'full', preparedType: 'known' }, startGold: '3d4 × 10 зм', multiclassReq: { CHA: 13 }, asiLevels: [4, 8, 12, 16, 19], subclasses: ['Наследие Драконьей Крови (PHB)', 'Дикая Магия (PHB)', 'Аберрантный Разум (TCE)'], resources: [{ id: 'sorcery-points', name: 'Единицы чародейства', max: 2, resetOn: 'long', actionType: 'bonus' }], features: { 1: ['Использование заклинаний', 'Происхождение чародея'], 2: ['Источник магии'], 3: ['Метамагия'] } },
       { id: 'warlock', name: 'Колдун (Warlock)', shortName: 'Колдун', source: 'PHB-2014', category: 'base', hitDie: 8, primaryAbilities: ['CHA', 'CON', 'DEX'], savingThrows: ['WIS', 'CHA'], armorProf: ['Лёгкие'], weaponProf: ['Простое'], skillCount: 2, skillOptions: ['Arcana', 'Deception', 'History', 'Intimidation', 'Investigation', 'Nature', 'Religion'], subclassLevel: 1, spellcasting: { ability: 'CHA', progression: 'pact', preparedType: 'known' }, startGold: '4d4 × 10 зм', multiclassReq: { CHA: 13 }, asiLevels: [4, 8, 12, 16, 19], subclasses: ['Архифея (PHB)', 'Исчадие (PHB)', 'Великий Древний (PHB)', 'Ведьмовской Клинок (XGE)'], resources: [], features: { 1: ['Покровитель', 'Магия пакта'], 2: ['Таинственные воззвания'], 3: ['Предмет договора'] } },
       { id: 'wizard', name: 'Волшебник (Wizard)', shortName: 'Волшебник', source: 'PHB-2014', category: 'base', hitDie: 6, primaryAbilities: ['INT', 'CON', 'DEX'], savingThrows: ['INT', 'WIS'], armorProf: [], weaponProf: ['Кинжалы', 'Дротики', 'Пращи', 'Боевые посохи', 'Лёгкие арбалеты'], skillCount: 2, skillOptions: ['Arcana', 'History', 'Insight', 'Investigation', 'Medicine', 'Religion'], subclassLevel: 2, spellcasting: { ability: 'INT', progression: 'full', preparedType: 'spellbook' }, startGold: '4d4 × 10 зм', multiclassReq: { INT: 13 }, asiLevels: [4, 8, 12, 16, 19], subclasses: ['Школа Воплощения (PHB)', 'Школа Ограждения (PHB)', 'Школа Прорицания (PHB)', 'Песнь Клинка (TCE)'], resources: [{ id: 'arcane-recovery', name: 'Магическое восстановление', max: 1, resetOn: 'long', actionType: 'action' }], features: { 1: ['Использование заклинаний', 'Магическое восстановление'], 2: ['Магическая традиция'] } },
@@ -8082,6 +8082,34 @@
       }
     }
 
+    function getItemGrantedSpellIds(item) {
+      const ids = new Set();
+      const catalogItem = item?.itemId && typeof getAllItems === 'function' ? getAllItems().find(x => String(x.id) === String(item.itemId)) : null;
+      const sourceItem = catalogItem ? { ...catalogItem, ...item, richDesc: item.richDesc || catalogItem.richDesc, desc: item.desc || catalogItem.desc } : (item || {});
+      const add = value => {
+        if (typeof value === 'string') ids.add(value);
+        else if (value && typeof value === 'object') {
+          if (value.id) ids.add(String(value.id));
+          else if (value.spellId) ids.add(String(value.spellId));
+        }
+      };
+      [sourceItem.configuredSpells, sourceItem.innateSpells, sourceItem.grantedSpells, sourceItem.spells].forEach(list => {
+        if (Array.isArray(list)) list.forEach(add);
+      });
+      if (sourceItem.spellId && (sourceItem.spellcastingItem || /item|innate/i.test(String(sourceItem.spellSource || sourceItem.configuredSpellSource || '')))) add(sourceItem.spellId);
+      // The PHB/DMG item catalogue stores many magical-item rules as prose. Only
+      // resolve named spells when the text explicitly grants the ability to cast them.
+      const text = [sourceItem.desc, sourceItem.richDesc, sourceItem.description, sourceItem.rulesText].flat()
+        .filter(Boolean).join(' ').toLowerCase();
+      const grantsCasting = /можете\s+(?:сотворить|наложить|накладывать)|может\s+(?:сотворить|наложить|накладывать)|позволяет\s+(?:сотворить|накладывать)|вы\s+можете\s+использовать.*заклинан|cast\s+(?:the\s+)?spell|you\s+can\s+cast|can\s+cast\s+the\s+spell/i.test(text);
+      if (grantsCasting) {
+        (typeof getAllSpells === 'function' ? getAllSpells() : []).forEach(sp => {
+          const names = [sp.name, sp.nameEn, sp.englishName, sp.id].filter(Boolean);
+          if (names.some(name => text.includes(String(name).toLowerCase()))) ids.add(String(sp.id));
+        });
+      }
+      return [...ids];
+    }
     function getInnateSpellIds(char) {
       const ids = new Set();
       const add = value => {
@@ -8091,12 +8119,17 @@
       ['innateSpellIds','classInnateSpellIds','itemGrantedSpellIds'].forEach(k => (char?.[k] || []).forEach(add));
       (char?.classes || []).forEach(cl => (cl.innateSpells || cl.grantedInnateSpells || []).forEach(add));
       (char?.inventory || []).forEach(item => {
+        // An item requiring attunement grants its spells only while attuned.
+        if (item.attunement && !isItemAttunementActive(char, item)) return;
         const source = String(item.spellSource || item.configuredSpellSource || '').toLowerCase();
-        const configured = item.configuredSpells || item.innateSpells || item.grantedSpells || item.spells;
-        if (Array.isArray(configured) && (source.includes('innate') || source.includes('item') || item.spellcastingItem || item.configuredSpells || item.innateSpells)) configured.forEach(add);
-        if (item.spellId && (item.spellcastingItem || source.includes('innate') || source.includes('item'))) add(item.spellId);
+        const configured = getItemGrantedSpellIds(item);
+        if (configured.length && (source.includes('innate') || source.includes('item') || item.spellcastingItem || item.configuredSpells || item.innateSpells || item.grantedSpells || item.spells || item.richDesc || item.desc)) configured.forEach(add);
       });
       return ids;
+    }
+    function getActiveItemGrantedSpellIds(char) {
+      return [...new Set((char?.inventory || []).filter(item => !item.attunement || isItemAttunementActive(char, item))
+        .flatMap(item => getItemGrantedSpellIds(item)))];
     }
     function isInnateOrItemSpell(char, spellId) { return getInnateSpellIds(char).has(String(spellId)); }
     function toggleSpellFreeCast(spellId) {
@@ -9448,7 +9481,7 @@ function computeDerived(char) {
     }
 
     function openCharacterSheet(id) { state.activeCharacterId = id; state.activeRoute = 'sheet'; render(); }
-    function startNewCharacter() { state.builder.step = 1; state.builder.rolledAbilityPool = null; state.builder.rolledPoolLocked = false; state.builder.bgReplacementSkills = {}; state.activeRoute = 'builder'; render(); }
+    function startNewCharacter() { state.builder = JSON.parse(JSON.stringify(DEFAULT_STATE.builder)); state.activeRoute = 'builder'; state.activeSheetTab = 'stats'; render(); }
     function cloneCharacter(id) { const orig = state.characters.find(c => c.id === id); if (!orig) return; const copy = JSON.parse(JSON.stringify(orig)); copy.id = 'char-' + Date.now(); copy.name = orig.name + ' (копия)'; state.characters.unshift(copy); showToast('Персонаж клонирован', 'success'); render(); }
     function exportCharacterJson(id) { const c = state.characters.find(x => x.id === id); if (c) downloadJson(`${c.name.replace(/\s+/g, '_')}.json`, c); }
     function toggleArchiveCharacter(id) { const c = state.characters.find(x => x.id === id); if (c) { c.isArchived = !c.isArchived; render(); } }
@@ -10537,6 +10570,7 @@ function computeDerived(char) {
     }
     function syncMartialResources(char) {
       char.classResources = char.classResources || [];
+      char.classResources = char.classResources.filter(x => x.id !== 'cunning-action');
       const barbarianLevel = getClassLevelForMechanics(char, 'barbarian');
       if (barbarianLevel) {
         const max = barbarianLevel >= 17 ? 6 : barbarianLevel >= 12 ? 5 : barbarianLevel >= 6 ? 4 : barbarianLevel >= 3 ? 3 : 2;
@@ -10545,17 +10579,17 @@ function computeDerived(char) {
         else { const delta = max - (Number(r.max) || max); r.max = max; r.current = Math.max(0, Math.min(max, (Number(r.current) || 0) + Math.max(0, delta))); }
       }
       const monkLevel = getClassLevelForMechanics(char, 'monk');
-      if (monkLevel) {
+      if (monkLevel >= 2) {
         let r = char.classResources.find(x => x.id === 'ki');
         if (!r) { r = { id:'ki', name:'Очки Ци', current:monkLevel, max:monkLevel, resetOn:'short', actionType:'bonus' }; char.classResources.push(r); }
-        else { const delta = monkLevel - (Number(r.max) || monkLevel); r.name = 'Очки Ци'; r.max = monkLevel; r.current = Math.max(0, Math.min(monkLevel, (Number(r.current) || 0) + Math.max(0, delta))); }
-      }
+        else { const delta = monkLevel - (Number(r.max) || 0); r.name = 'Очки Ци'; r.max = monkLevel; r.current = Math.max(0, Math.min(monkLevel, (Number(r.current) || 0) + Math.max(0, delta))); }
+      } else { const r=char.classResources.find(x=>x.id==='ki'); if(r){r.max=0;r.current=0;} }
       const druidLevel = getClassLevelForMechanics(char, 'druid');
       if (druidLevel >= 2) {
         let r = char.classResources.find(x => x.id === 'wild-shape');
         if (!r) { r = { id:'wild-shape', name:'Дикий облик', current:2, max:2, resetOn:'short', actionType:'action' }; char.classResources.push(r); }
-        else { r.name = 'Дикий облик'; r.max = 2; r.current = Math.max(0, Math.min(2, Number(r.current) || 0)); }
-      }
+        else { const delta=2-(Number(r.max)||0); r.name = 'Дикий облик'; r.max = 2; r.current = Math.max(0, Math.min(2, (Number(r.current)||0)+Math.max(0,delta))); }
+      } else { const r=char.classResources.find(x=>x.id==='wild-shape'); if(r){r.max=0;r.current=0;} }
       const clericLevel = getClassLevelForMechanics(char, 'cleric');
       const paladinLevel = getClassLevelForMechanics(char, 'paladin');
       const channelMax = Math.max(clericLevel >= 2 ? (clericLevel >= 18 ? 3 : clericLevel >= 6 ? 2 : 1) : 0,
@@ -10563,8 +10597,8 @@ function computeDerived(char) {
       if (channelMax) {
         let r = char.classResources.find(x => x.id === 'channel-div');
         if (!r) { r = { id:'channel-div', name:'Проведение божественной энергии', current:channelMax, max:channelMax, resetOn:'short', actionType:'action' }; char.classResources.push(r); }
-        else { const delta = channelMax - (Number(r.max) || channelMax); r.max = channelMax; r.current = Math.max(0, Math.min(channelMax, (Number(r.current) || 0) + Math.max(0, delta))); }
-      }
+        else { const delta = channelMax - (Number(r.max) || 0); r.max = channelMax; r.current = Math.max(0, Math.min(channelMax, (Number(r.current) || 0) + Math.max(0, delta))); }
+      } else { const r=char.classResources.find(x=>x.id==='channel-div'); if(r){r.max=0;r.current=0;} }
       const warlockLevel = getClassLevelForMechanics(char, 'warlock');
       if (warlockLevel >= 20) {
         let r = char.classResources.find(x => x.id === 'eldritch-master');
@@ -10579,7 +10613,7 @@ function computeDerived(char) {
         if(!r) { r={id:patronResource,name:patronResource==='warlock-fey-presence'?'Присутствие фей':'Проклятие ведьмовского клинка',current:1,max:1,resetOn:'short',actionType:patronResource==='warlock-fey-presence'?'action':'bonus'}; char.classResources.push(r); }
       }
       const wizardLevel = getClassLevelForMechanics(char, 'wizard');
-      if (wizardLevel >= 2) {
+      if (wizardLevel >= 1) {
         let r = char.classResources.find(x => x.id === 'arcane-recovery');
         if (!r) { r = { id:'arcane-recovery', name:'Магическое восстановление', current:1, max:1, resetOn:'long', actionType:'short-rest' }; char.classResources.push(r); }
         else { r.max=1; r.current=Math.max(0,Math.min(1,Number(r.current)||0)); }
@@ -10599,6 +10633,42 @@ function computeDerived(char) {
         if (!r) { r = { id:'bardic-insp', name:`Вдохновение барда (к${die})`, current:cha, max:cha, resetOn:bardLevel>=5?'short':'long', actionType:'bonus' }; char.classResources.push(r); }
         else { const delta=cha-(Number(r.max)||cha); r.name=`Вдохновение барда (к${die})`; r.max=cha; r.resetOn=bardLevel>=5?'short':'long'; r.current=Math.max(0,Math.min(cha,(Number(r.current)||0)+Math.max(0,delta))); }
       }
+      // Fighter resources (PHB 2014 progression).
+      const fighterLevel = getClassLevelForMechanics(char, 'fighter');
+      const syncPool = (id, name, max, resetOn, actionType) => {
+        let r = char.classResources.find(x => x.id === id);
+        if (!r) { char.classResources.push({ id, name, current:max, max, resetOn, actionType }); return; }
+        const oldMax = Number(r.max) || 0;
+        r.name = name; r.max = max; r.resetOn = resetOn; r.actionType = actionType;
+        r.current = Math.max(0, Math.min(max, (Number(r.current) || 0) + Math.max(0, max - oldMax)));
+      };
+      if (fighterLevel >= 1) syncPool('second-wind','Второе дыхание',fighterLevel>=17?2:1,'short','bonus');
+      if (fighterLevel >= 2) syncPool('action-surge','Всплеск действий',fighterLevel>=17?2:1,'short','none');
+      else { const r=char.classResources.find(x=>x.id==='action-surge'); if(r){r.max=0;r.current=0;} }
+      if (fighterLevel >= 9) syncPool('indomitable','Несгибаемость',fighterLevel>=17?3:fighterLevel>=13?2:1,'long','none');
+      // Paladin pools: Lay on Hands is hit points, Divine Sense is uses/day.
+      if (paladinLevel) {
+        syncPool('lay-on-hands','Наложение рук · пул ХП',5*paladinLevel,'long','action');
+        const senseMax = Math.max(1, 1 + (computeDerived(char).mods.CHA || 0));
+        syncPool('divine-sense','Божественное чувство',senseMax,'long','action');
+      }
+      const rangerLevel=getClassLevelForMechanics(char,'ranger');
+      if(rangerLevel>=1) syncPool('favored-foe','Избранный враг',computeDerived(char).pb,'long','bonus');
+      // Sorcerer Font of Magic: sorcery points equal sorcerer level from level 2.
+      const sorcererLevel = getClassLevelForMechanics(char, 'sorcerer');
+      if (sorcererLevel >= 2) syncPool('sorcery-points','Очки чародейства',sorcererLevel,'long','bonus');
+      else if (sorcererLevel === 1) {
+        const r = char.classResources.find(x => x.id === 'sorcery-points');
+        if (r) { r.max=0; r.current=0; }
+      }
+      // Cleric Divine Intervention is a separate once-per-long-rest feature from Channel Divinity.
+      const clericLevelForIntervention = clericLevel;
+      if (clericLevelForIntervention >= 10) syncPool('divine-intervention','Божественное вмешательство',1,'long','special');
+      // Warlock Mystic Arcanum uses are separate from Pact Magic slots.
+      [6,7,8,9].forEach(circle => {
+        const minLevel = circle===6?11:circle===7?13:circle===8?15:17;
+        if (warlockLevel >= minLevel) syncPool(`mystic-arcanum-${circle}`,`Мистический арканум · ${circle} круг`,1,'long','special');
+      });
     }
     function toggleBarbarianRage() {
       const c = getActiveChar(); if (!c) return;
@@ -10635,10 +10705,7 @@ function computeDerived(char) {
       const c = getActiveChar(); syncMartialResources(c);
       const r = c.classResources.find(x => x.id === 'channel-div');
       if (!r || r.current < 1) { showToast('Проведение божественной энергии исчерпано', 'error'); return; }
-      if (state.combat?.combatants?.[state.combat.activeTurnIndex]?.characterId === c.id && state.combat.turnResources) {
-        if (!state.combat.turnResources.action) { showToast('Основное действие уже использовано', 'error'); return; }
-        state.combat.turnResources.action = false;
-      }
+      if(!consumeCharacterTurnAction(c,'action','Изгнание нежити')) return;
       r.current--; const lvl = getClassLevelForMechanics(c,'cleric'); const dc = 8 + (computeDerived(c).pb || 2) + (computeDerived(c).mods.WIS || 0);
       addCombatLog('Проведение божественной энергии: Изгнание нежити');
       openModal(`<div class="p-5 space-y-3"><h3 class="font-bold text-lg">Изгнание нежити</h3><p class="text-sm">Каждая нежить в пределах 30 футов совершает спасбросок Мудрости Сл <b>${dc}</b>. При провале она становится изгнанной на 1 минуту или пока не получит урон.</p><p class="text-xs text-muted">Нежить не может приближаться к вам и использует действие Рывок, чтобы удалиться; если некуда двигаться, может использовать Уклонение.</p><button onclick="closeModal();render()" class="accent-bg w-full py-2 rounded-xl text-sm font-bold">Применено</button></div>`);
@@ -10651,12 +10718,9 @@ function computeDerived(char) {
       syncMartialResources(c);
       const r = c.classResources.find(x => x.id === 'ki');
       if (!r || r.current < 1) { showToast('Недостаточно очков Ци', 'error'); return; }
-      const tr = state.combat?.turnResources;
-      const isActive = state.combat?.combatants?.[state.combat.activeTurnIndex]?.characterId === c.id;
       const action = kind === 'stunning' ? null : 'bonus';
-      if (isActive && tr && action && !tr.bonus) { showToast('Бонусное действие уже использовано', 'error'); return; }
+      if (action && !consumeCharacterTurnAction(c,action,'Техника монаха')) return;
       r.current--;
-      if (isActive && tr && action) tr.bonus = false;
       const wis = computeDerived(c).mods.WIS || 0;
       const dc = 8 + computeDerived(c).pb + wis;
       const die = getMonkMartialArtsDie(lvl);
@@ -10670,6 +10734,31 @@ function computeDerived(char) {
       addCombatLog(`Монах: ${kind === 'flurry' ? 'Шквал ударов' : kind === 'patient' ? 'Терпеливая оборона' : kind === 'step' ? 'Шаг ветра' : 'Ошеломляющий удар'} (−1 Ци)`);
       openModal(`<div class="p-5 space-y-3"><h3 class="font-bold text-lg">${kind === 'flurry' ? 'Шквал ударов' : kind === 'patient' ? 'Терпеливая оборона' : kind === 'step' ? 'Шаг ветра' : 'Ошеломляющий удар'}</h3><p class="text-sm">${info}</p>${kind === 'stunning' ? `<div class="surface border rounded-xl p-3 text-sm">Сл спасброска Телосложения: <b>${dc}</b></div>` : ''}<p class="text-xs text-muted">Потрачено 1 очко Ци. Безоружный удар монаха: к${die} (если применимо).</p><button onclick="closeModal();render()" class="accent-bg w-full py-2 rounded-xl text-sm font-bold">Применено</button></div>`);
       render();
+    }
+    function useFavoredFoe() {
+      const c=getActiveChar(); if(!c) return; syncMartialResources(c);
+      const r=c.classResources.find(x=>x.id==='favored-foe'); const lvl=getClassLevelForMechanics(c,'ranger');
+      if(!r||r.current<1||lvl<1) { showToast('Нет доступных применений Избранного врага','error'); return; }
+      if(c.activeConcentration && c.activeConcentration!=='favored-foe') { showToast('Избранный враг требует концентрации; сначала завершите другое заклинание с концентрацией','error'); return; }
+      openModal(`<div class="p-4 space-y-3"><h3 class="font-bold text-lg">Избранный враг</h3><p class="text-xs text-muted">После попадания атакой отметьте цель. Дополнительный урон один раз в каждый ваш ход: ${lvl>=6?'1к6':'1к4'}. Требуется концентрация, как при заклинании.</p><input id="favoredFoeTarget" class="w-full surface border rounded-xl p-2 text-sm" placeholder="Имя цели"/><button onclick="confirmFavoredFoe()" class="accent-bg w-full py-2 rounded-lg text-sm font-bold">Отметить цель и бросить урон</button></div>`);
+    }
+    function confirmFavoredFoe() {
+      const c=getActiveChar(); if(!c) return; const r=c.classResources.find(x=>x.id==='favored-foe');
+      if(!r||r.current<1) { showToast('Ресурс Избранного врага исчерпан','error'); return; }
+      if(state.combat?.active && state.combat.combatants?.[state.combat.activeTurnIndex]?.characterId!==c.id) { showToast('Избранного врага можно отметить после попадания в свой ход','error'); return; }
+      const target=document.getElementById('favoredFoeTarget')?.value?.trim()||'цель';
+      r.current--; c.activeConcentration='favored-foe'; c.favoredFoeTarget=target; c.favoredFoeLastDamageTurnKey=null;
+      closeModal(); addCombatLog(`Следопыт: Избранный враг — отмечена цель ${target}; концентрация началась`);
+      applyFavoredFoeDamage(); render();
+    }
+    function applyFavoredFoeDamage() {
+      const c=getActiveChar(); if(!c||c.activeConcentration!=='favored-foe'||!c.favoredFoeTarget) { showToast('Нет отмеченной цели Избранного врага','error'); return; }
+      const lvl=getClassLevelForMechanics(c,'ranger'); const key=state.combat?.active?`${state.combat.round||0}:${state.combat.activeTurnIndex??'free'}`:null;
+      if(state.combat?.active && state.combat.combatants?.[state.combat.activeTurnIndex]?.characterId!==c.id) { showToast('Дополнительный урон Избранного врага наносится в ваш ход','error'); return; }
+      if(key && c.favoredFoeLastDamageTurnKey===key) { showToast('Избранный враг уже нанёс дополнительный урон в этом ходу','error'); return; }
+      const formula=lvl>=6?'1d6':'1d4'; if(key) c.favoredFoeLastDamageTurnKey=key;
+      addCombatLog(`Следопыт: Избранный враг — ${c.favoredFoeTarget}, бросьте дополнительный урон ${formula}`);
+      showRollModal(`Избранный враг · ${c.favoredFoeTarget}`,formula); render();
     }
     function renderNatureClassMechanics(char) {
       const monk = getClassLevelForMechanics(char, 'monk');
@@ -10685,7 +10774,7 @@ function computeDerived(char) {
         ${druid >= 2 ? `<div class="surface border rounded-xl p-3 space-y-2"><div class="flex justify-between items-center"><b>Дикий облик · Друид ${druid}</b><strong class="text-sm">${wild.isArchdruid?'∞':`${wild.usesLeft}/${wild.usesMax}`}</strong></div><p class="text-xs text-muted">Максимальный ПО: ${wild.maxCr}. Плавание: ${wild.allowSwim?'да':'с 4 уровня'}. Полёт: ${wild.allowFly?'да':'с 8 уровня'}${wild.isMoon?' · Круг Луны':''}.</p>${char.activeWildShape ? `<div class="text-xs text-emerald-400">Сейчас: ${esc(char.activeWildShape.name)} · ${char.activeWildShape.hp.current}/${char.activeWildShape.hp.max} ХП</div><button onclick="revertCreatureForm()" class="surface border w-full py-2 rounded-lg text-xs font-bold">Вернуться в обычную форму</button>` : `<button onclick="openSummonBestiaryModal('wildshape')" class="accent-bg w-full py-2 rounded-lg text-xs font-bold">Выбрать форму зверя</button>`}</div>` : ''}
         ${char.starryForm ? `<div class="surface border rounded-xl p-2 text-xs text-emerald-300">Звёздная форма активна: ${esc(char.starryForm.name)} · длительность 10 минут (отслеживайте окончание вручную).</div>` : ''}
         ${char.cosmicOmen && !char.cosmicOmen.used ? `<div class="surface border rounded-xl p-2 text-xs">Космическое знамение готово: к${char.cosmicOmen.roll} · ${char.cosmicOmen.roll%2===0?'Благословение':'Несчастье'}.</div>` : ''}
-        ${ranger ? `<div class="surface border rounded-xl p-3 space-y-2"><b>Следопыт ${ranger}</b><p class="text-xs text-muted">Заклинание «Метка охотника» доступно через обычный интерфейс заклинаний и требует концентрации. Особенности архетипа доступны ниже.</p></div>` : ''}
+        ${ranger ? `<div class="surface border rounded-xl p-3 space-y-2"><div class="flex items-center justify-between"><b>Следопыт ${ranger} · Избранный враг</b><strong>${(char.classResources.find(x=>x.id==='favored-foe')||{current:0,max:0}).current}/${(char.classResources.find(x=>x.id==='favored-foe')||{current:0,max:0}).max}</strong></div><p class="text-xs text-muted">Опциональная особенность TCE: после попадания отметьте цель без действия; концентрация как на заклинании. Дополнительный урон 1к4 (1к6 с 6-го уровня), один раз за ваш ход.</p><button onclick="useFavoredFoe()" ${(char.classResources.find(x=>x.id==='favored-foe')||{current:0}).current<1?'disabled':''} class="accent-bg w-full py-2 rounded-lg text-xs font-bold disabled:opacity-40">Использовать Избранного врага</button>${char.activeConcentration==='favored-foe'?`<div class="text-xs text-emerald-300">Отмечена цель: ${esc(char.favoredFoeTarget||'цель')} · концентрация</div><button onclick="applyFavoredFoeDamage()" class="surface border w-full py-2 rounded-lg text-xs font-bold">Нанести дополнительный урон по отмеченной цели</button>`:''}<p class="text-[10px] text-muted">«Метка охотника» доступна отдельно через обычный интерфейс заклинаний.</p></div>` : ''}
         ${renderSubclassMechanicCards(char,'druid','Особенности круга друида')}
         ${renderSubclassMechanicCards(char,'monk','Особенности традиции монаха')}
         ${renderSubclassMechanicCards(char,'ranger','Особенности архетипа следопыта')}
@@ -10886,10 +10975,9 @@ function computeDerived(char) {
       if (key === 'druid-starry-archer-attack' && c.starryForm?.kind !== 'archer') { showToast('Сначала примите Звёздную форму: Лучник', 'error'); return; }
       if (key === 'druid-starry-chalice' && c.starryForm?.kind !== 'chalice') { showToast('Эффект действует только в созвездии Чаши', 'error'); return; }
       if (key === 'druid-starry-dragon' && c.starryForm?.kind !== 'dragon') { showToast('Эффект действует только в созвездии Дракона', 'error'); return; }
-      const tr = state.combat?.turnResources;
-      if (tr && state.combat?.combatants?.[state.combat.activeTurnIndex]?.characterId === c.id && ['action','bonus','reaction'].includes(f.action)) {
-        if (!tr[f.action]) { showToast('Это действие уже использовано', 'error'); if (spentResource) c.classResources.find(x=>x.id===spentResource.id).current += spentResource.amount; return; }
-        tr[f.action] = false;
+      if (['action','bonus','reaction'].includes(f.action) && !consumeCharacterTurnAction(c,f.action,f.name)) {
+        if (spentResource) c.classResources.find(x=>x.id===spentResource.id).current += spentResource.amount;
+        return;
       }
       if (key === 'monk-wholeness-body') c.wholenessBodyUsed = true;
       if (key === 'druid-moon-combat-wild-shape' || key === 'druid-moon-elemental') {
@@ -10913,6 +11001,14 @@ function computeDerived(char) {
       if (roll === 'ranger-colossus') roll = '1d8';
       if (roll === 'ranger-dread') roll = '1d8';
       if (roll === 'star-archer') roll = `1d8${(computeDerived(c).mods.WIS||0)>=0?'+':''}${computeDerived(c).mods.WIS||0}`;
+      const attackInitiating = /совершите\s+(?:одну\s+)?(?:дополнительную\s+)?атак|дополнительная\s+атака|атаку\s+тем\s+же\s+оружием|атака\s+когтями|атакой\s+оружием/i.test(f.desc || '')
+        && !/при\s+попадании|когда\s+вы\s+попадаете|после\s+того\s+как\s+вы\s+попали/i.test(f.desc || '');
+      if (attackInitiating) {
+        closeModal();
+        rollSubclassFeatureAttack(f, roll || null);
+        render();
+        return;
+      }
       if (key === 'druid-starry-form') {
         openModal(`<div class="p-5 space-y-3"><h3 class="font-bold text-lg">Звёздная форма</h3><p class="text-sm text-muted">Выберите созвездие. Форма длится 10 минут.</p><div class="grid grid-cols-1 gap-2"><button onclick="selectDruidStarryForm('archer')" class="surface border rounded-xl p-3 text-left"><b>Лучник</b><div class="text-xs text-muted">Бонусным действием совершайте дальнобойную атаку заклинанием.</div></button><button onclick="selectDruidStarryForm('chalice')" class="surface border rounded-xl p-3 text-left"><b>Чаша</b><div class="text-xs text-muted">Когда накладываете заклинание, восстанавливающее хиты, дополнительно исцелите себя или существо рядом.</div></button><button onclick="selectDruidStarryForm('dragon')" class="surface border rounded-xl p-3 text-left"><b>Дракон</b><div class="text-xs text-muted">При проверках концентрации и Интеллекта/Мудрости не бросайте ниже 10 на к20.</div></button></div></div>`);
         render(); return;
@@ -10961,23 +11057,87 @@ function computeDerived(char) {
       addCombatLog(`Круг Луны: исцеление ячейкой ${level}-го круга`); render();
     }
 
+    function addWeaponDamageModifier(formula, modifier) {
+      const base = String(formula || '1d4').replace(/\s+/g, '');
+      const mod = Number(modifier) || 0;
+      // Weapon catalogue formulas are base dice (e.g. 1d8); add the same
+      // ability modifier used for the attack, plus a magical weapon bonus.
+      // Avoid duplicating a fixed modifier if a custom weapon formula already has one.
+      if (!mod || /[dк]\d+[+-]\d+$/i.test(base)) return base;
+      return `${base}${fmtMod(mod)}`;
+    }
+    function rollSubclassFeatureAttack(feature, extraDamageFormula = null) {
+      const c = getActiveChar(); if (!c) return;
+      const d = computeDerived(c);
+      const weapons = (c.inventory || []).filter(w => w.itemCategory === 'weapon' && w.damageFormula && (w.equipped || w.slotLoc === 'hand'));
+      const rollAttack = (weapon, natural = false) => {
+        const ability = natural ? 'STR' : (weapon.isFinesse && (d.mods.DEX || 0) > (d.mods.STR || 0) ? 'DEX' : (weapon.ability || (weapon.isRanged ? 'DEX' : 'STR')));
+        const prof = natural || isWeaponProficient(c, weapon, d.proficiencies);
+        const magic = !natural && isItemAttunementActive(c, weapon) ? (Number(weapon.plus) || 0) : 0;
+        const attackBonus = (d.mods[ability] || 0) + (prof ? d.pb : 0) + magic;
+        const isNaturalWeaponFeature = ['beast-bite','beast-claws','beast-tail'].includes(feature.key);
+        const baseDamageFormula = natural ? (isNaturalWeaponFeature && feature.roll && /^\d+d\d+/i.test(feature.roll) ? feature.roll : '1d4') : weapon.damageFormula;
+        const damageFormula = addWeaponDamageModifier(baseDamageFormula, (d.mods[ability] || 0) + magic);
+        const attack = rollFormula(`1d20${fmtMod(attackBonus)}`);
+        const damage = rollFormula(damageFormula);
+        const extra = !isNaturalWeaponFeature && extraDamageFormula && /^\d*d?\d+/i.test(String(extraDamageFormula)) ? rollFormula(extraDamageFormula) : null;
+        const totalDamage = damage.total + (extra?.total || 0);
+        addCombatLog(`${feature.name}: ${natural ? 'естественная атака' : weapon.name}; атака ${attack.total}; урон ${totalDamage}${weapon?.damageType ? ` (${weapon.damageType})` : ''}`);
+        openModal(`<div class="p-4 space-y-3"><h3 class="font-bold text-lg">${esc(feature.name)}</h3><div class="surface border rounded-xl p-3"><div class="text-xs text-muted">Бросок атаки · 1к20${fmtMod(attackBonus)}</div><div class="text-4xl font-black accent-text">${attack.total}</div><div class="text-xs text-muted">${esc(attack.breakdown || '')}</div></div><div class="surface border rounded-xl p-3"><div class="text-xs text-muted">Урон · ${esc(damageFormula)}${extraDamageFormula ? ` + ${esc(extraDamageFormula)}` : ''}</div><div class="text-3xl font-black text-red-400">${totalDamage}</div><div class="text-xs text-muted">${esc(damage.details || '')}${extra ? `<br>Дополнительный урон: ${extra.total}` : ''}</div></div><p class="text-[11px] text-muted">Попадание определяется сравнением результата атаки с КД цели. Урон применяется вручную.</p><button onclick="closeModal();render()" class="accent-bg w-full py-2 rounded-xl font-bold">Готово</button></div>`);
+      };
+      if (!weapons.length) {
+        rollAttack({}, true);
+        return;
+      }
+      openModal(`<div class="p-4 space-y-3"><h3 class="font-bold text-lg">${esc(feature.name)} · Выбор оружия</h3><p class="text-xs text-muted">Выберите оружие для атаки. Приложение бросит к20 и урон оружия${extraDamageFormula ? ' с дополнительным уроном особенности' : ''}.</p>${weapons.map((w,i)=>`<button onclick="closeModal();rollSubclassFeatureAttackWithWeapon('${esc(feature.key)}','${esc(w.id)}','${esc(extraDamageFormula || '')}')" class="surface border rounded-xl p-3 w-full text-left flex justify-between gap-2"><span>${esc(w.name)}</span><b>${esc(w.damageFormula)}</b></button>`).join('')}<button onclick="closeModal();render()" class="w-full surface py-2 rounded-lg">Отмена</button></div>`);
+      window._subclassFeatureAttack = { key: feature.key, extra: extraDamageFormula || '' };
+    }
+    function rollSubclassFeatureAttackWithWeapon(featureKey, weaponId, extraDamageFormula = '') {
+      const c = getActiveChar(); if (!c) return;
+      const all = ['barbarian','paladin','cleric','druid','monk','ranger','bard','rogue','warlock'].flatMap(id => getSubclassMechanicOptions(c,id));
+      const feature = all.find(x => x.key === featureKey);
+      const weapon = (c.inventory || []).find(x => x.id === weaponId);
+      if (!feature || !weapon) return;
+      const d = computeDerived(c);
+      const ability = weapon.isFinesse && (d.mods.DEX || 0) > (d.mods.STR || 0) ? 'DEX' : (weapon.ability || (weapon.isRanged ? 'DEX' : 'STR'));
+      const prof = isWeaponProficient(c, weapon, d.proficiencies);
+      const magic = isItemAttunementActive(c, weapon) ? (Number(weapon.plus) || 0) : 0;
+      const bonus = (d.mods[ability] || 0) + (prof ? d.pb : 0) + magic;
+      const damageFormula = addWeaponDamageModifier(weapon.damageFormula || '1d4', (d.mods[ability] || 0) + magic);
+      const atk = rollFormula(`1d20${fmtMod(bonus)}`);
+      const dmg = rollFormula(damageFormula);
+      const extra = extraDamageFormula ? rollFormula(extraDamageFormula) : null;
+      const total = dmg.total + (extra?.total || 0);
+      addCombatLog(`${feature.name}: ${weapon.name}; атака ${atk.total}; урон ${total}`);
+      openModal(`<div class="p-4 space-y-3"><h3 class="font-bold text-lg">${esc(feature.name)} · ${esc(weapon.name)}</h3><div class="surface border rounded-xl p-3"><div class="text-xs text-muted">Атака · 1к20${fmtMod(bonus)}</div><div class="text-4xl font-black accent-text">${atk.total}</div></div><div class="surface border rounded-xl p-3"><div class="text-xs text-muted">Урон · ${esc(damageFormula)}${extraDamageFormula ? ` + ${esc(extraDamageFormula)}` : ''}</div><div class="text-3xl font-black text-red-400">${total}</div></div><p class="text-[11px] text-muted">Сравните атаку с КД цели; урон примените вручную.</p><button onclick="closeModal();render()" class="accent-bg w-full py-2 rounded-xl">Готово</button></div>`);
+    }
+
     function renderSubclassMechanicCards(char, classId, title) {
       const opts = getSubclassMechanicOptions(char,classId);
       if (!opts.length) return '';
       return `<div class="surface border rounded-xl p-3 space-y-2"><b>${title}</b>${opts.map(f=>`<div class="elevated border rounded-lg p-2 space-y-1"><div class="flex items-center justify-between gap-2"><span class="text-xs font-semibold">${f.name}</span><span class="text-[10px] text-muted">${f.action==='bonus'?'Бонусное':f.action==='reaction'?'Реакция':f.action==='passive'?'Пассивно':f.action==='special'?'Особое':f.action==='hour'?'1 час':'Действие'}</span></div><p class="text-[11px] text-muted">${f.desc}</p><button onclick="useSubclassFeature('${f.key}')" class="accent-bg w-full py-1.5 rounded-lg text-[11px] font-bold">${f.cost==='channel'?'Использовать · Проведение':'Применить'}</button></div>`).join('')}</div>`;
     }
 
+    function consumeCharacterTurnAction(char, actionType, label) {
+      if(!state.combat?.active) return true;
+      if(actionType==='reaction') {
+        if(char.reactionUsed) { showToast('Реакция уже использована до начала вашего следующего хода','error'); return false; }
+        char.reactionUsed=true; return true;
+      }
+      const active=state.combat.combatants?.[state.combat.activeTurnIndex];
+      if(active?.characterId!==char?.id) { showToast(`${label}: можно использовать только в свой ход`,'error'); return false; }
+      const tr=state.combat.turnResources;
+      if(actionType==='action' && !tr?.action && (Number(tr?.actionSurgeActions)||0)>0) { tr.actionSurgeActions=Math.max(0,Number(tr.actionSurgeActions)-1); return true; }
+      if(!tr?.[actionType]) { showToast(actionType==='bonus'?'Бонусное действие уже использовано':'Основное действие уже использовано','error'); return false; }
+      tr[actionType]=false; return true;
+    }
     function getBardInspirationDie(level) { return level>=15?12:level>=10?10:level>=5?8:6; }
     function grantBardicInspiration() {
       const c=getActiveChar(); if(!c) return;
       syncMartialResources(c);
       const r=c.classResources.find(x=>x.id==='bardic-insp');
       if(!r || r.current<1) { showToast('Нет доступных костей Вдохновения барда','error'); return; }
-      const active=state.combat?.combatants?.[state.combat.activeTurnIndex];
-      if(active?.characterId===c.id && state.combat?.turnResources) {
-        if(!state.combat.turnResources.bonus) { showToast('Бонусное действие уже использовано','error'); return; }
-        state.combat.turnResources.bonus=false;
-      }
+      if(!consumeCharacterTurnAction(c,'bonus','Вдохновение барда')) return;
       const targets=(state.combat?.combatants||[]).filter(x=>x.characterId!==c.id);
       const die=getBardInspirationDie(getClassLevelForMechanics(c,'bard'));
       if(!targets.length) {
@@ -11007,24 +11167,30 @@ function computeDerived(char) {
     function useRogueCunningAction(kind) {
       const c=getActiveChar(); if(!c) return;
       const lvl=getClassLevelForMechanics(c,'rogue'); if(lvl<2) return;
-      const active=state.combat?.combatants?.[state.combat.activeTurnIndex];
-      if(active?.characterId===c.id && state.combat?.turnResources) {
-        if(!state.combat.turnResources.bonus) { showToast('Бонусное действие уже использовано','error'); return; }
-        state.combat.turnResources.bonus=false;
-      }
+      if(!consumeCharacterTurnAction(c,'bonus','Хитрое действие')) return;
       const names={dash:'Рывок',disengage:'Отход',hide:'Засада'};
       addCombatLog(`Плут: Хитрое действие — ${names[kind]}`);
       openModal(`<div class="p-5 space-y-3"><h3 class="font-bold">Хитрое действие: ${names[kind]}</h3><p class="text-sm">${kind==='dash'?'Совершите действие Рывок бонусным действием.':kind==='disengage'?'Совершите действие Отход бонусным действием.':'Совершите действие Засада бонусным действием; выполните проверку Ловкости (Скрытность).'}</p><button onclick="closeModal();render()" class="accent-bg w-full py-2 rounded-xl">Применено</button></div>`);
       render();
     }
+    function useMysticArcanum(circle) {
+      const c=getActiveChar(); if(!c) return; syncMartialResources(c);
+      const rr=c.classResources.find(x=>x.id===`mystic-arcanum-${Number(circle)}`);
+      if(!rr||rr.current<1) { showToast('Использование Мистического арканума уже потрачено','error'); return; }
+      rr.current--; addCombatLog(`Колдун: использован Мистический арканум ${circle}-го круга (без расхода ячейки Магии договора)`);
+      showToast(`Мистический арканум ${circle}-го круга отмечен как использованный`,'success'); render();
+    }
     function useWarlockPactSlotRecovery() {
       const c=getActiveChar(); if(!c) return;
-      const ps=getCharPactSlots(c); if(!ps || ps.used<=0) { showToast('Все ячейки Магии договора уже восстановлены','info'); return; }
-      const r=(c.classResources||[]).find(x=>x.id==='pact-magic');
-      if(r && r.current<=0) { showToast('Нет доступных применений восстановления','error'); return; }
-      if(r) r.current--;
+      const level=getClassLevelForMechanics(c,'warlock');
+      const ps=getCharPactSlots(c);
+      if(level<20 || !ps) return;
+      const r=(c.classResources||[]).find(x=>x.id==='eldritch-master');
+      if(!r || r.current<=0) { showToast('Мистический мастер уже использован до продолжительного отдыха','error'); return; }
+      if(ps.used<=0) { showToast('Все ячейки Магии договора уже восстановлены','info'); return; }
+      r.current--;
       c.pactSlots=c.pactSlots||{used:0}; c.pactSlots.used=0;
-      addCombatLog('Колдун: восстановлены все ячейки Магии договора'); showToast('Ячейки Магии договора восстановлены','success'); render();
+      addCombatLog('Колдун: Мистический мастер восстановил ячейки Магии договора (1 минута)'); showToast('Ячейки Магии договора восстановлены','success'); render();
     }
     function useArcaneRecovery() {
       const c=getActiveChar(); if(!c) return;
@@ -11051,7 +11217,7 @@ function computeDerived(char) {
       if(spent>budget) { showToast(`Превышен лимит ${budget} кругов`,'error'); return; }
       selections.forEach(({lvl,actual})=>{ if(actual>0) c.spellSlots[lvl].used=(Number(c.spellSlots[lvl].used)||0)-actual; });
       if(!restored) { showToast('Выберите хотя бы одну ячейку','error'); return; }
-      r.current--; closeModal(); addCombatLog(`Волшебник: Магическое восстановление — восстановлено ячеек: ${restored}, кругов: ${spent}/${budget}`); showToast(`Восстановлено ячеек: ${restored}`,'success'); render();
+      r.current--; c.arcaneRecoveryReady=false; c.arcaneRecoveryUsed=true; closeModal(); addCombatLog(`Волшебник: Магическое восстановление — восстановлено ячеек: ${restored}, кругов: ${spent}/${budget}`); showToast(`Восстановлено ячеек: ${restored}`,'success'); render();
     }
     function useFlashOfGenius() {
       const c=getActiveChar(); if(!c) return;
@@ -11065,6 +11231,7 @@ function computeDerived(char) {
       const c=getActiveChar(); const r=c?.classResources?.find(x=>x.id==='flash-of-genius');
       if(!r||r.current<1) { showToast('Ресурс исчерпан','error'); return; }
       const target=document.getElementById('flashGeniusTarget')?.value?.trim()||'союзнику или себе';
+      if(!consumeCharacterTurnAction(c,'reaction','Гениальная находчивость')) return;
       const bonus=Math.max(1,computeDerived(c).mods.INT||0); r.current--;
       closeModal(); addCombatLog(`Изобретатель: Гениальная находчивость — ${target}, +${bonus} к проверке или спасброску`); showToast(`Применено: +${bonus}`,'success'); render();
     }
@@ -11079,7 +11246,7 @@ function computeDerived(char) {
       const genius=char.classResources.find(x=>x.id==='flash-of-genius');
       const infusionCount=artificer>=18?6:artificer>=14?5:artificer>=10?4:artificer>=6?3:2;
       return `<div class="card border rounded-2xl p-4 space-y-3"><div class="flex items-center justify-between"><h3 class="font-bold text-base">Механики волшебника и изобретателя</h3><span class="text-[10px] text-muted">D&D 5e · 2014</span></div>
-      ${wizard>=2?`<div class="surface border rounded-xl p-3 space-y-2"><div class="flex justify-between"><b>Магическое восстановление · Волшебник ${wizard}</b><strong>${recovery.current}/${recovery.max}</strong></div><p class="text-xs text-muted">Один раз в день после короткого отдыха восстановите ячейки суммарным кругом до ${Math.ceil(wizard/2)}. Нельзя восстанавливать ячейки 6-го круга и выше.</p><button onclick="useArcaneRecovery()" class="accent-bg w-full py-2 rounded-lg text-xs font-bold" ${recovery.current<1?'disabled':''}>Выбрать ячейки для восстановления</button></div>`:''}
+      ${wizard>=1?`<div class="surface border rounded-xl p-3 space-y-2"><div class="flex justify-between"><b>Магическое восстановление · Волшебник ${wizard}</b><strong>${recovery.current}/${recovery.max}</strong></div><p class="text-xs text-muted">Один раз в день после короткого отдыха восстановите ячейки суммарным кругом до ${Math.ceil(wizard/2)}. Нельзя восстанавливать ячейки 6-го круга и выше.</p><button onclick="useArcaneRecovery()" class="accent-bg w-full py-2 rounded-lg text-xs font-bold" ${recovery.current<1?'disabled':''}>Выбрать ячейки для восстановления</button></div>`:''}
       ${wizard>=18?`<div class="surface border rounded-xl p-3 space-y-1"><b>Мастерство заклинаний · Волшебник 18</b><p class="text-xs text-muted">Выберите один заговор? Нет: одно заклинание 1-го круга и одно 2-го круга из книги заклинаний. Эти два заклинания можно накладывать на низшем круге без расхода ячеек, если они подготовлены.</p></div>`:''}
       ${wizard>=20?`<div class="surface border rounded-xl p-3 space-y-1"><b>Фирменные заклинания · Волшебник 20</b><p class="text-xs text-muted">Два фирменных заклинания 3-го круга можно накладывать по одному разу на низшем круге без расхода ячеек; восстанавливаются после короткого или продолжительного отдыха.</p></div>`:''}
       ${artificer?`<div class="surface border rounded-xl p-3 space-y-2"><div class="flex justify-between"><b>Изобретатель ${artificer}</b><span class="text-xs font-bold">Инфузии: до ${infusionCount} известных / ${artificer>=18?6:artificer>=14?5:artificer>=10?4:artificer>=6?3:2} активных</span></div><p class="text-xs text-muted">Инфузии и предметы уже управляются через раздел классовых особенностей. Сл заклинаний: ${8+derived.pb+derived.mods.INT}. Фокусировка заклинаний через инструменты изобретателя.</p>${artificer>=7?`<div class="flex justify-between text-xs"><span>Гениальная находчивость</span><b>${genius.current}/${genius.max}</b></div><p class="text-xs text-muted">Реакцией добавьте +${Math.max(1,derived.mods.INT)} к проверке характеристики или спасброску существу в пределах 30 футов.</p><button onclick="useFlashOfGenius()" class="accent-bg w-full py-2 rounded-lg text-xs font-bold" ${genius.current<1?'disabled':''}>Гениальная находчивость · реакция</button>`:''}${artificer>=11?`<div class="surface border rounded-lg p-2 text-xs"><b>Предмет с хранящим заклинание (11 ур.)</b><p class="text-muted mt-1">После продолжительного отдыха вложите заклинание 1-го или 2-го круга с временем накладывания 1 действие. Предмет хранит его 10 использований или 2 × модификатор Интеллекта, если меньше.</p></div>`:''}</div>`:''}
@@ -11095,10 +11262,12 @@ function computeDerived(char) {
       const derived=computeDerived(char);
       const pact=warlock?getCharPactSlots(char):null;
       const rogueDice=Math.ceil(rogue/2);
+      const rogueTurnKey=state.combat?.active?`${state.combat?.round||0}:${state.combat?.activeTurnIndex??'free'}`:null;
+      const rogueUsed=Boolean(rogueTurnKey && char.sneakAttackTurnKey===rogueTurnKey);
       return `<div class="card border rounded-2xl p-4 space-y-3"><div class="flex items-center justify-between"><h3 class="font-bold text-base">Механики барда, плута и колдуна</h3><span class="text-[10px] text-muted">D&D 5e · 2014</span></div>
-      ${bard?`<div class="surface border rounded-xl p-3 space-y-2"><div class="flex justify-between"><b>Вдохновение барда · к${die}</b><strong>${insp.current}/${insp.max}</strong></div><p class="text-xs text-muted">Бонусным действием передайте союзнику кость к${die}; он может добавить её к броску атаки, проверке характеристики или спасброску в течение 10 минут. Сл восстановления: ${bard>=5?'короткий или продолжительный отдых':'продолжительный отдых'}.</p><button onclick="grantBardicInspiration()" class="accent-bg w-full py-2 rounded-lg text-xs font-bold">Передать Вдохновение</button></div>`:''}
-      ${rogue?`<div class="surface border rounded-xl p-3 space-y-2"><div class="flex justify-between"><b>Плут ${rogue} · Скрытая атака</b><strong>${rogueDice}к6</strong></div><p class="text-xs text-muted">Один раз за ход при соблюдении условий: преимущество на атаку либо подходящий союзник рядом с целью и отсутствие помехи. Оружие должно быть дальнобойным или обладать свойством «Фехтовальное».</p><button onclick="useRogueSneakAttack()" class="accent-bg w-full py-2 rounded-lg text-xs font-bold">Добавить Скрытую атаку · ${rogueDice}к6</button>${rogue>=2?`<div class="grid grid-cols-3 gap-2"><button onclick="useRogueCunningAction('dash')" class="surface border py-2 rounded-lg text-[11px]">Рывок</button><button onclick="useRogueCunningAction('disengage')" class="surface border py-2 rounded-lg text-[11px]">Отход</button><button onclick="useRogueCunningAction('hide')" class="surface border py-2 rounded-lg text-[11px]">Засада</button></div><p class="text-[10px] text-muted">Хитрое действие использует бонусное действие.</p>`:''}</div>`:''}
-      ${warlock?`<div class="surface border rounded-xl p-3 space-y-2"><div class="flex justify-between"><b>Магия договора · Колдун ${warlock}</b><strong>${pact?`${pact.total-pact.used}/${pact.total} ячеек`:'ячейки не настроены'}</strong></div><p class="text-xs text-muted">Круг ячеек договора: ${pact?.level||'—'}. Все ячейки восстанавливаются после короткого или продолжительного отдыха. Заклинания договора накладываются на максимальном доступном круге.</p>${warlock>=20?`<button onclick="useWarlockPactSlotRecovery()" class="accent-bg w-full py-2 rounded-lg text-xs font-bold">Мистический мастер · восстановить ячейки</button>`:''}</div>`:''}
+      ${bard?`<div class="surface border rounded-xl p-3 space-y-2"><div class="flex justify-between"><b>Вдохновение барда · к${die}</b><strong>${insp.current}/${insp.max}</strong></div><p class="text-xs text-muted">Бонусным действием передайте союзнику кость к${die}; он может добавить её к броску атаки, проверке характеристики или спасброску в течение 10 минут. Сл восстановления: ${bard>=5?'короткий или продолжительный отдых':'продолжительный отдых'}.</p><button onclick="grantBardicInspiration()" ${insp.current<=0?'disabled':''} class="accent-bg w-full py-2 rounded-lg text-xs font-bold disabled:opacity-40">${insp.current>0?'Использовать · передать Вдохновение':'Нет доступных использований'}</button></div>`:''}
+      ${rogue?`<div class="surface border rounded-xl p-3 space-y-2"><div class="flex justify-between"><b>Плут ${rogue} · Скрытая атака</b><strong>${rogueDice}к6</strong></div><div class="flex items-center justify-between text-xs"><span class="text-muted">Использование за текущий ход</span><strong>${rogueUsed?'1/1 · использовано':'0/1 · доступно'}</strong></div><p class="text-xs text-muted">Один раз за ход при соблюдении условий: преимущество на атаку либо подходящий союзник рядом с целью и отсутствие помехи. Оружие должно быть дальнобойным или обладать свойством «Фехтовальное». Это ограничение по ходу, а не запас зарядов на отдых.</p><button onclick="useRogueSneakAttack()" ${rogueUsed?'disabled':''} class="accent-bg w-full py-2 rounded-lg text-xs font-bold disabled:opacity-40">${rogueUsed?'Скрытая атака уже использована':'Использовать Скрытую атаку · '+rogueDice+'к6'}</button>${rogue>=2?`<div class="grid grid-cols-3 gap-2"><button onclick="useRogueCunningAction('dash')" class="surface border py-2 rounded-lg text-[11px]">Рывок</button><button onclick="useRogueCunningAction('disengage')" class="surface border py-2 rounded-lg text-[11px]">Отход</button><button onclick="useRogueCunningAction('hide')" class="surface border py-2 rounded-lg text-[11px]">Засада</button></div><p class="text-[10px] text-muted">Хитрое действие использует бонусное действие; отдельного счётчика применений нет.</p>`:''}</div>`:''}
+      ${warlock?`<div class="surface border rounded-xl p-3 space-y-2"><div class="flex justify-between"><b>Магия договора · Колдун ${warlock}</b><strong>${pact?`${pact.total-pact.used}/${pact.total} ячеек`:'ячейки не настроены'}</strong></div><p class="text-xs text-muted">Круг ячеек договора: ${pact?.level||'—'}. Ячейки восстанавливаются после короткого или продолжительного отдыха. Заклинания договора накладываются на максимальном доступном круге.</p>${pact?`<div class="grid grid-cols-2 gap-2"><button onclick="togglePactSlot(1)" ${pact.avail<=0?'disabled':''} class="accent-bg py-2 rounded-lg text-xs font-bold disabled:opacity-40">Потратить ячейку</button><button onclick="togglePactSlot(-1)" ${pact.used<=0?'disabled':''} class="surface border py-2 rounded-lg text-xs font-bold disabled:opacity-40">Вернуть ячейку</button></div>`:''}${[6,7,8,9].map(circle=>{const min=circle===6?11:circle===7?13:circle===8?15:17;const rr=char.classResources.find(x=>x.id===`mystic-arcanum-${circle}`);return warlock>=min?`<div class="flex items-center justify-between text-xs"><span>Мистический арканум · ${circle} круг · ${rr?.current??0}/1</span><button onclick="useMysticArcanum(${circle})" ${!rr||rr.current<1?'disabled':''} class="surface border px-2 py-1 rounded-lg disabled:opacity-40">Отметить использование</button></div>`:'';}).join('')}${warlock>=20?`<div class="text-xs text-muted">Мистический мастер: 1 раз до продолжительного отдыха, потратив 1 минуту на просьбу к покровителю, восстановите все ячейки Магии договора.</div><button onclick="useWarlockPactSlotRecovery()" class="accent-bg w-full py-2 rounded-lg text-xs font-bold">Мистический мастер · восстановить ячейки</button>`:''}</div>`:''}
       ${renderSubclassMechanicCards(char,'bard','Особенности коллегии барда')}${renderSubclassMechanicCards(char,'rogue','Особенности архетипа плута')}${renderSubclassMechanicCards(char,'warlock','Особенности покровителя колдуна')}</div>`;
     }
 
@@ -11113,6 +11282,9 @@ function computeDerived(char) {
       const rageBonus = barb >= 16 ? 4 : barb >= 9 ? 3 : 2;
       return `<div class="card border rounded-2xl p-4 space-y-3"><div class="flex items-center justify-between"><h3 class="font-bold text-base">Классовые боевые механики</h3><span class="text-[10px] text-muted">D&D 5e · 2014</span></div>
         ${barb ? `<div class="surface border rounded-xl p-3 space-y-2"><div class="flex items-center justify-between"><b>Ярость · Варвар ${barb}</b><span class="text-xs font-bold">${rage.current}/${rage.max}</span></div><div class="text-xs text-muted">Бонусное действие. +${rageBonus} к урону рукопашными атаками оружием, использующими Силу; сопротивление дробящему, колющему и рубящему урону. Нельзя поддерживать концентрацию или накладывать заклинания. Длится до конца вашего следующего хода, если не атаковали врага и не получили урон.</div><div class="flex gap-2"><button onclick="toggleBarbarianRage()" class="${char.rageActive?'bg-red-600 text-white':'accent-bg'} flex-1 py-2 rounded-lg text-xs font-bold">${char.rageActive?'Завершить ярость':'Войти в ярость'}</button>${char.rageActive?'<span class="text-xs text-red-300 self-center">Активна</span>':''}</div></div>` : ''}
+        ${pal >= 1 ? `<div class="surface border rounded-xl p-3 space-y-2"><div class="flex items-center justify-between"><b>Божественное чувство</b><strong>${(char.classResources.find(x=>x.id==='divine-sense')||{current:0,max:0}).current}/${(char.classResources.find(x=>x.id==='divine-sense')||{current:0,max:0}).max}</strong></div><p class="text-xs text-muted">Действием обнаружьте небожителей, исчадий и нежить в пределах 60 футов до конца следующего хода.</p><button onclick="useDivineSense()" class="accent-bg w-full py-2 rounded-lg text-xs font-bold" ${(char.classResources.find(x=>x.id==='divine-sense')||{current:0}).current<1?'disabled':''}>Использовать Божественное чувство</button></div>` : ''}
+        ${cleric >= 10 ? `<div class="surface border rounded-xl p-3 space-y-2"><div class="flex items-center justify-between"><b>Божественное вмешательство</b><strong>${(char.classResources.find(x=>x.id==='divine-intervention')||{current:0,max:0}).current}/1</strong></div><p class="text-xs text-muted">С 10-го уровня бросьте d100: результат не выше уровня жреца означает успех. На 20-м уровне успех автоматический. После успеха повторное использование возможно через 7 дней.</p><button onclick="useDivineIntervention()" class="accent-bg w-full py-2 rounded-lg text-xs font-bold" ${(char.classResources.find(x=>x.id==='divine-intervention')||{current:0}).current<1?'disabled':''}>Попытаться призвать божественное вмешательство</button></div>` : ''}
+        ${cleric >= 10 ? `<div class="surface border rounded-xl p-3 space-y-2"><div class="flex items-center justify-between"><b>Божественное вмешательство</b><strong>${(char.classResources.find(x=>x.id==='divine-intervention')||{current:0,max:0}).current}/1</strong></div><p class="text-xs text-muted">С 10-го уровня бросьте d100: результат не выше уровня жреца означает успех. На 20-м уровне успех автоматический. После успеха повторное использование возможно через 7 дней.</p><button onclick="useDivineIntervention()" class="accent-bg w-full py-2 rounded-lg text-xs font-bold" ${(char.classResources.find(x=>x.id==='divine-intervention')||{current:0}).current<1?'disabled':''}>Попытаться призвать божественное вмешательство</button></div>` : ''}
         ${pal >= 2 ? `<div class="surface border rounded-xl p-3 space-y-2"><b>Божественная кара · Паладин ${pal}</b><p class="text-xs text-muted">После попадания рукопашной атакой оружием потратьте ячейку заклинания и бросьте урон излучением. Максимум 5к8 (6к8 против исчадий и нежити).</p><button onclick="usePaladinDivineSmite()" class="accent-bg w-full py-2 rounded-lg text-xs font-bold">Применить Божественную кару</button></div>` : ''}
         ${(cleric >= 2 || pal >= 3) ? `<div class="surface border rounded-xl p-3 space-y-2"><div class="flex justify-between"><b>Проведение божественной энергии</b><span class="text-xs font-bold">${channel.current}/${channel.max}</span></div><p class="text-xs text-muted">Восстановление после короткого или продолжительного отдыха. Сл спасброска заклинаний: ${8+computeDerived(char).pb+computeDerived(char).mods.WIS} (жрец) / ${8+computeDerived(char).pb+computeDerived(char).mods.CHA} (паладин).</p>${cleric>=2?'<button onclick="useClericTurnUndead()" class="accent-bg w-full py-2 rounded-lg text-xs font-bold">Изгнать нежить</button>':''}</div>` : ''}
         ${renderSubclassMechanicCards(char,'barbarian','Особенности пути варвара')}
@@ -11124,7 +11296,109 @@ function computeDerived(char) {
       </div>`;
     }
 
+    function useFighterResource(resId) {
+      const c=getActiveChar(); if(!c) return;
+      syncMartialResources(c);
+      const r=c.classResources.find(x=>x.id===resId);
+      if(!r || r.current<1) { showToast('Нет доступных использований','error'); return; }
+      if(resId==='second-wind') {
+        if(!consumeCharacterTurnAction(c,'bonus','Второе дыхание')) return;
+        adjustResource('second-wind',-1); return;
+      }
+      if(resId==='action-surge') {
+        if(!state.combat?.active) { showToast('Всплеск действий используется в боевом ходу','error'); return; }
+        const active=state.combat?.combatants?.[state.combat.activeTurnIndex];
+        if(state.combat?.active && active?.characterId!==c.id) { showToast('Всплеск действий можно использовать только в свой ход','error'); return; }
+        const turnKey=state.combat?.active?`${state.combat.round||0}:${state.combat.activeTurnIndex??'free'}`:'free';
+        if(c.actionSurgeTurnKey===turnKey) { showToast('Всплеск действий уже использован в этом ходу','error'); return; }
+        c.actionSurgeTurnKey=turnKey; r.current--;
+        if(active?.characterId===c.id && state.combat?.turnResources) state.combat.turnResources.actionSurgeActions=(Number(state.combat.turnResources.actionSurgeActions)||0)+1;
+        addCombatLog('Воин: Всплеск действий — получает одно дополнительное действие в этом ходу');
+        showToast('Всплеск действий использован: доступно дополнительное действие','success'); render(); return;
+      }
+      if(resId==='indomitable') {
+        openModal(`<div class="p-4 space-y-3"><h3 class="font-bold text-lg">Несгибаемость · повторный спасбросок</h3><p class="text-xs text-muted">Выберите характеристику проваленного спасброска. Новый результат заменит предыдущий.</p>${ABILITIES.map(a=>`<button onclick="confirmIndomitable('${a.key}')" class="surface border rounded-lg p-2 w-full text-left text-sm">${a.name}</button>`).join('')}<button onclick="closeModal()" class="w-full surface py-2 rounded-lg text-sm">Отмена</button></div>`);
+        return;
+      }
+    }
+    function useDivineIntervention() {
+      const c=getActiveChar(); if(!c) return; syncMartialResources(c);
+      const lvl=getClassLevelForMechanics(c,'cleric');
+      const r=c.classResources.find(x=>x.id==='divine-intervention');
+      if(lvl<10||!r||r.current<1) { showToast('Божественное вмешательство недоступно','error'); return; }
+      if(Number(c.divineInterventionCooldownUntil||0)>Date.now()) { showToast('После успешного вмешательства необходимо подождать 7 дней','error'); return; }
+      const roll=rollFormula('1d100'); const success=lvl>=20||roll.total<=lvl; r.current--;
+      if(success) c.divineInterventionCooldownUntil=Date.now()+7*24*60*60*1000;
+      addCombatLog(`Жрец: Божественное вмешательство — ${lvl>=20?'автоматический успех':`d100=${roll.total}, шанс ${lvl}%`} · ${success?'успех':'неудача'}`);
+      openModal(`<div class="p-5 space-y-3"><h3 class="font-bold text-lg">Божественное вмешательство</h3><div class="text-4xl font-black text-center ${success?'text-emerald-400':'text-amber-400'}">${lvl>=20?'Автоуспех':roll.total}</div><p class="text-sm text-center">${success?'Успех. Мастер определяет эффект; повторное использование возможно через 7 дней.':'Неудача. Можно повторить после следующего продолжительного отдыха.'}</p><button onclick="closeModal();render()" class="accent-bg w-full py-2 rounded-xl">Готово</button></div>`);
+      render();
+    }
+    function confirmIndomitable(ability) {
+      const c=getActiveChar(); if(!c) return; const r=c.classResources?.find(x=>x.id==='indomitable');
+      if(!r||r.current<1||!ABILITIES.some(a=>a.key===ability)) { showToast('Несгибаемость недоступна','error'); return; }
+      const mod=computeDerived(c).savingThrows?.[ability]?.mod ?? computeDerived(c).mods[ability] ?? 0;
+      r.current--; closeModal(); addCombatLog(`Воин: Несгибаемость — повторный спасбросок ${ability}`);
+      showRollModal(`Несгибаемость · повторный спасбросок ${ABILITIES.find(a=>a.key===ability)?.name||ability}`,`1d20${fmtMod(mod)}`); render();
+    }
+    function useDivineSense() {
+      const c=getActiveChar(); if(!c) return; syncMartialResources(c);
+      const r=c.classResources.find(x=>x.id==='divine-sense');
+      if(!r||r.current<1) { showToast('Нет доступных применений Божественного чувства','error'); return; }
+      if(!consumeCharacterTurnAction(c,'action','Божественное чувство')) return;
+      r.current--; addCombatLog('Паладин: Божественное чувство — обнаружение небожителей, исчадий и нежити в пределах 60 футов');
+      showToast('Божественное чувство использовано','success'); render();
+    }
+    function useSorcerousRestoration() {
+      const c=getActiveChar(); if(!c) return; syncMartialResources(c);
+      const sp=c.classResources.find(x=>x.id==='sorcery-points');
+      if(getClassLevelForMechanics(c,'sorcerer')<20||!sp||sp.current>=sp.max) { showToast('Нет потраченных очков чародейства для восстановления','error'); return; }
+      const amount=Math.min(4,sp.max-sp.current); sp.current+=amount;
+      addCombatLog(`Чародей: Чародейское восстановление — +${amount} очка чародейства после короткого отдыха`);
+      showToast(`Восстановлено ${amount} очка чародейства`,'success'); render();
+    }
+    function openSorceryPointMenu() {
+      const c=getActiveChar(); if(!c) return; syncMartialResources(c);
+      const r=c.classResources.find(x=>x.id==='sorcery-points');
+      const level=getClassLevelForMechanics(c,'sorcerer');
+      if(level<2||!r) return;
+      const costs={1:2,2:3,3:5,4:6,5:7};
+      const maxCreateCircle=Math.min(5,Math.ceil(level/2));
+      const slotOptions=Object.entries(costs).filter(([lvl,cost])=>Number(lvl)<=maxCreateCircle && Number(r.current)>=cost);
+      const available=Object.entries(c.spellSlots||{}).filter(([lvl,slot])=>Number(lvl)>=1&&Number(lvl)<=9&&Number(slot.total)>Number(slot.used||0)&&r.current+Number(lvl)<=r.max);
+      openModal(`<div class="p-4 space-y-3"><div class="flex items-center justify-between"><h3 class="font-bold text-lg">Источник магии · Очки чародейства</h3><button onclick="closeModal()">✕</button></div><p class="text-xs text-muted">Преобразование ячеек и создание ячеек — бонусное действие. Можно преобразовать ячейку 1–9 круга, если очки не превысят максимум. Созданные ячейки 1–5 круга исчезают после продолжительного отдыха.</p><div class="surface border rounded-xl p-3"><b>Очки: ${r.current}/${r.max}</b></div><h4 class="text-sm font-bold">Создать ячейку</h4>${slotOptions.map(([lvl,cost])=>`<button onclick="createSorcerySlot(${lvl},${cost})" class="surface border rounded-lg p-2 w-full text-sm text-left">${lvl} круг · стоимость ${cost} очка${cost===1?'':'ков'}</button>`).join('')||'<p class="text-xs text-muted">Недостаточно очков для создания ячейки.</p>'}<h4 class="text-sm font-bold pt-2">Преобразовать ячейку в очки</h4>${available.map(([lvl,slot])=>`<button onclick="convertSpellSlotToSorcery(${lvl})" class="surface border rounded-lg p-2 w-full text-sm text-left">Потратить ячейку ${lvl} круга → получить ${lvl} очк.</button>`).join('')||'<p class="text-xs text-muted">Нет доступных ячеек 1–9 круга.</p>'}<button onclick="closeModal()" class="accent-bg w-full py-2 rounded-lg text-sm font-bold">Готово</button></div>`);
+    }
+    function createSorcerySlot(level,cost) {
+      const c=getActiveChar(); if(!c) return; const r=c.classResources.find(x=>x.id==='sorcery-points');
+      const lvl=Number(level), price=Number(cost), costs={1:2,2:3,3:5,4:6,5:7};
+      const sorcererLevel=getClassLevelForMechanics(c,'sorcerer');
+      if(!r||!costs[lvl]||price!==costs[lvl]||lvl>Math.min(5,Math.ceil(sorcererLevel/2))||r.current<price) { showToast('Нельзя создать эту ячейку','error'); return; }
+      if(!consumeCharacterTurnAction(c,'bonus','Создание ячейки')) return;
+      c.spellSlots=c.spellSlots||{}; c.spellSlots[lvl]=c.spellSlots[lvl]||{total:0,used:0};
+      c.spellSlots[lvl].total=(Number(c.spellSlots[lvl].total)||0)+1;
+      c.sorceryCreatedSlots=c.sorceryCreatedSlots||{}; c.sorceryCreatedSlots[lvl]=(Number(c.sorceryCreatedSlots[lvl])||0)+1;
+      r.current-=price; addCombatLog(`Чародей: создана ячейка ${lvl} круга за ${price} очка чародейства`); closeModal(); showToast(`Создана ячейка ${lvl} круга`,'success'); render();
+    }
+    function convertSpellSlotToSorcery(level) {
+      const c=getActiveChar(); if(!c) return; const lvl=Number(level), r=c.classResources.find(x=>x.id==='sorcery-points'), slot=c.spellSlots?.[lvl];
+      if(!r||!slot||lvl<1||lvl>9||slot.used>=slot.total||r.current+lvl>r.max) { showToast('Преобразование сейчас невозможно','error'); return; }
+      if(!consumeCharacterTurnAction(c,'bonus','Преобразование ячейки')) return;
+      slot.used++; r.current=Math.min(r.max,r.current+lvl); addCombatLog(`Чародей: ячейка ${lvl} круга преобразована в ${lvl} очк. чародейства`); closeModal(); render();
+    }
+    function renderFighterMechanics(char) {
+      const lvl=getClassLevelForMechanics(char,'fighter'); if(!lvl) return '';
+      const get=id=>char.classResources.find(x=>x.id===id)||{current:0,max:0};
+      const sw=get('second-wind'), surge=get('action-surge'), ind=get('indomitable');
+      return `<div class="surface border rounded-xl p-3 space-y-2"><b>Воин · ${lvl} уровень</b>${lvl>=1?`<div class="flex items-center justify-between text-sm"><span>Второе дыхание · ${sw.current}/${sw.max}</span><button onclick="useFighterResource('second-wind')" ${sw.current<1?'disabled':''} class="accent-bg px-3 py-1.5 rounded-lg text-xs disabled:opacity-40">Использовать · бонусное действие</button></div>`:''}${lvl>=2?`<div class="flex items-center justify-between text-sm"><span>Всплеск действий · ${surge.current}/${surge.max}</span><button onclick="useFighterResource('action-surge')" ${surge.current<1?'disabled':''} class="accent-bg px-3 py-1.5 rounded-lg text-xs disabled:opacity-40">Использовать</button></div><p class="text-[10px] text-muted">Получаете одно дополнительное действие в текущем ходу; не более одного применения за ход.</p>`:''}${lvl>=9?`<div class="flex items-center justify-between text-sm"><span>Несгибаемость · ${ind.current}/${ind.max}</span><button onclick="useFighterResource('indomitable')" ${ind.current<1?'disabled':''} class="accent-bg px-3 py-1.5 rounded-lg text-xs disabled:opacity-40">Повторить спасбросок</button></div><p class="text-[10px] text-muted">Используется после провала спасброска; повторный бросок заменяет предыдущий результат.</p>`:''}</div>`;
+    }
+    function renderSorcererMechanics(char) {
+      const lvl=getClassLevelForMechanics(char,'sorcerer'); if(!lvl) return '';
+      const r=char.classResources.find(x=>x.id==='sorcery-points')||{current:0,max:0};
+      const restoration=char.classResources.find(x=>x.id==='sorcerous-restoration')||{current:0,max:0};
+      return `<div class="surface border rounded-xl p-3 space-y-2"><div class="flex items-center justify-between"><b>Чародей · ${lvl} уровень</b><strong>${r.current}/${r.max} очков</strong></div>${lvl<2?'<p class="text-xs text-muted">Источник магии и очки чародейства появятся на 2-м уровне.</p>':`<p class="text-xs text-muted">Очки чародейства восстанавливаются после продолжительного отдыха. Преобразование ячеек и создание ячеек выполняются бонусным действием.</p><button onclick="openSorceryPointMenu()" class="accent-bg w-full py-2 rounded-lg text-xs font-bold" ${r.current<1&&!(Object.values(char.spellSlots||{}).some(x=>x.total>x.used))?'disabled':''}>Источник магии · преобразовать ячейку / создать ячейку</button>`}${lvl>=20?`<p class="text-[10px] text-muted">Чародейское восстановление: после каждого короткого отдыха восстановите до 4 потраченных очков чародейства.</p>`:''}</div>`;
+    }
+
     function renderSheetCombat(char, d) {
+      syncMartialResources(char);
       const isDying = char.hp.current === 0;
       const ds = char.deathSaves || { successes: 0, failures: 0 };
       return `
@@ -11380,8 +11654,9 @@ function computeDerived(char) {
           <div class="lg:col-span-6 space-y-4">
             ${(() => {
               const allSp = getAllSpells();
-              const knownIds = char.spellsKnown || [];
-              const prepIds = char.spellsPrepared || [];
+              const itemSpellIds = getActiveItemGrantedSpellIds(char);
+              const knownIds = [...new Set([...(char.spellsKnown || []), ...itemSpellIds])];
+              const prepIds = [...new Set([...(char.spellsPrepared || []), ...itemSpellIds])];
               const isKnownOnly = Boolean(d.spellLimits?.isKnownOnly);
               const cantripCount = knownIds.filter(id => allSp.find(s => s.id === id)?.level === 0).length;
               const readyLeveledCount = isKnownOnly
@@ -11444,7 +11719,7 @@ function computeDerived(char) {
               <h3 class="font-bold text-base">Классовые ресурсы</h3>
               <div class="space-y-2">${(char.classResources || []).map(r => `<div class="elevated border rounded-xl p-3 flex items-center justify-between gap-2"><div><div class="font-semibold text-sm">${esc(r.name)}</div><div class="text-[11px] text-muted">${r.resetOn === 'short' ? 'КОР. ОТДЫХ' : 'ДЛ. ОТДЫХ'} · ${r.current} / ${r.max}</div></div><div class="flex items-center gap-1.5"><button onclick="adjustResource('${r.id}', -1)" class="px-2.5 py-1 rounded-lg surface border text-xs font-bold">⚡ Тратить</button><button onclick="adjustResource('${r.id}', 1)" class="px-2.5 py-1 rounded-lg surface border text-xs font-bold">+</button></div></div>`).join('')}</div>
             </div>
-            <div class="lg:col-span-12">${renderUniqueMartialMechanics(char)}${renderNatureClassMechanics(char)}${renderExpertClassMechanics(char)}${renderArcaneArtificerMechanics(char)}</div>
+            <div class="lg:col-span-12">${renderUniqueMartialMechanics(char)}${renderFighterMechanics(char)}${renderNatureClassMechanics(char)}${renderExpertClassMechanics(char)}${renderSorcererMechanics(char)}${renderArcaneArtificerMechanics(char)}</div>
             ${(() => {
               const lim = getWildShapeLimits(char);
               const prep = char.preparedCreatures || [];
@@ -12309,8 +12584,10 @@ function computeDerived(char) {
       const c = getActiveChar();
       const d = computeDerived(c);
       const allSp = getAllSpells();
-      const known = (c.spellsKnown || []).map(id => allSp.find(s => s.id === id)).filter(Boolean);
-      const prepSet = new Set(c.spellsPrepared || []);
+      const itemSpellIds = getActiveItemGrantedSpellIds(c);
+      const knownIds = [...new Set([...(c.spellsKnown || []), ...itemSpellIds])];
+      const known = knownIds.map(id => allSp.find(s => s.id === id)).filter(Boolean);
+      const prepSet = new Set([...(c.spellsPrepared || []), ...itemSpellIds]);
       const isKnownOnly = Boolean(d.spellLimits?.isKnownOnly);
       const cantrips = known.filter(s => s.level === 0);
       const prepared = known.filter(s => s.level > 0 && (isKnownOnly || prepSet.has(s.id)));
@@ -12356,7 +12633,8 @@ function computeDerived(char) {
                   return `<div class="surface border rounded-lg px-2.5 py-1.5 flex items-center gap-2 text-xs">
                     <span class="font-bold">${lvl} кр (${avail}/${sl.total})</span>
                     <div class="flex gap-1">${Array.from({ length: sl.total }).map((_, idx) => `<button onclick="toggleSpellSlot(${lvl}, ${idx < avail ? 1 : -1});openCombatMagicModal()" class="w-4 h-4 rounded-full border ${idx < avail ? 'accent-bg border-transparent' : 'elevated'}"></button>`).join('')}</div>
-                  </div>`;
+                  </div>
+                  `;
                 }).join('')}
               </div>
             </div>
@@ -12438,7 +12716,7 @@ function computeDerived(char) {
           return;
         }
         if (resId === 'arcane-recovery') {
-          openArcaneRecoveryModal(r);
+          useArcaneRecovery();
           return;
         }
         if (resId === 'eldritch-master' || resId === 'pact-magic') {
@@ -13620,8 +13898,9 @@ function computeDerived(char) {
           <div class="card border rounded-2xl p-4 space-y-3">
             <div class="flex flex-wrap items-center justify-between gap-2"><div class="flex gap-1.5 overflow-x-auto">${[{ id: 'all', l: 'Все' }, { id: 'action', l: 'Действие' }, { id: 'bonus', l: 'Бонусное' }, { id: 'reaction', l: 'Реакция' }, { id: 'ritual', l: 'Ритуал' }, { id: 'fav', l: '★' }].map(f => `<button onclick="state.magicFilter='${f.id}';render()" class="px-2.5 py-1 rounded-lg text-xs border ${state.magicFilter === f.id ? 'accent-bg border-transparent' : 'elevated text-muted'}">${f.l}</button>`).join('')}</div><label class="flex items-center gap-1.5 text-xs"><input type="checkbox" ${state.magicOnlyPrepared ? 'checked' : ''} onchange="state.magicOnlyPrepared=this.checked;render()" /> Только подготовленные</label></div>
             <div class="space-y-2">${filtered.map(sp => {
-              const isPrep = (char.spellsPrepared || []).includes(sp.id);
+              const isPrep = (char.spellsPrepared || []).includes(sp.id) || getActiveItemGrantedSpellIds(char).includes(sp.id);
               const isInnate = isInnateOrItemSpell(char, sp.id);
+              const itemSource = (char.inventory || []).find(item => (!item.attunement || isItemAttunementActive(char, item)) && getItemGrantedSpellIds(item).includes(sp.id));
               const isFav = (char.spellsFavorite || []).includes(sp.id);
               return `<div class="elevated border rounded-xl p-3 flex flex-col sm:flex-row sm:items-start justify-between gap-2.5">
                 <div class="min-w-0 flex-1">
@@ -13634,7 +13913,7 @@ function computeDerived(char) {
                     ${sp.concentration ? '<span class="text-[10px] px-1.5 py-0.5 rounded bg-purple-500/20 text-purple-300 font-bold" title="Концентрация">К</span>' : ''}
                     ${sp.ritual ? '<span class="text-[10px] px-1.5 py-0.5 rounded bg-sky-500/20 text-sky-300 font-bold" title="Ритуал">Р</span>' : ''}
                     ${sp.expensiveMat ? '<span class="text-[10px] px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 font-bold" title="Дорогой материальный компонент">М*</span>' : ''}
-                    ${sp.level > 0 && !isInnate ? `<button onclick="toggleSpellPrep('${sp.id}')" class="text-[10px] px-2 py-0.5 rounded border ${isPrep ? 'bg-emerald-500/20 text-emerald-400 border-emerald-500/40' : 'surface text-muted'}">${isPrep ? 'Подгот.' : 'Не подгот.'}</button>` : ''}${isInnate ? '<span class="text-[10px] px-2 py-0.5 rounded border bg-sky-500/15 text-sky-300 border-sky-500/30">Врождённое / предмет</span>' : ''}<button onclick="toggleSpellFreeCast('${sp.id}')" class="text-[10px] px-2 py-0.5 rounded border ${isInnate ? 'bg-sky-500/15 text-sky-300 border-sky-500/30' : 'surface text-muted'}" title="Ручная настройка: врождённое заклинание или заклинание, предоставленное предметом; не расходует ячейку">${isInnate ? 'Без ячейки ✓' : 'Источник: без ячейки'}</button>
+                    ${sp.level > 0 && !isInnate ? `<button onclick="toggleSpellPrep('${sp.id}')" class="text-[10px] px-2 py-0.5 rounded border ${isPrep ? 'bg-emerald-500/20 text-emerald-400 border-emerald-500/40' : 'surface text-muted'}">${isPrep ? 'Подгот.' : 'Не подгот.'}</button>` : ''}${isInnate ? `<span class="text-[10px] px-2 py-0.5 rounded border bg-sky-500/15 text-sky-300 border-sky-500/30">${itemSource ? `Подготовлено предметом: ${esc(itemSource.name)}` : 'Врождённое / предмет'}</span>` : ''}<button onclick="toggleSpellFreeCast('${sp.id}')" class="text-[10px] px-2 py-0.5 rounded border ${isInnate ? 'bg-sky-500/15 text-sky-300 border-sky-500/30' : 'surface text-muted'}" title="Ручная настройка: врождённое заклинание или заклинание, предоставленное предметом; не расходует ячейку">${isInnate ? 'Без ячейки ✓' : 'Источник: без ячейки'}</button>
                     ${char.activeConcentration === sp.id ? '<span class="text-[10px] px-2 py-0.5 rounded bg-purple-500/30 text-purple-200 font-bold">Конц. активна ✓</span>' : ''}
                   </div>
                   <div class="text-[11px] text-muted mt-1 flex flex-wrap gap-x-2.5 gap-y-0.5">
@@ -13698,7 +13977,7 @@ function computeDerived(char) {
                             <div class="text-[10px] text-muted">${esc(pa.attackType)}${pa.dmgType ? ` · <span class="text-red-300 font-semibold">${esc(pa.dmgType)}</span>` : ''}</div>
                           </div>
                           <div class="flex gap-1 shrink-0">
-                            ${pa.atkBonus !== null ? `<button onclick="rollCreatureAction('${esc(pa.name)}', ${pa.atkBonus}, ${pa.dmgFormula ? `'${esc(pa.dmgFormula)}'` : 'null'}, '${esc(pa.attackType)}', '${esc(pa.dmgType)}')" class="accent-bg px-2 py-1 rounded-lg font-bold">🎲 ${fmtMod(pa.atkBonus)}</button>` : ''}
+                            ${pa.atkBonus !== null ? `<button onclick="rollCreatureAction('${esc(pa.name)}', ${pa.atkBonus}, ${pa.dmgFormula ? `'${esc(pa.dmgFormula)}'` : 'null'}, '${esc(pa.attackType)}', '${esc(pa.dmgType)}')" class="accent-bg px-2 py-1 rounded-lg font-bold">🎲 Атака + урон ${fmtMod(pa.atkBonus)}</button>` : ''}
                             ${pa.dmgFormula ? `<button onclick="rollCreatureAction('${esc(pa.name)}', null, '${esc(pa.dmgFormula)}', '${esc(pa.attackType)}', '${esc(pa.dmgType)}')" class="bg-red-600/80 text-white px-2 py-1 rounded-lg font-bold">💥 ${esc(pa.dmgFormula)}</button>` : ''}
                           </div>
                         </div>
@@ -13760,6 +14039,10 @@ function computeDerived(char) {
                           <button onclick="const s=getActiveChar().summonedCreatures[${idx}];s.hp.current=Math.min(s.hp.max,s.hp.current+5);render()" class="px-1.5 h-6 rounded elevated border font-bold">+5</button>
                         </div>
                       </div>
+                      <div class="grid grid-cols-2 gap-2">
+                        <button onclick="openSummonedCombatEffect('damage',${idx},'${esc(acts[0]?.dmgFormula || '')}')" class="bg-red-600/15 border border-red-500/30 text-red-300 rounded-lg py-1.5 font-semibold">Вписать урон</button>
+                        <button onclick="openSummonedCombatEffect('healing',${idx},'')" class="bg-emerald-600/15 border border-emerald-500/30 text-emerald-300 rounded-lg py-1.5 font-semibold">Вписать лечение</button>
+                      </div>
                       ${acts.length ? `
                         <div class="space-y-1">
                           ${acts.map(pa => `
@@ -13787,8 +14070,7 @@ function computeDerived(char) {
     }
     function getWarlockPactSlotsSpec(char) {
       if (!char) return null;
-      const wlEntry = (char.classes || []).find(cl => cl.classId === 'warlock');
-      const wl = wlEntry ? Math.max(0, Number(wlEntry.level || 0)) : 0;
+      const wl = getClassLevelForMechanics(char, 'warlock');
       if (wl <= 0) return null;
       const total = wl === 1 ? 1 : wl <= 10 ? 2 : wl <= 16 ? 3 : 4;
       const level = wl <= 2 ? 1 : wl <= 4 ? 2 : wl <= 6 ? 3 : wl <= 8 ? 4 : 5;
@@ -14228,7 +14510,9 @@ function computeDerived(char) {
                       <button onclick="itemHideToggle('${item.id}')" class="px-2 py-0.5 rounded text-[11px] surface border text-muted">Скрыть</button>
                       <button onclick="removeInventoryItem('${item.id}')" class="p-1 text-red-400"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
                     </div>
-                  </div>`;
+                  </div>
+                  ${(() => { const chargeSpec = getItemChargeSpec(fullIt); if (!chargeSpec) return ''; const current = Number.isFinite(Number(item.chargesCurrent)) ? Number(item.chargesCurrent) : chargeSpec.max; return `<div class="w-full ml-1 mt-1 flex flex-wrap items-center gap-2 text-xs"><span class="text-muted">Заряды: <strong class="text-main">${current}/${chargeSpec.max}</strong></span><button onclick="spendItemCharge('${item.id}',1)" class="surface border rounded-lg px-2 py-1" ${current<1?'disabled':''}>Потратить 1</button><button onclick="adjustItemCharges('${item.id}',1)" class="surface border rounded-lg px-2 py-1" ${current>=chargeSpec.max?'disabled':''}>+1</button><button onclick="adjustItemCharges('${item.id}',-1)" class="surface border rounded-lg px-2 py-1" ${current<=0?'disabled':''}>−1</button>${chargeSpec.dawn?`<button onclick="rechargeItemAtDawn('${item.id}')" class="surface border rounded-lg px-2 py-1">Восстановить на рассвете</button>`:''}<span class="text-muted">${chargeSpec.dawn?'Восстановление: рассвет':chargeSpec.shortRest?'Восстановление: короткий отдых':chargeSpec.longRest?'Восстановление: продолжительный отдых':'Восстановление вручную по описанию'}</span></div>`; })()}
+                  `;
                 }).join('')}
               </div>
               ${hiddenInv.length > 0 ? `<div class="pt-2 border-t border-[var(--border-color)]"><button onclick="state.showHiddenItems=!state.showHiddenItems;render()" class="text-xs text-muted font-semibold">Скрытые вещи (${hiddenInv.length})</button>${state.showHiddenItems ? `<div class="mt-2 space-y-1">${hiddenInv.map(hi => `<div class="flex justify-between text-xs elevated rounded-lg px-3 py-1.5"><span>${esc(hi.name)}</span><button onclick="itemHideToggle('${hi.id}')" class="accent-text">Показать</button></div>`).join('')}</div>` : ''}</div>` : ''}
@@ -14489,7 +14773,116 @@ function computeDerived(char) {
       }
       render();
     }
-    function toggleAttuneItem(invId) { const c = getActiveChar(); c.attunedItems = c.attunedItems || []; if (c.attunedItems.includes(invId)) c.attunedItems = c.attunedItems.filter(x => x !== invId); else { if (c.attunedItems.length >= 3) { showToast('ATTUNEMENT_LIMIT_REACHED', 'error'); return; } c.attunedItems.push(invId); } render(); }
+    // Charge tracking for magic items. Values are inferred only from explicit item text;
+    // ambiguous or non-charge properties are deliberately left manual.
+    function parseRechargeFormula(text) {
+      const m = String(text || '').match(/(\d+)\s*[кd]\s*(\d+)\s*([+-])?\s*(\d+)?/i);
+      if (!m) return null;
+      return { count:Number(m[1]), die:Number(m[2]), modifier:m[3] === '-' ? -Number(m[4] || 0) : (m[3] === '+' ? Number(m[4] || 0) : 0), formula:m[0].replace(/\s+/g,'') };
+    }
+    function rollRechargeFormula(spec) {
+      if (!spec?.recharge) return null;
+      let amount = 0;
+      for (let i=0;i<spec.recharge.count;i++) amount += Math.floor(Math.random()*spec.recharge.die)+1;
+      return Math.max(0, amount + spec.recharge.modifier);
+    }
+    function getItemChargeSpec(item) {
+      const catalog = item?.itemId ? getAllItems().find(x => String(x.id) === String(item.itemId)) : null;
+      const text = [item?.desc, item?.richDesc, item?.description, catalog?.desc, catalog?.richDesc, catalog?.description]
+        .filter(Boolean).join(' ').replace(/\s+/g, ' ');
+      const match = text.match(/(?:имеет|содержит|у него|у этого предмета|этот предмет имеет|предмет имеет)\s+(\d+)\s+заряд/i)
+        || text.match(/(\d+)\s+заряд(?:а|ов)?/i);
+      if (!match) return null;
+      const max = Math.max(1, Math.min(100, Number(match[1]) || 0));
+      const rechargeContext = text.match(/(?:восстанавлива|возвраща|пополня|получа)[^.!?]{0,130}/i)?.[0]
+        || text.match(/(?:после|по окончании|на рассвете|с рассветом|ежедневно|каждый день)[^.!?]{0,130}/i)?.[0] || '';
+      const dawn = /(?:ежедневно|каждый день|на рассвете|с рассветом)/i.test(text) && /(?:восстанавлива|возвраща|пополня|заряд)/i.test(text);
+      const shortRest = /коротк(?:ого|ом) отдыха/i.test(text) && /(?:восстанавлива|возвраща|пополня)/i.test(text);
+      const longRest = /продолжительн(?:ого|ом) отдыха/i.test(text) && /(?:восстанавлива|возвраща|пополня)/i.test(text);
+      const rechargeMatch = text.match(/(?:восстанавлива|возвраща|пополня|получа)[^.!?]{0,100}?(\d+\s*[кd]\s*\d+\s*(?:[+-]\s*\d+)?)/i)
+        || text.match(/(?:коротк(?:ого|ом) отдыха|продолжительн(?:ого|ом) отдыха|на рассвете|с рассветом)[^.!?]{0,100}?(\d+\s*[кd]\s*\d+\s*(?:[+-]\s*\d+)?)/i);
+      const recharge = parseRechargeFormula(rechargeMatch?.[1] || rechargeContext);
+      const fixedMatch = text.match(/(?:восстанавлива|возвраща|пополня|получа)[^.!?]{0,100}?(\d+)\s+заряд/i);
+      const fullRecharge = /все потраченные заряды|все израсходованные заряды|все заряды/i.test(text);
+      return { max, dawn, shortRest, longRest, recharge, rechargeFormula:recharge?.formula || null, rechargeFixed:fixedMatch ? Number(fixedMatch[1]) : null, fullRecharge };
+    }
+    function spendItemCharge(invId, amount = 1) {
+      const c = getActiveChar(); const item = (c.inventory || []).find(x => x.id === invId); if (!item) return;
+      const spec = getItemChargeSpec(item); if (!spec) return;
+      const current = Number.isFinite(Number(item.chargesCurrent)) ? Number(item.chargesCurrent) : spec.max;
+      const spend = Math.max(1, Math.floor(Number(amount) || 1));
+      if (current < spend) { showToast('Недостаточно зарядов предмета', 'error'); return; }
+      item.chargesMax = spec.max; item.chargesCurrent = current - spend;
+      item.chargesLastUsedAt = new Date().toISOString();
+      showToast(`${item.name}: потрачено ${spend} заряд(а/ов). Осталось ${item.chargesCurrent}/${spec.max}.`, 'info'); render();
+    }
+    function adjustItemCharges(invId, delta) {
+      const c = getActiveChar(); const item = (c.inventory || []).find(x => x.id === invId); if (!item) return;
+      const spec = getItemChargeSpec(item); if (!spec) return;
+      const current = Number.isFinite(Number(item.chargesCurrent)) ? Number(item.chargesCurrent) : spec.max;
+      item.chargesMax = spec.max; item.chargesCurrent = Math.max(0, Math.min(spec.max, current + Number(delta || 0)));
+      render();
+    }
+    function rechargeItemAtDawn(invId) {
+      const c = getActiveChar(); const item = (c.inventory || []).find(x => x.id === invId); if (!item) return;
+      const spec = getItemChargeSpec(item); if (!spec?.dawn) return;
+      let amount = spec.max;
+      if (spec.recharge) amount = rollRechargeFormula(spec);
+      else if (spec.rechargeFixed) amount = spec.rechargeFixed;
+      else if (!spec.fullRecharge) { showToast('Количество восстанавливаемых зарядов не удалось определить. Используйте ручную корректировку.', 'warning'); return; }
+      const current = Number.isFinite(Number(item.chargesCurrent)) ? Number(item.chargesCurrent) : spec.max;
+      item.chargesMax = spec.max; item.chargesCurrent = Math.min(spec.max, current + amount);
+      showToast(`${item.name}: восстановлено ${item.chargesCurrent-current} заряд(а/ов) на рассвете`, 'success'); render();
+    }
+    function rechargeItemChargesOnRest(char, restType) {
+      (char?.inventory || []).forEach(item => {
+        const spec = getItemChargeSpec(item);
+        if (!spec || !(restType === 'short' ? spec.shortRest : spec.longRest)) return;
+        let amount = 0;
+        if (spec.recharge) amount = rollRechargeFormula(spec);
+        else if (spec.rechargeFixed) amount = spec.rechargeFixed;
+        else if (spec.fullRecharge) amount = spec.max;
+        else return; // Do not guess an unstated recharge quantity.
+        const current = Number.isFinite(Number(item.chargesCurrent)) ? Number(item.chargesCurrent) : spec.max;
+        item.chargesMax = spec.max; item.chargesCurrent = Math.min(spec.max, current + amount);
+      });
+    }
+    function getAttunementLimit(char) {
+      const artificerLevel = getClassLevelForMechanics(char, 'artificer');
+      return artificerLevel >= 18 ? 6 : 3;
+    }
+    function getAttunementRequirement(item) {
+      const catalog = item?.itemId ? getAllItems().find(x => String(x.id) === String(item.itemId)) : null;
+      return [item?.desc, item?.richDesc, item?.description, catalog?.desc, catalog?.richDesc, catalog?.description].filter(Boolean).join(' ').toLowerCase();
+    }
+    function checkAttunementCompatibility(char, item) {
+      const text = getAttunementRequirement(item);
+      const classTerms = [
+        ['волшебник','wizard'],['жрец','cleric'],['друид','druid'],['паладин','paladin'],['бард','bard'],['колдун','warlock'],['чародей','sorcerer'],['плут','rogue'],['воин','fighter'],['варвар','barbarian'],['монах','monk'],['изобретатель','artificer']
+      ];
+      const reqClass = classTerms.find(([ru]) => text.includes(ru) && /настройк|только|требует|требуется/i.test(text));
+      if (reqClass && !getClassLevelForMechanics(char, reqClass[1])) return `Предмет требует настройки персонажем класса «${reqClass[0]}».`;
+      const raceTerms = [['эльф','elf'],['дварф','dwarf'],['гном','gnome'],['полурослик','halfling'],['человек','human'],['тифлинг','tiefling'],['драконорождён','dragonborn'],['полуорк','half-orc'],['полуэльф','half-elf']];
+      const reqRace = raceTerms.find(([ru]) => text.includes(ru) && /настройк|только|требует|требуется/i.test(text));
+      if (reqRace) {
+        const race = String(getRace(char)?.name || '').toLowerCase();
+        if (!race.includes(reqRace[0])) return `Предмет требует настройки персонажем расы «${reqRace[0]}».`;
+      }
+      return null;
+    }
+    function toggleAttuneItem(invId) {
+      const c = getActiveChar(); if (!c) return;
+      c.attunedItems = c.attunedItems || [];
+      if (c.attunedItems.includes(invId)) { c.attunedItems = c.attunedItems.filter(x => x !== invId); render(); return; }
+      const item = (c.inventory || []).find(x => String(x.id) === String(invId));
+      if (!item) return;
+      if (!item.attunement) { showToast('Этот предмет не требует настройки.', 'info'); return; }
+      const incompatibility = checkAttunementCompatibility(c, item);
+      if (incompatibility) { showToast(incompatibility, 'error'); return; }
+      const limit = getAttunementLimit(c);
+      if (c.attunedItems.length >= limit) { showToast(`Достигнут предел настройки: ${limit} предмета(ов).`, 'error'); return; }
+      c.attunedItems.push(invId); render();
+    }
     function removeInventoryItem(invId) { const c = getActiveChar(); c.inventory = (c.inventory || []).filter(i => i.id !== invId); c.attunedItems = (c.attunedItems || []).filter(x => x !== invId); render(); }
     function buildInvRecord(it, overrideName, overrideWeight, overrideArmorType, overrideBaseAc, qty = 1) {
       return {
@@ -14515,8 +14908,13 @@ function computeDerived(char) {
         isHeavy: Boolean(it.isHeavy),
         plus: it.plus || 0,
         attunement: Boolean(it.attunement),
+        desc: it.desc || it.description || it.richDesc || '',
         isConsumable: Boolean(it.isConsumable),
-        rarity: it.rarity || 'common'
+        rarity: it.rarity || 'common',
+        configuredSpells: getItemGrantedSpellIds(it),
+        chargesMax: getItemChargeSpec(it)?.max || null,
+        chargesCurrent: getItemChargeSpec(it)?.max || null,
+        spellSource: 'item'
       };
     }
     function addItemToChar(itemId, silent = false) {
@@ -14663,8 +15061,13 @@ function computeDerived(char) {
 
     function finishShortRest() {
       const c = getActiveChar();
+      rechargeItemChargesOnRest(c, 'short');
       if (getClassLevelForMechanics(c,'druid') >= 2 && String((c.classes||[]).find(x=>x.classId==='druid')?.subclass||'').toLowerCase().includes('круг земли')) c.landRecoveryReady = true;
+      if (getClassLevelForMechanics(c,'wizard') >= 1) c.arcaneRecoveryReady = true;
       (c.classResources || []).forEach(r => { if (r.resetOn === 'short') r.current = r.max; });
+      const sorcererLevel=getClassLevelForMechanics(c,'sorcerer');
+      const sorceryPoints=c.classResources?.find(r=>r.id==='sorcery-points');
+      if(sorcererLevel>=20 && sorceryPoints) sorceryPoints.current=Math.min(sorceryPoints.max,sorceryPoints.current+4);
       if (getWarlockPactSlotsSpec(c)) {
         c.pactSlots = c.pactSlots || { used: 0 };
         c.pactSlots.used = 0;
@@ -14674,6 +15077,7 @@ function computeDerived(char) {
     function useArcaneRecovery() {
       const c = getActiveChar();
       if (c.arcaneRecoveryUsed) { showToast('Магическое восстановление уже использовано до длинного отдыха', 'error'); return; }
+      if (!c.arcaneRecoveryReady) { showToast('Магическое восстановление можно применить после короткого отдыха', 'error'); return; }
       const wizardLevel = (c.classes || []).filter(x => x.classId === 'wizard').reduce((n,x) => n + (Number(x.level)||0), 0);
       if (!wizardLevel) return;
       const budget = Math.ceil(wizardLevel / 2);
@@ -14693,12 +15097,13 @@ function computeDerived(char) {
       const wizardLevel = (c.classes || []).filter(x => x.classId === 'wizard').reduce((n,x) => n + (Number(x.level)||0), 0);
       if (c.arcaneRecoveryUsed || total < 1 || total > Math.ceil(wizardLevel/2)) return;
       Object.entries(pick).forEach(([l,count]) => { const slot = c.spellSlots?.[l]; if (slot) slot.used = Math.max(0, slot.used - count); });
-      c.arcaneRecoveryUsed = true; window._arcaneRecoveryPick = null;
+      c.arcaneRecoveryUsed = true; c.arcaneRecoveryReady = false; window._arcaneRecoveryPick = null;
       showToast('Магическое восстановление применено', 'success'); closeModal(); openRestModal(); render();
     }
     function doLongRest() {
       const c = getActiveChar();
       if (!c) return;
+      rechargeItemChargesOnRest(c, 'long');
       // Long rest restores HP, removes one exhaustion level and regains up to
       // half of total Hit Dice (minimum one), distributed by class.
       c.hp.maxHpPenalty = 0;
@@ -14707,6 +15112,7 @@ function computeDerived(char) {
       c.hp.temp = 0;
       c.exhaustion = Math.max(0, (c.exhaustion || 0) - 1);
       c.arcaneRecoveryUsed = false;
+      c.arcaneRecoveryReady = false;
       c.landRecoveryUsed = false;
       c.landRecoveryReady = false;
       c.wholenessBodyUsed = false;
@@ -14733,6 +15139,8 @@ function computeDerived(char) {
         if (r.resetOn === 'long' || r.resetOn === 'short' || !r.resetOn) r.current = r.max;
       });
       Object.values(c.spellSlots || {}).forEach(slot => { slot.used = 0; });
+      Object.entries(c.sorceryCreatedSlots || {}).forEach(([lvl,count]) => { if (c.spellSlots?.[lvl]) c.spellSlots[lvl].total = Math.max(0, (Number(c.spellSlots[lvl].total)||0) - Math.max(0,Number(count)||0)); });
+      c.sorceryCreatedSlots = {};
       if (c.pactSlots) c.pactSlots.used = 0;
       c.stabilized = false;
       c.deathSaves = { successes: 0, failures: 0 };
@@ -14884,10 +15292,62 @@ function computeDerived(char) {
       }
       render();
     }
+    function openCombatEffectModal(effectKind, sourceName, suggestedFormula = '') {
+      const units = state.combat?.combatants || [];
+      if (!units.length) { showToast('Сначала добавьте цели в боевой трекер, чтобы применить урон или лечение.', 'info'); return; }
+      const label = effectKind === 'damage' ? 'Нанести урон' : 'Восстановить хиты';
+      window._combatEffectSource = sourceName;
+      openModal(`<div class="p-4 space-y-3"><h3 class="font-bold text-lg">${label}</h3><p class="text-xs text-muted">Источник: ${esc(sourceName)}. Укажите число или формулу костей, например 2d8+4. Попадание и условия эффекта определяются игроком/Мастером по правилам.</p><label class="block text-xs font-semibold">Цель<select id="combatEffectTarget" class="w-full surface border rounded-xl p-2 mt-1">${units.map(u=>`<option value="${esc(u.id)}">${esc(u.name || 'Существо')}</option>`).join('')}</select></label><label class="block text-xs font-semibold">${effectKind === 'damage' ? 'Урон' : 'Лечение'}<input id="combatEffectFormula" class="w-full surface border rounded-xl p-2 mt-1" value="${esc(suggestedFormula || '')}" placeholder="Например: 2d8+4" /></label><button onclick="applyCombatEffect('${effectKind}')" class="accent-bg w-full py-2.5 rounded-xl font-bold">${label}</button><button onclick="closeModal()" class="w-full surface border rounded-xl py-2 text-sm">Отмена</button></div>`);
+    }
+    function openSummonedCombatEffect(effectKind, index, suggestedFormula = '') {
+      const c = getActiveChar(); const creature = c?.summonedCreatures?.[index];
+      if (!creature) return;
+      openCombatEffectModal(effectKind, creature.name || 'Призванное существо', suggestedFormula);
+    }
+    function openSpellObjectCombatEffect(effectKind, objectId) {
+      const obj = (state.combat?.objects || []).find(x => String(x.id) === String(objectId));
+      if (!obj) return;
+      openCombatEffectModal(effectKind, obj.name || 'Боевой объект', effectKind === 'damage' ? (obj.damageFormula || '') : '');
+    }
+    function applyCombatEffect(effectKind) {
+      const sourceName = window._combatEffectSource || 'Боевой объект';
+      const targetId = document.getElementById('combatEffectTarget')?.value;
+      const formula = String(document.getElementById('combatEffectFormula')?.value || '').trim();
+      const target = (state.combat?.combatants || []).find(x => String(x.id) === String(targetId));
+      if (!target || !formula) { showToast('Выберите цель и укажите значение.', 'error'); return; }
+      let amount = 0;
+      if (/^\d*d\d+/i.test(formula) || /^\d+d\d+/i.test(formula)) {
+        const roll = rollFormula(formula); amount = Math.max(0, Number(roll.total) || 0);
+      } else {
+        amount = Math.max(0, Number(formula.replace(',', '.')) || 0);
+      }
+      if (!amount) { showToast('Значение должно быть больше нуля.', 'error'); return; }
+      if (!target.hp || typeof target.hp !== 'object') {
+        const current = Number(target.hp) || Number(target.currentHp) || 0;
+        const max = Number(target.maxHp) || current;
+        target.hp = { current, max, temp: 0 };
+      }
+      const hp = target.hp;
+      hp.current = Math.max(0, Number(hp.current) || 0);
+      hp.max = Math.max(hp.current, Number(hp.max) || hp.current);
+      hp.temp = Math.max(0, Number(hp.temp) || 0);
+      if (effectKind === 'damage') {
+        const absorbed = Math.min(hp.temp, amount);
+        hp.temp -= absorbed;
+        hp.current = Math.max(0, hp.current - (amount - absorbed));
+        addCombatLog(`${sourceName}: ${target.name} получает ${amount} урона${absorbed ? ` (${absorbed} поглощено временными хитами)` : ''}.`);
+      } else {
+        const before = hp.current;
+        hp.current = Math.min(hp.max, hp.current + amount);
+        addCombatLog(`${sourceName}: ${target.name} восстанавливает ${hp.current - before} хитов.`);
+      }
+      closeModal(); showToast(effectKind === 'damage' ? `Урон применён: ${amount}` : `Лечение применено: ${amount}`, 'success'); render();
+    }
+
     function renderCombatObjects(char) {
       const objects = (state.combat.objects || []).filter(o => o.ownerCharacterId === char.id);
       if (!objects.length) return '';
-      return `<div class="card border rounded-2xl p-3 space-y-3"><div class="flex items-center justify-between"><h3 class="font-bold text-sm">Боевые объекты</h3><span class="text-[10px] text-muted">Заклинания и эффекты</span></div>${objects.map(o => `<div class="surface border rounded-xl p-3 space-y-2"><div class="flex items-start justify-between gap-2"><div class="min-w-0"><div class="font-bold text-sm">${esc(o.name)}${o.quantity > 1 ? ` ×${o.quantity}` : ''}</div><div class="text-[11px] text-muted">${o.spellId === 'animate-objects' ? `КД ${o.ac} · ХП группы ${o.hp} (${o.hpEach} за предмет) · Атака ${fmtMod(o.attackBonus)} · ${esc(o.speed || '')}` : o.kind === 'sphere' ? `СЛ спасброска ${o.saveDc} · ${o.damageFormula} огнём · перемещение 30 фт.` : `Атака ${fmtMod(o.attackBonus)} · ${o.damageFormula} силовым полем · перемещение 20 фт.`}</div><div class="text-[10px] text-muted">Осталось раундов: ${Math.max(0,Number(o.roundsRemaining)||0)}${o.concentrationLinked ? ' · концентрация' : ' · без концентрации'}</div></div><button onclick="removeCombatObject('${o.id}')" class="text-red-400 text-xs">Убрать</button></div><div class="text-[11px] text-muted">${o.kind === 'weapon' ? 'Бонусным действием: переместить до 20 фт. и атаковать цель в 5 футах.' : o.kind === 'sphere' ? 'Бонусным действием: переместить до 30 фт.; цель при таране делает спасбросок Ловкости.' : 'Бонусным действием: отдать приказ предметам. Броски атак рассчитаны отдельно для каждого предмета.'}</div><button onclick="useCombatObject('${o.id}')" class="w-full accent-bg rounded-lg py-2 text-xs font-bold">${o.kind === 'animated' ? 'Отдать приказ и бросить атаки' : o.kind === 'sphere' ? 'Переместить / таранить (бонусное действие)' : (o.firstAttackPending ? 'Совершить атаку при сотворении' : 'Переместить и атаковать (бонусное действие)')}</button></div>`).join('')}</div>`;
+      return `<div class="card border rounded-2xl p-3 space-y-3"><div class="flex items-center justify-between"><h3 class="font-bold text-sm">Боевые объекты</h3><span class="text-[10px] text-muted">Заклинания и эффекты</span></div>${objects.map(o => `<div class="surface border rounded-xl p-3 space-y-2"><div class="flex items-start justify-between gap-2"><div class="min-w-0"><div class="font-bold text-sm">${esc(o.name)}${o.quantity > 1 ? ` ×${o.quantity}` : ''}</div><div class="text-[11px] text-muted">${o.spellId === 'animate-objects' ? `КД ${o.ac} · ХП группы ${o.hp} (${o.hpEach} за предмет) · Атака ${fmtMod(o.attackBonus)} · ${esc(o.speed || '')}` : o.kind === 'sphere' ? `СЛ спасброска ${o.saveDc} · ${o.damageFormula} огнём · перемещение 30 фт.` : `Атака ${fmtMod(o.attackBonus)} · ${o.damageFormula} силовым полем · перемещение 20 фт.`}</div><div class="text-[10px] text-muted">Осталось раундов: ${Math.max(0,Number(o.roundsRemaining)||0)}${o.concentrationLinked ? ' · концентрация' : ' · без концентрации'}</div></div><button onclick="removeCombatObject('${o.id}')" class="text-red-400 text-xs">Убрать</button></div><div class="text-[11px] text-muted">${o.kind === 'weapon' ? 'Бонусным действием: переместить до 20 фт. и атаковать цель в 5 футах.' : o.kind === 'sphere' ? 'Бонусным действием: переместить до 30 фт.; цель при таране делает спасбросок Ловкости.' : 'Бонусным действием: отдать приказ предметам. Броски атак рассчитаны отдельно для каждого предмета.'}</div><button onclick="useCombatObject('${o.id}')" class="w-full accent-bg rounded-lg py-2 text-xs font-bold">${o.kind === 'animated' ? 'Отдать приказ и бросить атаки' : o.kind === 'sphere' ? 'Переместить / таранить (бонусное действие)' : (o.firstAttackPending ? 'Совершить атаку при сотворении' : 'Переместить и атаковать (бонусное действие)')}</button><div class="grid grid-cols-2 gap-2"><button onclick="openSpellObjectCombatEffect('damage','${o.id}')" class="bg-red-600/15 border border-red-500/30 text-red-300 rounded-lg py-1.5 text-xs font-semibold">Вписать урон</button><button onclick="openSpellObjectCombatEffect('healing','${o.id}')" class="bg-emerald-600/15 border border-emerald-500/30 text-emerald-300 rounded-lg py-1.5 text-xs font-semibold">Вписать лечение</button></div></div>`).join('')}</div>`;
     }
 
     // =========================================================================
@@ -15127,8 +15587,10 @@ function computeDerived(char) {
     function spendCombatAction(actionId, label) {
       const tr = state.combat.turnResources;
       if (!canCombatCharacterAct()) return;
-      if (!tr || !tr.action) { showToast('Основное действие уже использовано', 'error'); return; }
-      tr.action = false;
+      if (!tr) { showToast('Нет активного боевого хода', 'error'); return; }
+      if (tr.action) tr.action = false;
+      else if ((Number(tr.actionSurgeActions)||0) > 0) tr.actionSurgeActions = Math.max(0,Number(tr.actionSurgeActions)-1);
+      else { showToast('Основное действие уже использовано', 'error'); return; }
       tr.lastAction = { id: actionId, label, round: state.combat.round };
       addCombatLog(`Действие: ${label}`);
       if (actionId === 'dodge') tr.dodging = true;
@@ -15154,13 +15616,8 @@ function computeDerived(char) {
       if (!r || r.current <= 0) return;
       if (!canCombatCharacterAct(c)) return;
       const actionType = r.actionType || 'none';
-      if (actionType === 'bonus' && !state.combat.turnResources.bonus) { showToast('Бонусное действие уже использовано', 'error'); return; }
-      if (actionType === 'action' && !state.combat.turnResources.action) { showToast('Основное действие уже использовано', 'error'); return; }
-      if (actionType === 'reaction' && !state.combat.turnResources.reaction) { showToast('Реакция уже использована', 'error'); return; }
+      if (['bonus','action','reaction'].includes(actionType) && !consumeCharacterTurnAction(c,actionType,r.name)) return;
       r.current -= 1;
-      if (actionType === 'bonus') state.combat.turnResources.bonus = false;
-      if (actionType === 'action') state.combat.turnResources.action = false;
-      if (actionType === 'reaction') state.combat.turnResources.reaction = false;
       addCombatLog(`Ресурс «${r.name}» использован`);
       render();
     }
@@ -15182,6 +15639,7 @@ function computeDerived(char) {
       // refreshes at the start of that character's turn, not every creature turn.
       if (cur && cur.characterId) {
         const turnChar = state.characters.find(x => x.id === cur.characterId);
+        if(turnChar) turnChar.reactionUsed=false;
         cb.turnResources = { action: true, bonus: true, reaction: true, move: turnChar ? computeDerived(turnChar).speed : 30, dodging: false, disengaging: false, helping: false, hiding: false, searching: false };
         state.activeCharacterId = cur.characterId;
         advanceCharCombatTurn(cur.characterId);
@@ -15531,7 +15989,7 @@ function computeDerived(char) {
       const hasAtk = atkBonus !== null && atkBonus !== undefined;
       const atkFormula = hasAtk ? `1d20${fmtMod(atkBonus)}` : null;
       const atkRoll = atkFormula ? rollFormula(atkFormula) : null;
-      const dmgRoll = !hasAtk && dmgFormula ? rollFormula(dmgFormula) : null;
+      const dmgRoll = dmgFormula ? rollFormula(dmgFormula) : null;
       const dmgTitle = `Урон: ${title}${dmgType ? ` (${dmgType})` : ''}`;
 
       openModal(`
@@ -15553,9 +16011,11 @@ function computeDerived(char) {
           ${dmgFormula ? `
             <div id="creatureDmgBox" class="${atkRoll ? '' : 'elevated border rounded-2xl p-4'}">
               ${atkRoll ? `
-                <button onclick="rollCreatureDamageInModal('${esc(dmgFormula)}', '${esc(dmgType)}')" class="w-full bg-red-600 text-white py-2.5 rounded-xl text-sm font-bold">
-                  💥 Нанести урон (${esc(dmgFormula)}${dmgType ? ` · ${esc(dmgType)}` : ''})
-                </button>
+                <div class="elevated border rounded-2xl p-4">
+                  <div class="text-xs text-muted uppercase font-bold mb-1">Бросок урона (${esc(dmgFormula)}${dmgType ? ` · ${esc(dmgType)}` : ''})</div>
+                  <div class="text-4xl font-black text-red-400">${dmgRoll ? dmgRoll.total : '—'}</div>
+                  <div class="text-xs text-muted mt-1">${esc(dmgRoll?.details || '')}</div>
+                </div>
               ` : `
                 <div class="text-xs text-muted uppercase font-bold mb-1">Бросок урона (${esc(dmgFormula)}${dmgType ? ` · ${esc(dmgType)}` : ''})</div>
                 <div id="creatureDmgAnimVal" class="text-5xl font-black text-red-400">0</div>
