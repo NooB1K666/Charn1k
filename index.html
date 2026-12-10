@@ -11,7 +11,7 @@
     // MyChar automatic deployment update check.
     // The version endpoint is requested without browser caching; character data is untouched.
     (() => {
-      const MYCHAR_BUILD_VERSION = '2026.12.10.18';
+      const MYCHAR_BUILD_VERSION = '2026.12.10.20';
       const VERSION_URL = new URL('./version.json', document.baseURI);
       let checking = false;
       async function checkMyCharVersion() {
@@ -113,7 +113,27 @@
     @media print {
       body { background: #ffffff !important; color: #000000 !important; }
       header, #toastContainer, #modalRoot, .no-print { display: none !important; }
-      #printBundleRoot { display: block !important; }
+      #printBundleRoot { display: block !important; padding: 0 !important; max-width: none !important; }
+      @page { size: A4 portrait; margin: 8mm; }
+      .mychar-pdf-page { width: 100%; min-height: 277mm; box-sizing: border-box; page-break-after: always; break-after: page; color: #111; font-family: Arial, sans-serif; font-size: 9pt; }
+      .mychar-pdf-page:last-child { page-break-after: auto; break-after: auto; }
+      .mychar-pdf-title { font-size: 16pt; font-weight: 900; line-height: 1.1; }
+      .mychar-pdf-section { border: 1px solid #c9c9c9; border-radius: 7px; overflow: hidden; margin-bottom: 7px; break-inside: avoid; }
+      .mychar-pdf-section-title { background: #171717; color: #fff; padding: 4px 8px; font-size: 8pt; font-weight: 900; letter-spacing: 1.1px; text-transform: uppercase; }
+      .mychar-pdf-section-body { padding: 7px 9px; }
+      .mychar-pdf-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+      .mychar-pdf-ability { border: 1px solid #aaa; border-radius: 6px; padding: 6px 3px; text-align: center; min-height: 48px; }
+      .mychar-pdf-ability b { display:block; font-size: 8pt; letter-spacing: .5px; }
+      .mychar-pdf-ability strong { display:block; font-size: 17pt; line-height: 1.1; }
+      .mychar-pdf-table { width:100%; border-collapse:collapse; font-size:8pt; }
+      .mychar-pdf-table th { background:#444; color:#fff; text-align:left; padding:4px 5px; }
+      .mychar-pdf-table td { border-bottom:1px solid #ddd; padding:3px 5px; vertical-align:top; }
+      .mychar-pdf-muted { color:#666; font-size:7.5pt; }
+      .mychar-pdf-feature { padding:6px 8px; border-bottom:1px solid #ddd; break-inside:avoid; }
+      .mychar-pdf-feature:last-child { border-bottom:0; }
+      .mychar-pdf-feature b { display:block; margin-bottom:2px; }
+      .mychar-pdf-lines { white-space:pre-wrap; line-height:1.45; }
+      .mychar-pdf-portrait { width:31mm; height:31mm; border:1px solid #bbb; border-radius:5px; object-fit:cover; }
       .print-break { page-break-inside: avoid; break-inside: avoid; }
       .print-1col { display: block !important; }
       .print-1col > div { page-break-after: always; break-after: page; }
@@ -254,7 +274,7 @@
 
     const CLASSES_DATA = [
       { id: 'barbarian', name: 'Варвар (Barbarian)', shortName: 'Варвар', source: 'PHB-2014', category: 'base', hitDie: 12, primaryAbilities: ['STR', 'CON', 'DEX'], savingThrows: ['STR', 'CON'], armorProf: ['Лёгкие', 'Средние', 'Щиты'], weaponProf: ['Простое', 'Воинское'], skillCount: 2, skillOptions: ['Animal Handling', 'Athletics', 'Intimidation', 'Nature', 'Perception', 'Survival'], subclassLevel: 3, spellcasting: null, startGold: '2d4 × 10 зм', multiclassReq: { STR: 13 }, asiLevels: [4, 8, 12, 16, 19], subclasses: ['Путь Берсерка (PHB)', 'Путь Тотемного Воина (PHB)', 'Путь Буревестника (XGE)', 'Путь Фанатика (XGE)', 'Путь Зверя (TCE)'], resources: [{ id: 'rage', name: 'Ярость', max: 2, resetOn: 'long', actionType: 'bonus' }], features: { 1: ['Ярость (+2 урон, сопротивление физ. урону)', 'Защита без доспехов (КД = 10 + ЛОВ + ТЕЛ)'], 2: ['Безрассудная атака', 'Ощущение опасности'], 3: ['Путь первобытности (подкласс)'], 5: ['Дополнительная атака', 'Быстрое передвижение (+10 фт)'] } },
-      { id: 'bard', name: 'Бард (Bard)', shortName: 'Бард', source: 'PHB-2014', category: 'base', hitDie: 8, primaryAbilities: ['CHA', 'DEX', 'CON'], savingThrows: ['DEX', 'CHA'], armorProf: ['Лёгкие'], weaponProf: ['Простое', 'Ручные арбалеты', 'Длинные мечи', 'Рапиры', 'Короткие мечи'], toolsProf: ['3 музыкальных инструмента (на выбор)'], skillCount: 3, skillOptions: SKILLS.map(s => s.id), subclassLevel: 3, spellcasting: { ability: 'CHA', progression: 'full', preparedType: 'known' }, startGold: '5d4 × 10 зм', multiclassReq: { CHA: 13 }, asiLevels: [4, 8, 12, 16, 19], subclasses: ['Коллегия Доблести (PHB)', 'Коллегия Знаний (PHB)', 'Коллегия Мечей (XGE)', 'Коллегия Красноречия (TCE)'], resources: [{ id: 'bardic-insp', name: 'Вдохновение барда (к6)', max: 3, resetOn: 'long', actionType: 'bonus' }], features: { 1: ['Использование заклинаний', 'Вдохновение барда (к6)'], 2: ['Мастер на все руки (+половина БМ)', 'Песнь отдыха (к6)'], 3: ['Коллегия бардов', 'Компетентность (2 навыка)'], 5: ['Источник вдохновения (кор. отдых)'] } },
+      { id: 'bard', name: 'Бард (Bard)', shortName: 'Бард', source: 'PHB-2014', category: 'base', hitDie: 8, primaryAbilities: ['CHA', 'DEX', 'CON'], savingThrows: ['DEX', 'CHA'], armorProf: ['Лёгкие'], weaponProf: ['Простое', 'Ручные арбалеты', 'Длинные мечи', 'Рапиры', 'Короткие мечи'], toolsProf: ['3 музыкальных инструмента (на выбор)'], skillCount: 3, skillOptions: SKILLS.map(s => s.id), subclassLevel: 3, spellcasting: { ability: 'CHA', progression: 'full', preparedType: 'known' }, startGold: '5d4 × 10 зм', multiclassReq: { CHA: 13 }, asiLevels: [4, 8, 12, 16, 19], subclasses: ['Коллегия Доблести (PHB)', 'Коллегия Знаний (PHB)', 'Коллегия Мечей (XGE)', 'Коллегия Красноречия (TCE)'], resources: [], features: { 1: ['Использование заклинаний', 'Вдохновение барда (к6)'], 2: ['Мастер на все руки (+половина БМ)', 'Песнь отдыха (к6)'], 3: ['Коллегия бардов', 'Компетентность (2 навыка)'], 5: ['Источник вдохновения (кор. отдых)'] } },
       { id: 'cleric', name: 'Жрец (Cleric)', shortName: 'Жрец', source: 'PHB-2014', category: 'base', hitDie: 8, primaryAbilities: ['WIS', 'CON', 'STR'], savingThrows: ['WIS', 'CHA'], armorProf: ['Лёгкие', 'Средние', 'Щиты'], weaponProf: ['Простое'], skillCount: 2, skillOptions: ['History', 'Insight', 'Medicine', 'Persuasion', 'Religion'], subclassLevel: 1, spellcasting: { ability: 'WIS', progression: 'full', preparedType: 'prepared' }, startGold: '5d4 × 10 зм', multiclassReq: { WIS: 13 }, asiLevels: [4, 8, 12, 16, 19], subclasses: ['Домен Жизни (PHB)', 'Домен Света (PHB)', 'Домен Бури (PHB)', 'Домен Войны (PHB)', 'Домен Мира (TCE)'], resources: [{ id: 'channel-div', name: 'Проведение энергии', max: 1, resetOn: 'short', actionType: 'action' }], features: { 1: ['Использование заклинаний', 'Божественный домен'], 2: ['Проведение энергии: Изгнание нежити'], 5: ['Разрушение нежити'] } },
       { id: 'druid', name: 'Друид (Druid)', shortName: 'Друид', source: 'PHB-2014', category: 'base', hitDie: 8, primaryAbilities: ['WIS', 'CON', 'DEX'], savingThrows: ['INT', 'WIS'], armorProf: ['Лёгкие', 'Средние (не металл)', 'Щиты (не металл)'], weaponProf: ['Дубинки', 'Кинжалы', 'Дротики', 'Метательные копья', 'Булавы', 'Боевые посохи', 'Скимитары', 'Серпы', 'Пращи', 'Копья'], toolsProf: ['Набор травника'], languagesProf: ['Друидический'], skillCount: 2, skillOptions: ['Arcana', 'Animal Handling', 'Insight', 'Medicine', 'Nature', 'Perception', 'Religion', 'Survival'], subclassLevel: 2, spellcasting: { ability: 'WIS', progression: 'full', preparedType: 'prepared' }, startGold: '2d4 × 10 зм', multiclassReq: { WIS: 13 }, asiLevels: [4, 8, 12, 16, 19], subclasses: ['Круг Земли (PHB)', 'Круг Луны (PHB)', 'Круг Звёзд (TCE)'], resources: [{ id: 'wild-shape', name: 'Дикий облик', max: 2, resetOn: 'short', actionType: 'action' }], features: { 1: ['Друидический язык', 'Использование заклинаний'], 2: ['Дикий облик', 'Круг друидов'] } },
       { id: 'fighter', name: 'Воин (Fighter)', shortName: 'Воин', source: 'PHB-2014', category: 'base', hitDie: 10, primaryAbilities: ['STR', 'CON', 'DEX'], savingThrows: ['STR', 'CON'], armorProf: ['Лёгкие', 'Средние', 'Тяжёлые', 'Щиты'], weaponProf: ['Простое', 'Воинское'], skillCount: 2, skillOptions: ['Acrobatics', 'Animal Handling', 'Athletics', 'History', 'Insight', 'Intimidation', 'Perception', 'Survival'], subclassLevel: 3, spellcasting: null, startGold: '5d4 × 10 зм', multiclassReq: { STR: 13, DEX: 13, anyOf: true }, asiLevels: [4, 6, 8, 12, 14, 16, 19], subclasses: ['Мастер Боевых Искусств (PHB)', 'Чемпион (PHB)', 'Мистический Рыцарь (PHB)', 'Рунный Рыцарь (TCE)'], resources: [{ id: 'second-wind', name: 'Второе дыхание', max: 1, resetOn: 'short', actionType: 'bonus' }, { id: 'action-surge', name: 'Всплеск действий', max: 1, resetOn: 'short', actionType: 'action' }], features: { 1: ['Боевой стиль', 'Второе дыхание (1к10 + уровень)'], 2: ['Всплеск действий (1/короткий отдых)'], 3: ['Воинский архетип'], 5: ['Дополнительная атака'] } },
@@ -8082,6 +8102,20 @@
       }
     }
 
+    const BARD_INSTRUMENT_SPELLS = {
+      'Арфа Анструт':['control weather','cure wounds','wall of thorns'],
+      'Лютня Досс':['animal friendship','protection from energy','protection from poison'],
+      'Мандолина Канаит':['protection from energy','cure wounds','dispel magic'],
+      'Лира Кли':['stone shape','wall of fire','wind wall'],
+      'Арфа Оллава':['control weather','confusion','fire storm'],
+      'Бандура Фоклучан':['shillelagh','faerie fire','entangle','speak with animals'],
+      'Цитра Мак-Фуирми':['barkskin','cure wounds','fog cloud']
+    };
+    function setBardInstrumentVariant(itemId, variant) {
+      const c=getActiveChar(); const it=(c?.inventory||[]).find(x=>String(x.id)===String(itemId));
+      if(!it) return; it.bardInstrumentType=variant; render();
+    }
+
     function getItemGrantedSpellIds(item) {
       const ids = new Set();
       const catalogItem = item?.itemId && typeof getAllItems === 'function' ? getAllItems().find(x => String(x.id) === String(item.itemId)) : null;
@@ -8101,12 +8135,21 @@
       // resolve named spells when the text explicitly grants the ability to cast them.
       const text = [sourceItem.desc, sourceItem.richDesc, sourceItem.description, sourceItem.rulesText].flat()
         .filter(Boolean).join(' ').toLowerCase();
-      const grantsCasting = /можете\s+(?:сотворить|наложить|накладывать)|может\s+(?:сотворить|наложить|накладывать)|позволяет\s+(?:сотворить|накладывать)|вы\s+можете\s+использовать.*заклинан|cast\s+(?:the\s+)?spell|you\s+can\s+cast|can\s+cast\s+the\s+spell/i.test(text);
-      if (grantsCasting) {
-        (typeof getAllSpells === 'function' ? getAllSpells() : []).forEach(sp => {
-          const names = [sp.name, sp.nameEn, sp.englishName, sp.id].filter(Boolean);
-          if (names.some(name => text.includes(String(name).toLowerCase()))) ids.add(String(sp.id));
-        });
+      const grantsCasting = /можете[\s\S]{0,90}?(?:сотворить|наложить|накладывать)|может[\s\S]{0,90}?(?:сотворить|наложить|накладывать)|позволяет[\s\S]{0,60}?(?:сотворить|накладывать)|вы\s+можете\s+использовать[\s\S]{0,80}?заклинан|cast\s+(?:the\s+)?spell|you\s+can\s+cast|can\s+cast\s+the\s+spell/i.test(text);
+      const isBardInstrument = /инструмент\s+бардов/i.test(String(sourceItem.name || item?.name || ''));
+      if (grantsCasting || isBardInstrument) {
+        const spells = typeof getAllSpells === 'function' ? getAllSpells() : [];
+        if (isBardInstrument) {
+          const common = ['protection from evil and good','levitate','invisibility','fly'];
+          const chosen = BARD_INSTRUMENT_SPELLS[sourceItem.bardInstrumentType || item?.bardInstrumentType] || [];
+          const allowed = new Set([...common, ...chosen].map(x=>x.toLowerCase()));
+          spells.forEach(sp => { const names=[sp.name,sp.nameEn,sp.englishName,sp.id].filter(Boolean).map(x=>String(x).toLowerCase()); if(names.some(n=>allowed.has(n))) ids.add(String(sp.id)); });
+        } else {
+          spells.forEach(sp => {
+            const names = [sp.name, sp.nameEn, sp.englishName, sp.id].filter(Boolean);
+            if (names.some(name => text.includes(String(name).toLowerCase()))) ids.add(String(sp.id));
+          });
+        }
       }
       return [...ids];
     }
@@ -8123,7 +8166,7 @@
         if (item.attunement && !isItemAttunementActive(char, item)) return;
         const source = String(item.spellSource || item.configuredSpellSource || '').toLowerCase();
         const configured = getItemGrantedSpellIds(item);
-        if (configured.length && (source.includes('innate') || source.includes('item') || item.spellcastingItem || item.configuredSpells || item.innateSpells || item.grantedSpells || item.spells || item.richDesc || item.desc)) configured.forEach(add);
+        if (configured.length) configured.forEach(add);
       });
       return ids;
     }
@@ -9483,14 +9526,78 @@ function computeDerived(char) {
     function openCharacterSheet(id) { state.activeCharacterId = id; state.activeRoute = 'sheet'; render(); }
     function startNewCharacter() { state.builder = JSON.parse(JSON.stringify(DEFAULT_STATE.builder)); state.activeRoute = 'builder'; state.activeSheetTab = 'stats'; render(); }
     function cloneCharacter(id) { const orig = state.characters.find(c => c.id === id); if (!orig) return; const copy = JSON.parse(JSON.stringify(orig)); copy.id = 'char-' + Date.now(); copy.name = orig.name + ' (копия)'; state.characters.unshift(copy); showToast('Персонаж клонирован', 'success'); render(); }
-    function exportCharacterJson(id) { const c = state.characters.find(x => x.id === id); if (c) downloadJson(`${c.name.replace(/\s+/g, '_')}.json`, c); }
+    const LSS_SKILL_KEYS = { 'Акробатика':'acrobatics','Анализ':'investigation','Атлетика':'athletics','Внимательность':'perception','Выживание':'survival','Выступление':'performance','Запугивание':'intimidation','История':'history','Ловкость рук':'sleight of hand','Магия':'arcana','Медицина':'medicine','Обман':'deception','Природа':'nature','Проницательность':'insight','Религия':'religion','Скрытность':'stealth','Убеждение':'persuasion','Уход за животными':'animal handling' };
+    const LSS_SKILL_STATS = { acrobatics:'dex','animal handling':'wis',arcana:'int',athletics:'str',deception:'cha',history:'int',insight:'wis',intimidation:'cha',investigation:'int',medicine:'wis',nature:'int',perception:'wis',performance:'cha',persuasion:'cha',religion:'int','sleight of hand':'dex',stealth:'dex',survival:'wis' };
+    const lssWrap = (name, value, extra={}) => ({ name, value, ...extra });
+    const lssDoc = (value) => ({ value:{ data:{ type:'doc', content:String(value||'').split(/\n+/).filter(Boolean).map(line=>({type:'paragraph',content:[{type:'text',text:line}]})) } } });
+    function getLssText(char, key) { const block=char?.text?.[key]?.value?.data; if(!block) return ''; const walk=n=>{ if(!n)return ''; if(n.type==='text')return n.text||''; return (n.content||[]).map(walk).join(n.type==='paragraph'?'':''); }; return (block.content||[]).map(walk).join('\n').trim(); }
+    function buildLongStoryShortDocument(c) {
+      const d=computeDerived(c), race=getRace(c), cls=getPrimaryClass(c), bg=getBackground(c);
+      const primary=(c.classes||[])[0]||{}, allClasses=(c.classes||[]).map(x=>CLASSES_DATA.find(z=>z.id===x.classId)).filter(Boolean);
+      const sub=primary.subclass||c.plannedSubclass||''; const classDisplay=(c.classes||[]).map(x=>`${CLASSES_DATA.find(z=>z.id===x.classId)?.name||x.classId} ${Number(x.level)||1}`).join(' / ')||cls.name;
+      const spellsAll=getAllSpells();
+      const spellSlug=id=>{const sp=spellsAll.find(x=>x.id===id||x.slug===id||x.name===id);return sp?.slug||sp?.id||id;};
+      const prepared=[...new Set([...(c.spellsKnown||[]),...(c.spellsPrepared||[])])].map(spellSlug);
+      const book=primary.classId==='wizard'?(c.spellsKnown||[]).map(spellSlug):[];
+      const slots={}; Object.entries(c.spellSlots||{}).forEach(([lv,x])=>{if(Number(lv)>0&&(Number(x.total)||0)>0)slots[`slots-${lv}`]={value:Number(x.total)||0,filled:Number(x.used)||0};});
+      const pact={}; if(c.pactSlots){const wl=(c.classes||[]).find(x=>x.classId==='warlock')?.level||0; const level=Number(c.pactSlots.level)||Number(c.pactSlots.slotLevel)|| (wl>=9?5:wl>=7?4:wl>=5?3:wl>=3?2:1); const total=Number(c.pactSlots.total)|| (wl>=17?4:wl>=11?3:wl>=2?2:1); if(total>0)pact[`slots-${level}`]={value:total,filled:Number(c.pactSlots.used)||0};}
+      const stats={}; ['STR','DEX','CON','INT','WIS','CHA'].forEach(k=>stats[k.toLowerCase()]={name:k.toLowerCase(),score:Number(c.abilities?.[k])||10});
+      const saves={}; ['str','dex','con','int','wis','cha'].forEach(k=>saves[k]={name:k,isProf:(c.proficiencies?.savingThrows||[]).some(x=>String(x).toLowerCase()===k)});
+      const skills={}; Object.entries(LSS_SKILL_STATS).forEach(([k,stat])=>{const ru=Object.keys(LSS_SKILL_KEYS).find(x=>LSS_SKILL_KEYS[x]===k); const skillDef=SKILLS.find(x=>x.id.toLowerCase()===k||x.name.toLowerCase()===ru?.toLowerCase()); const aliases=[k,ru?.toLowerCase(),skillDef?.id?.toLowerCase(),skillDef?.name?.toLowerCase()]; const prof=(c.proficiencies?.skills||[]).some(x=>aliases.includes(String(x).toLowerCase())); const exp=(c.proficiencies?.expertise||[]).some(x=>aliases.includes(String(x).toLowerCase())); skills[k]={name:k,baseStat:stat,isProf:exp?2:prof};});
+      const resources={}; const resourceRows=[...(c.classResources||[]),...(c.racialResources||[]),...(c.customResources||[])];
+      const resourceNodes=[]; const seenResourceIds=new Set(); resourceRows.forEach((r,i)=>{if(!r?.id||seenResourceIds.has(String(r.id)))return; const id=String(r.id); seenResourceIds.add(id); const reset=String(r.resetOn||'long').toLowerCase(); resources[id]={id,name:r.name||id,current:Number(r.current)||0,max:Number(r.max)||0,location:'traits',isShortRest:reset==='short'||reset==='both',isLongRest:reset==='long'||reset==='both'}; resourceNodes.push({type:'paragraph',content:[{type:'resource',attrs:{id,textName:'traits'}}]});});
+      const raceTraits=[...(race.traits||[]),c.subraceDesc||''].filter(Boolean).join('\n');
+      const classFeatureLines=(c.selectedFeatures?Object.entries(c.selectedFeatures).map(([k,v])=>`${k}: ${v}`):[]).concat((c.feats||[]).map(x=>`Черта: ${x}`));
+      const traitText=[raceTraits,c.lssInfo?.traits,...classFeatureLines,...(c.customBonuses||[]).map(x=>`${x.name||'Особенность'}: ${x.desc||''}`)].filter(Boolean).join('\n');
+      const inv=(c.inventory||[]).map(i=>`${i.name||i.itemName||'Предмет'}${(Number(i.quantity)||1)>1?` ×${i.quantity}`:''}${i.equipped?' (надето)':''}${(c.attunedItems||[]).includes(i.id)?' (настроено)':''}`).join('\n');
+      const notes=(c.notesSections||[]).map(n=>`${n.title||'Заметка'}: ${n.content||''}`).join('\n');
+      const weaponSource=[...(c.weapons||[])]; (c.inventory||[]).filter(i=>{const cat=getAllItems().find(x=>x.id===i.itemId);return (i.itemCategory||cat?.itemCategory)==='weapon'&&!weaponSource.some(w=>String(w.name||'').toLowerCase()===String(i.name||'').toLowerCase());}).forEach(i=>weaponSource.push(i)); const weaponRows=weaponSource.map((w,i)=>({id:String(w.id||`weapon-${i+1}`),name:{value:w.name||'Оружие'},dmg:{value:w.dmg||w.damage||w.damageFormula||'1к4'},ability:String(w.ability||'str').toLowerCase(),isProf:w.isProf!==false,dmgType:{value:w.dmgType||''},notes:{value:w.notes||''},notesVisibility:Boolean(w.notes)}));
+      const coin=c.currency||{};
+      const data={jsonType:'character',template:'default',name:{value:c.name||'Без имени'},info:{charClass:lssWrap('charClass',classDisplay||'Класс',{id:primary.classId||cls.id}),charSubclass:lssWrap('charSubclass',sub||'—'),level:lssWrap('level',getTotalLevel(c)),background:lssWrap('background',bg?.name||c.customBackground?.name||'Без предыстории',{...(c.backgroundId&&c.backgroundId!=='custom'?{id:c.backgroundId}:{})}),playerName:lssWrap('playerName',c.playerName||c.lssInfo?.playerName||''),race:lssWrap('race',race.name||'Раса',{id:c.raceId||race.id}),...(c.subraceName?{subrace:{value:c.subraceName}}:{}),alignment:lssWrap('alignment',c.alignment||'Без мировоззрения'),experience:lssWrap('experience',Number(c.xp)||0),size:{value:(race.size||'Средний').toLowerCase().includes('мал')?'small':'medium'}},subInfo:{age:lssWrap('age',c.age||c.lssInfo?.age||''),height:lssWrap('height',c.height||c.lssInfo?.height||''),weight:lssWrap('weight',c.weight||c.lssInfo?.weight||''),eyes:lssWrap('eyes',c.eyes||c.lssInfo?.eyes||''),skin:lssWrap('skin',c.skin||c.lssInfo?.skin||''),hair:lssWrap('hair',c.hair||c.lssInfo?.hair||'')},spellsInfo:{base:lssWrap('base','',{code:(d.spellAbility||'INT').toLowerCase()}),save:lssWrap('save',String(d.spellDc||'')),mod:lssWrap('mod',String(d.spellAttack||'')),available:{classes:[...new Set((c.classes||[]).filter(x=>CLASSES_DATA.find(z=>z.id===x.classId)?.spellcasting).map(x=>x.classId))],...(c.lssSpellInfo?.available?.spells?{spells:c.lssSpellInfo.available.spells}:{})},...(c.lssSpellInfo?.charges?{charges:c.lssSpellInfo.charges}:{}),...(c.lssSpellInfo?.abilities?{abilities:c.lssSpellInfo.abilities}:{})},spells:slots,spellsPact:pact,bonuses:c.lssBonuses||[],effects:c.lssEffects||[],proficiency:d.pb,stats,saves,skills,vitality:{'hp-current':{value:Number(c.hp?.current)||0},'hp-temp':{value:Number(c.hp?.temp)||0},'hp-max':{value:d.effectiveMaxHp||Number(c.hp?.max)||1},'hp-max-bonus':{value:0},'hit-die':{value:`d${CLASSES_DATA.find(x=>x.id===primary.classId)?.hitDie||8}`},'hp-dice-current':{value:Math.max(0,getTotalLevel(c)-(c.classes||[]).reduce((n,x)=>n+(Number(x.hitDiceUsed)||0),0))},'hp-dice-multi':(c.classes||[]).reduce((acc,x)=>{const die=`d${CLASSES_DATA.find(z=>z.id===x.classId)?.hitDie||8}`;acc[die]=acc[die]||{max:0,current:0};acc[die].max+=Number(x.level)||0;acc[die].current+=Math.max(0,(Number(x.level)||0)-(Number(x.hitDiceUsed)||0));return acc;},{}),darkvision:{value:Number(race.darkvision)||0},speed:{value:String(d.speed||race.speed||30)},ac:{value:String(d.ac)},shield:{value:Boolean((c.inventory||[]).some(i=>i.equipped&&i.armorType==='shield')),mod:'2'},initiative:{value:null},isDying:Number(c.hp?.current)===0,deathFails:Number(c.deathSaves?.failures)||0,deathSuccesses:Number(c.deathSaves?.successes)||0},attunementsList:(c.inventory||[]).filter(i=>i.attunement|| (c.attunedItems||[]).includes(i.id)).map((i,n)=>({id:String(i.id||`attune-${n}`),checked:(c.attunedItems||[]).includes(i.id),value:i.name||'Предмет'})),weaponsList:weaponRows,text:{traits:{value:{data:{type:'doc',content:[...(traitText?traitText.split(/\n+/).filter(Boolean).map(line=>({type:'paragraph',content:[{type:'text',text:line}]})):[]),...resourceNodes]}}},equipment:lssDoc(inv),background:lssDoc(bg?.feature||c.customBackground?.feature||c.lssInfo?.background||''),personality:lssDoc(c.personality||c.lssInfo?.personality||''),ideals:lssDoc(c.ideals||c.lssInfo?.ideals||''),bonds:lssDoc(c.bonds||c.lssInfo?.bonds||''),flaws:lssDoc(c.flaws||c.lssInfo?.flaws||''),features:lssDoc(notes)},coins:{gp:{value:Number(coin.gp)||0},sp:{value:Number(coin.sp)||0},cp:{value:Number(coin.cp)||0},ep:{value:Number(coin.ep)||0},pp:{value:Number(coin.pp)||0}},resources,conditions:(c.conditions||[]).map(x=>String(x).toLowerCase().replace(/\s+/g,'-')),exhaustion:Number(c.exhaustion)||0,inspiration:Boolean(c.inspiration),avatar:c.avatarUrl?{jpeg:c.avatarUrl}:null,prof:{'armor-light':{value:(c.proficiencies?.armor||[]).some(x=>/лёгк|легк/i.test(x))},'armor-medium':{value:(c.proficiencies?.armor||[]).some(x=>/средн/i.test(x))},'armor-heavy':{value:(c.proficiencies?.armor||[]).some(x=>/тяж/i.test(x))},'armor-label':{value:(c.proficiencies?.armor||[]).some(x=>/щит/i.test(x))},'weapon-simple':{value:(c.proficiencies?.weapons||[]).some(x=>/прост/i.test(x))},'weapon-martial':{value:(c.proficiencies?.weapons||[]).some(x=>/воинск|марц/i.test(x))}}};
+      return {jsonType:'character',version:'2',edition:'2014',sheetEdition:'2014',spells:{mode:'cards',prepared,book,granted:[],slotless:[]},disabledBlocks:{'info-left':[],'info-right':[],'subinfo-left':[],'subinfo-right':[],'notes-left':[],'notes-right':[]},data:JSON.stringify(data)};
+    }
+    function exportCharacterJson(id) { const c=state.characters.find(x=>x.id===id); if(c) downloadJson(`${String(c.name||'character').replace(/\s+/g,'_')}.lss.json`,buildLongStoryShortDocument(c)); }
+    function lssPlainText(block) { const root=block?.value?.data||block?.data||null; if(!root)return ''; const walk=n=>n?.type==='text'?(n.text||''):(n?.content||[]).map(walk).join(''); return (root.content||[]).map(walk).join('\n').trim(); }
+    function importLongStoryShort(parsed) {
+      const data=typeof parsed.data==='string'?JSON.parse(parsed.data):parsed.data;
+      if(!data||!data.info||!data.stats||!data.vitality)throw new Error('Файл LSS не содержит обязательные поля персонажа');
+      const val=(o,k,def='')=>o?.[k]?.value??def;
+      const parseClassId=name=>CLASS_NAME_TO_ID[String(name||'').trim()]||({'Bard':'bard','Barbarian':'barbarian','Fighter':'fighter','Wizard':'wizard','Druid':'druid','Cleric':'cleric','Artificer':'artificer','Warlock':'warlock','Monk':'monk','Paladin':'paladin','Rogue':'rogue','Ranger':'ranger','Sorcerer':'sorcerer'}[String(name||'').trim()])||CLASSES_DATA.find(x=>x.name.toLowerCase()===String(name||'').trim().toLowerCase()||x.shortName.toLowerCase()===String(name||'').trim().toLowerCase())?.id;
+      const classId=data.info.charClass?.id||CLASS_NAME_TO_ID[data.info.charClass?.value]||parseClassId(String(data.info.charClass?.value||'').split('/')[0].replace(/\s+\d+$/,''))||'fighter';
+      const classLevel=Math.max(1,Number(data.info.level?.value)||1);
+      const parsedClasses=String(data.info.charClass?.value||'').split('/').map(part=>{const m=part.trim().match(/^(.*?)\s+(\d+)$/);return m?{classId:parseClassId(m[1]),level:Number(m[2])}:null;}).filter(x=>x?.classId&&x.level>0);
+      const importedClasses=parsedClasses.length?parsedClasses:[{classId,level:classLevel}];
+      const cls=CLASSES_DATA.find(x=>x.id===classId);
+      const raceId=data.info.race?.id||RACES_DATA.find(x=>x.name.toLowerCase()===String(data.info.race?.value||'').toLowerCase())?.id||RACES_DATA[0]?.id;
+      const skillNames=Object.entries(data.skills||{}).filter(([k,v])=>v.isProf===true||Number(v.isProf)>0).map(([k])=>SKILLS.find(sk=>LSS_SKILL_KEYS[sk.name]===k)?.id||k);
+      const saveNames=Object.entries(data.saves||{}).filter(([k,v])=>v.isProf===true||Number(v.isProf)>0).map(([k])=>k.toUpperCase());
+      const spellsOuter=parsed.spells||{}; const spellRefs=[...(spellsOuter.prepared||[]),...(spellsOuter.book||[])];
+      const allSpells=getAllSpells(); const spellIds=[...new Set(spellRefs.map(ref=>{const x=allSpells.find(s=>s.id===ref||s.slug===ref);return x?.id||ref;}))];
+      const spellSlots={}; Object.entries(data.spells||{}).forEach(([k,v])=>{const m=k.match(/^slots-(\d)$/);if(m&&Number(v.value)>0)spellSlots[Number(m[1])]={total:Number(v.value),used:Number(v.filled)||0};});
+      const pactSlot=Object.entries(data.spellsPact||{}).find(([k,v])=>/^slots-\d$/.test(k)&&Number(v.value)>0);
+      const inventoryText=lssPlainText(data.text?.equipment); const inventory=inventoryText.split(/\n+/).map((line,i)=>line.trim()).filter(Boolean).map((line,i)=>({id:`lss-item-${Date.now()}-${i}`,name:line.replace(/\s*[×x]\s*\d+$/,'').replace(/\s*\((?:надето|настроено)\)/gi,''),quantity:Number(line.match(/[×x]\s*(\d+)$/)?.[1])||1,weight:0,equipped:/\(надето\)/i.test(line),slotLoc:/\(надето\)/i.test(line)?'body':'bag'})); const attunedNames=(data.attunementsList||[]).filter(x=>x.checked).map(x=>String(x.value||'').toLowerCase()); inventory.forEach(i=>{if(attunedNames.includes(i.name.toLowerCase()))i.attunement=true;});
+      const currency={}; ['cp','sp','ep','gp','pp'].forEach(k=>currency[k]=Number(val(data.coins,k,0))||0);
+      const char={id:'char-'+Date.now(),name:val(data,'name','Персонаж'),ruleset:parsed.edition||'2014',creationMode:'rules',isArchived:false,raceId,subraceName:data.info.subrace?.value||'',alignment:val(data.info,'alignment',''),backgroundId:data.info.background?.id||BACKGROUNDS_DATA.find(x=>x.name.toLowerCase()===String(data.info.background?.value||'').toLowerCase())?.id||'',classes:importedClasses.map((x,i)=>{const die=`d${CLASSES_DATA.find(z=>z.id===x.classId)?.hitDie||8}`;const pool=data.vitality?.['hp-dice-multi']?.[die];return {classId:x.classId,level:x.level,subclass:i===0?(data.info.charSubclass?.value||''):'',hitDiceUsed:pool?Math.max(0,x.level-(Number(pool.current)||0)):0};}),abilities:{},hp:{current:Number(val(data.vitality,'hp-current',1)),max:Number(val(data.vitality,'hp-max',1))+Number(val(data.vitality,'hp-max-bonus',0)),temp:Number(val(data.vitality,'hp-temp',0))},xp:Number(val(data.info,'experience',0))||0,inspiration:Boolean(data.inspiration),proficiencies:{savingThrows:saveNames,skills:skillNames,armor:Object.entries(data.prof||{}).filter(([k,v])=>v?.value&&k.startsWith('armor-')).map(([k])=>({'armor-light':'Лёгкие доспехи','armor-medium':'Средние доспехи','armor-heavy':'Тяжёлые доспехи','armor-label':'Щиты'}[k]||k)),weapons:Object.entries(data.prof||{}).filter(([k,v])=>v?.value&&k.startsWith('weapon-')).map(([k])=>({'weapon-simple':'Простое оружие','weapon-martial':'Воинское оружие','weapon-other':'Другое оружие'}[k]||k)),expertise:Object.entries(data.skills||{}).filter(([k,v])=>Number(v.isProf)===2).map(([k])=>SKILLS.find(sk=>LSS_SKILL_KEYS[sk.name]===k)?.id||k),tools:[],languages:[]},feats:[],selectedFeatures:{},customBonuses:(data.bonuses||[]).map((b,i)=>({id:b.id||`lss-bonus-${i}`,name:b.label||b.source?.label||'Бонус LSS',source:b.source?.label||b.source?.kind||'Long Story Short',desc:`${b.target||''} ${b.mode||''} ${b.value??b.expr??''}`.trim()})),lssBonuses:data.bonuses||[],lssEffects:data.effects||[],lssSpellInfo:data.spellsInfo||{},currency,inventory,weapons:(data.weaponsList||[]).map(w=>({id:w.id,name:w.name?.value||'Оружие',dmg:w.dmg?.value||'1d4',ability:w.ability||'str',isProf:w.isProf!==false,dmgType:w.dmgType?.value||'',notes:w.notes?.value||'',slotLoc:'hands'})),classResources:Object.values(data.resources||{}).filter(r=>!['dragon-breath','aasimar-healing-hands','aasimar-transformation'].includes(r.id)).map(r=>({id:r.id,name:r.name,current:Number(r.current)||0,max:Number(r.max)||0,resetOn:r.isShortRest&&r.isLongRest?'both':r.isShortRest?'short':'long'})),racialResources:Object.values(data.resources||{}).filter(r=>['dragon-breath','aasimar-healing-hands','aasimar-transformation'].includes(r.id)).map(r=>({id:r.id,name:r.name,current:Number(r.current)||0,max:Number(r.max)||0,resetOn:r.isShortRest&&r.isLongRest?'both':r.isShortRest?'short':'long'})),spellsKnown:spellIds,spellsPrepared:spellIds,spellsFavorite:[],spellSlots,pactSlots:pactSlot?{level:Number(pactSlot[0].split('-')[1]),total:Number(pactSlot[1].value),used:Number(pactSlot[1].filled)||0}:null,attunedItems:inventory.filter(i=>i.attunement).map(i=>i.id),summonedCreatures:[],mounts:[],conditions:data.conditions||[],customConditions:[],exhaustion:Number(data.exhaustion)||0,deathSaves:{successes:Number(data.vitality['deathSuccesses'])||0,failures:Number(data.vitality['deathFails'])||0},stabilized:false,arcaneRecoveryUsed:false,notesSections:[{id:'lss-notes',title:'Импортированные заметки',category:'Заметки',content:lssPlainText(data.text?.features)}],lssSource:parsed,avatarUrl:data.avatar?.jpeg||data.avatar?.webp||null};
+      ['STR','DEX','CON','INT','WIS','CHA'].forEach(k=>char.abilities[k]=Number(data.stats?.[k.toLowerCase()]?.score)||10);
+      const primaryName=String(data.info.charClass?.value||''); char.classes[0].classId=classId; char.lssInfo={playerName:val(data.info,'playerName',''),age:val(data.subInfo,'age',''),height:val(data.subInfo,'height',''),weight:val(data.subInfo,'weight',''),eyes:val(data.subInfo,'eyes',''),skin:val(data.subInfo,'skin',''),hair:val(data.subInfo,'hair',''),personality:lssPlainText(data.text?.personality),ideals:lssPlainText(data.text?.ideals),bonds:lssPlainText(data.text?.bonds),flaws:lssPlainText(data.text?.flaws),background:lssPlainText(data.text?.background),traits:lssPlainText(data.text?.traits)};
+      if(pactSlot&&char.pactSlots)char.pactSlots.level=Number(pactSlot[0].split('-')[1]);
+      char.hp.max=Math.max(1,char.hp.max); char.hp.current=Math.min(char.hp.current,char.hp.max);
+      return char;
+    }
     function toggleArchiveCharacter(id) { const c = state.characters.find(x => x.id === id); if (c) { c.isArchived = !c.isArchived; render(); } }
     function confirmDeleteCharacter(id) { const c = state.characters.find(x => x.id === id); if (!c) return; openModal(`<div class="p-5 space-y-4"><h3 class="font-bold text-lg">Удалить персонажа?</h3><p class="text-sm text-muted">Персонаж <strong>${esc(c.name)}</strong> будет удалён.</p><div class="flex justify-end gap-2"><button onclick="closeModal()" class="elevated border px-4 py-2 rounded-xl text-sm">Отмена</button><button onclick="deleteCharacter('${esc(id)}')" class="bg-red-600 text-white px-4 py-2 rounded-xl text-sm font-semibold">Удалить</button></div></div>`); }
     function deleteCharacter(id) { state.characters = state.characters.filter(c => c.id !== id); if (state.activeCharacterId === id) state.activeCharacterId = state.characters[0]?.id || null; closeModal(); render(); }
     function importCharacterJson(event) {
-      const file = event.target.files?.[0]; if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => { try { const parsed = JSON.parse(reader.result); if (!parsed.name || !parsed.abilities) throw new Error('Invalid'); parsed.id = 'char-' + Date.now(); state.characters.unshift(parsed); state.activeCharacterId = parsed.id; showToast(`Импортирован: ${parsed.name}`, 'success'); render(); } catch (err) { showToast('Ошибка импорта JSON', 'error'); } };
+      const file=event.target.files?.[0]; if(!file)return;
+      const reader=new FileReader();
+      reader.onload=()=>{try{const parsed=JSON.parse(reader.result);let character;
+        if(parsed?.jsonType==='character'&&parsed.data)character=importLongStoryShort(parsed);
+        else if(parsed?.name&&parsed?.abilities){character=parsed;character.id='char-'+Date.now();}
+        else if(parsed?.characters&&Array.isArray(parsed.characters)){const imported=parsed.characters.filter(x=>x?.name&&x?.abilities).map(x=>({...x,id:'char-'+Date.now()+'-'+Math.random().toString(36).slice(2,7)}));if(!imported.length)throw new Error('No characters');state.characters.unshift(...imported);character=imported[0];}
+        else throw new Error('Unsupported JSON format');
+        if(!character.classes?.length)character.classes=[{classId:'fighter',level:1,subclass:'',hitDiceUsed:0}];
+        state.characters.unshift(character);state.activeCharacterId=character.id;showToast(`Импортирован: ${character.name}`, 'success');render();
+      }catch(err){console.error('JSON import failed',err);showToast(`Ошибка импорта: ${err.message||'неподдерживаемый формат'}`,'error');}finally{event.target.value='';}};
       reader.readAsText(file);
     }
     function openPregensModal() {
@@ -10423,7 +10530,7 @@ function computeDerived(char) {
                       <div class="text-[10px] font-bold uppercase text-muted">Системные действия</div>
                       <div class="flex gap-1.5">
                         <button onclick="state.sheetHeaderMenuOpen=false;cloneCharacter('${char.id}')" class="flex-1 px-2.5 py-1.5 rounded-lg elevated border font-semibold">Клонировать</button>
-                        <button onclick="state.sheetHeaderMenuOpen=false;exportCharacterJson('${char.id}')" class="flex-1 px-2.5 py-1.5 rounded-lg elevated border font-semibold">Экспорт JSON</button>
+                        <button onclick="state.sheetHeaderMenuOpen=false;exportCharacterJson('${char.id}')" class="flex-1 px-2.5 py-1.5 rounded-lg elevated border font-semibold">Экспорт JSON · LSS</button>
                       </div>
                     </div>
                   </div>
@@ -10476,7 +10583,7 @@ function computeDerived(char) {
           <div class="max-w-7xl mx-auto flex items-center justify-between gap-2 overflow-x-auto">
             <div class="flex items-center gap-2">
               <button onclick="saveState();showToast('Сохранено', 'success')" class="elevated border px-3 py-1.5 rounded-xl text-xs font-medium flex items-center gap-1.5"><i data-lucide="save" class="w-3.5 h-3.5"></i> Сохранить</button>
-              <button onclick="exportCharacterJson('${esc(char.id)}')" class="elevated border px-3 py-1.5 rounded-xl text-xs font-medium flex items-center gap-1.5"><i data-lucide="download" class="w-3.5 h-3.5"></i> Экспорт JSON</button>
+              <button onclick="exportCharacterJson('${esc(char.id)}')" class="elevated border px-3 py-1.5 rounded-xl text-xs font-medium flex items-center gap-1.5"><i data-lucide="download" class="w-3.5 h-3.5"></i> Экспорт JSON · LSS</button>
               <button onclick="openPrintBundleModal()" class="elevated border px-3 py-1.5 rounded-xl text-xs font-medium flex items-center gap-1.5"><i data-lucide="printer" class="w-3.5 h-3.5 text-amber-400"></i> Скачать PDF</button>
             </div>
             <div class="flex items-center gap-2">
@@ -10627,7 +10734,7 @@ function computeDerived(char) {
       }
       const bardLevel = getClassLevelForMechanics(char, 'bard');
       if (bardLevel) {
-        const cha = Math.max(1, computeDerived(char).mods.CHA || 0);
+        const cha = Math.max(1, getMod(Number(char.abilities?.CHA) || 10));
         const die = bardLevel >= 15 ? 12 : bardLevel >= 10 ? 10 : bardLevel >= 5 ? 8 : 6;
         let r = char.classResources.find(x => x.id === 'bardic-insp');
         if (!r) { r = { id:'bardic-insp', name:`Вдохновение барда (к${die})`, current:cha, max:cha, resetOn:bardLevel>=5?'short':'long', actionType:'bonus' }; char.classResources.push(r); }
@@ -11397,8 +11504,69 @@ function computeDerived(char) {
       return `<div class="surface border rounded-xl p-3 space-y-2"><div class="flex items-center justify-between"><b>Чародей · ${lvl} уровень</b><strong>${r.current}/${r.max} очков</strong></div>${lvl<2?'<p class="text-xs text-muted">Источник магии и очки чародейства появятся на 2-м уровне.</p>':`<p class="text-xs text-muted">Очки чародейства восстанавливаются после продолжительного отдыха. Преобразование ячеек и создание ячеек выполняются бонусным действием.</p><button onclick="openSorceryPointMenu()" class="accent-bg w-full py-2 rounded-lg text-xs font-bold" ${r.current<1&&!(Object.values(char.spellSlots||{}).some(x=>x.total>x.used))?'disabled':''}>Источник магии · преобразовать ячейку / создать ячейку</button>`}${lvl>=20?`<p class="text-[10px] text-muted">Чародейское восстановление: после каждого короткого отдыха восстановите до 4 потраченных очков чародейства.</p>`:''}</div>`;
     }
 
+    function syncRacialResources(char) {
+      char.racialResources=char.racialResources||[];
+      const race=getRace(char); const id=String(race?.id||'');
+      const sync=(key,name,max,resetOn)=>{let r=char.racialResources.find(x=>x.id===key);if(!r){r={id:key,name,current:max,max,resetOn};char.racialResources.push(r);}else{const old=Number(r.max)||0;r.name=name;r.max=max;r.resetOn=resetOn;r.current=Math.max(0,Math.min(max,(Number(r.current)||0)+Math.max(0,max-old)));}};
+      if(id==='dragonborn') sync('dragon-breath','Оружие дыхания',1,'short');
+      if(id==='aasimar') { sync('aasimar-healing-hands','Исцеляющие руки',1,'long'); if(getTotalLevel(char)>=3) sync('aasimar-transformation','Небесное преображение',1,'long'); }
+      return char.racialResources;
+    }
+    function useDragonBreath() {
+      const c=getActiveChar(); if(!c)return; syncRacialResources(c); const r=c.racialResources.find(x=>x.id==='dragon-breath');
+      if(!r||r.current<1){showToast('Оружие дыхания восстановится после короткого или продолжительного отдыха','error');return;}
+      if(!consumeCharacterTurnAction(c,'action','Оружие дыхания'))return;
+      const ancestry=String(c.selectedFeatures?.['race-dragon-ancestry']||c.subraceName||'');
+      const dex=/синий|бронз|чёрн|черн|медн|латун/i.test(ancestry); const dc=8+computeDerived(c).pb+computeDerived(c).mods.CON;
+      const damage=/синий|бронз/i.test(ancestry)?'электричество':/чёрн|черн|медн/i.test(ancestry)?'кислота':/бел|сереб/i.test(ancestry)?'холод':/зелён/i.test(ancestry)?'яд':'огонь';
+      const shape=dex?'линия 5×30 фт':'конус 15 фт'; const lvl=getTotalLevel(c), formula=lvl>=16?'5d6':lvl>=11?'4d6':lvl>=6?'3d6':'2d6'; r.current--;
+      addCombatLog(`Драконорождённый: Оружие дыхания — ${shape}, ${formula} урона ${damage}, Сл ${dc} спасброска ${dex?'ЛОВ':'ТЕЛ'} (${ancestry||'выберите драконье наследие'}).`);
+      showRollModal('Оружие дыхания · '+formula,formula); render();
+    }
+    function useAasimarHealingHands() {
+      const c=getActiveChar(); if(!c)return; syncRacialResources(c); const r=c.racialResources.find(x=>x.id==='aasimar-healing-hands');
+      if(!r||r.current<1){showToast('Исцеляющие руки восстановятся после продолжительного отдыха','error');return;}
+      const targets=(state.characters||[]).filter(x=>x.hp&&x.id);
+      if(!targets.length) { confirmAasimarHealingHands(c.id); return; }
+      window._aasimarTargets=targets.map(x=>x.id);
+      openModal(`<div class="p-4 space-y-3"><h3 class="font-bold text-lg">Исцеляющие руки</h3><p class="text-xs text-muted">Выберите существо, которого касаетесь. Оно восстановит ${getTotalLevel(c)} ХП. Используется действие.</p>${targets.map((t,i)=>`<button onclick="confirmAasimarHealingHands(${i})" class="surface border rounded-xl p-3 w-full text-left text-sm">${esc(t.name||'Персонаж')} · ${t.hp.current}/${t.hp.max||computeDerived(t).effectiveMaxHp} ХП</button>`).join('')}<button onclick="closeModal()" class="surface border w-full py-2 rounded-lg text-sm">Отмена</button></div>`);
+    }
+    function confirmAasimarHealingHands(targetIndexOrId) {
+      const c=getActiveChar(); if(!c)return; syncRacialResources(c); const r=c.racialResources.find(x=>x.id==='aasimar-healing-hands');
+      if(!r||r.current<1){showToast('Исцеляющие руки уже использованы','error');return;}
+      const ids=window._aasimarTargets||[]; const targetId=Number.isInteger(targetIndexOrId)?ids[targetIndexOrId]:String(targetIndexOrId);
+      const target=(state.characters||[]).find(x=>String(x.id)===String(targetId)) || (String(c.id)===String(targetId)?c:null);
+      if(!target||!target.hp){showToast('Цель для исцеления не найдена','error');return;}
+      if(!consumeCharacterTurnAction(c,'action','Исцеляющие руки'))return;
+      const amount=getTotalLevel(c),d=computeDerived(target); target.hp.current=Math.min(d.effectiveMaxHp,(Number(target.hp.current)||0)+amount); r.current--;
+      closeModal(); addCombatLog(`Аасимар: Исцеляющие руки — ${target.name||'цель'}, восстановлено ${amount} ХП.`); showToast(`${target.name||'Цель'} восстановлено ${amount} ХП`,'success'); render();
+    }
+    function useAasimarTransformation() {
+      const c=getActiveChar(); if(!c)return; syncRacialResources(c); const r=c.racialResources.find(x=>x.id==='aasimar-transformation');
+      if(!r||r.current<1){showToast('Преображение восстановится после продолжительного отдыха','error');return;}
+      if(!consumeCharacterTurnAction(c,'action','Небесное преображение'))return;
+      r.current--; const subtype=String(c.subraceName||'Аасимар').toLowerCase(); c.aasimarTransformation={subtype,expiresAt:Date.now()+60000};
+      const effect=subtype.includes('защит')?'Полёт 30 фт; 1 раз в каждый ваш ход одна атака или заклинание наносит дополнительный урон излучением, равный уровню.':subtype.includes('карат')?'В конце каждого вашего хода вы и существа в пределах 10 фт получаете урон излучением, равный половине уровня (округляя вверх).':subtype.includes('падш')?'Вы излучаете ауру; выбранные видимые существа в пределах 10 фт совершают спасбросок Харизмы или становятся испуганными до конца вашего следующего хода; 1 раз в ход добавляете урон некротической энергией, равный уровню.':'Эффект зависит от выбранного наследия аасимара.';
+      addCombatLog(`Аасимар: Небесное преображение активировано на 1 минуту. ${effect}`); showToast('Небесное преображение активировано на 1 минуту','success'); render();
+    }
+    function renderRacialCombatMechanics(char) {
+      const race=getRace(char); const id=String(race?.id||'');
+      const racialTraits=[...(race?.traits||[]),...(char.subraceName&&char.subraceDesc?[`${char.subraceName}: ${char.subraceDesc}`]:[])];
+      if(!['dragonborn','aasimar'].includes(id)&&!racialTraits.length)return '';
+      syncRacialResources(char); const list=char.racialResources||[];
+      const breath=list.find(x=>x.id==='dragon-breath'), hands=list.find(x=>x.id==='aasimar-healing-hands'), transform=list.find(x=>x.id==='aasimar-transformation');
+      const ancestry=String(char.selectedFeatures?.['race-dragon-ancestry']||char.subraceName||'');
+      const subtype=String(char.subraceName||'');
+      return `<div class="card border rounded-2xl p-4 space-y-3"><div class="flex items-center justify-between"><h3 class="font-bold text-base">Расовые способности · ${esc(race.name)}</h3><span class="text-[10px] text-muted">D&D 5e · 2014</span></div>
+      ${racialTraits.length?`<div class="surface border rounded-xl p-3 space-y-1"><b class="text-xs">Особенности расы</b>${racialTraits.map(t=>`<div class="text-xs text-muted">• ${esc(t)}</div>`).join('')}</div>`:''}
+      ${id==='dragonborn'?`<div class="surface border rounded-xl p-3 space-y-2"><div class="flex justify-between"><b>Оружие дыхания</b><strong>${breath.current}/${breath.max}</strong></div><p class="text-xs text-muted">Действие · ${getTotalLevel(char)>=16?'5к6':getTotalLevel(char)>=11?'4к6':getTotalLevel(char)>=6?'3к6':'2к6'} урона · Сл ${8+computeDerived(char).pb+computeDerived(char).mods.CON}. Перезарядка после короткого или продолжительного отдыха. ${/синий|бронз|чёрн|черн|медн|латун/i.test(ancestry)?'Линия 5×30 фт · спасбросок ЛОВ.':'Конус 15 фт · спасбросок ТЕЛ.'} Наследие: ${esc(ancestry||'не выбрано')}.</p><button onclick="useDragonBreath()" ${breath.current<1?'disabled':''} class="accent-bg w-full py-2 rounded-lg text-xs font-bold disabled:opacity-40">Использовать оружие дыхания</button></div>`:''}
+      ${id==='aasimar'?`<div class="surface border rounded-xl p-3 space-y-2"><div class="flex justify-between"><b>Исцеляющие руки</b><strong>${hands.current}/${hands.max}</strong></div><p class="text-xs text-muted">Действием коснитесь существа и восстановите число ХП, равное вашему общему уровню (${getTotalLevel(char)}). Продолжительный отдых восстанавливает использование.</p><button onclick="useAasimarHealingHands()" ${hands.current<1?'disabled':''} class="accent-bg w-full py-2 rounded-lg text-xs font-bold disabled:opacity-40">Исцелить ${getTotalLevel(char)} ХП</button></div>${getTotalLevel(char)>=3?`<div class="surface border rounded-xl p-3 space-y-2"><div class="flex justify-between"><b>Небесное преображение · ${esc(subtype||'подвид не выбран')}</b><strong>${transform.current}/${transform.max}</strong></div><p class="text-xs text-muted">Действием активируется на 1 минуту; восстанавливается после продолжительного отдыха. Конкретный эффект зависит от подвида (защитник, каратель или падший).</p><button onclick="useAasimarTransformation()" ${transform.current<1?'disabled':''} class="accent-bg w-full py-2 rounded-lg text-xs font-bold disabled:opacity-40">Активировать преображение</button></div>`:''}`:''}
+      </div>`;
+    }
+
     function renderSheetCombat(char, d) {
       syncMartialResources(char);
+      syncRacialResources(char);
       const isDying = char.hp.current === 0;
       const ds = char.deathSaves || { successes: 0, failures: 0 };
       return `
@@ -11715,6 +11883,7 @@ function computeDerived(char) {
                 </div>
               `;
             })()}
+            ${renderRacialCombatMechanics(char)}
             <div class="card border rounded-2xl p-4 space-y-3">
               <h3 class="font-bold text-base">Классовые ресурсы</h3>
               <div class="space-y-2">${(char.classResources || []).map(r => `<div class="elevated border rounded-xl p-3 flex items-center justify-between gap-2"><div><div class="font-semibold text-sm">${esc(r.name)}</div><div class="text-[11px] text-muted">${r.resetOn === 'short' ? 'КОР. ОТДЫХ' : 'ДЛ. ОТДЫХ'} · ${r.current} / ${r.max}</div></div><div class="flex items-center gap-1.5"><button onclick="adjustResource('${r.id}', -1)" class="px-2.5 py-1 rounded-lg surface border text-xs font-bold">⚡ Тратить</button><button onclick="adjustResource('${r.id}', 1)" class="px-2.5 py-1 rounded-lg surface border text-xs font-bold">+</button></div></div>`).join('')}</div>
@@ -13115,6 +13284,29 @@ function computeDerived(char) {
       return true;
     }
 
+    const ELDRITCH_INVOCATION_DESCRIPTIONS = {
+      'Мучительный взрыв':'Когда вы накладываете заговор «Мистический заряд», добавьте модификатор Харизмы к урону каждого попадания.',
+      'Дьявольское зрение':'Вы можете видеть в обычной и магической темноте на расстоянии 120 футов.',
+      'Маска многих лиц':'Вы можете по желанию накладывать «Маскировку» без траты ячейки заклинания.',
+      'Доспехи теней':'Вы можете по желанию накладывать на себя «Доспехи мага» без траты ячейки или материальных компонентов.',
+      'Взгляд двух разумов':'Действием коснитесь согласного гуманоида и воспринимайте его зрением и слухом, пока вы сосредоточены; используете собственные чувства, пока эффект активен.',
+      'Потустороннее копьё':'«Мистический заряд» получает дистанцию 300 футов.',
+      'Отталкивающий взрыв':'Когда вы попадаете по существу «Мистическим зарядом», можете оттолкнуть его по прямой на 10 футов от себя.',
+      'Звериная речь':'Вы можете по желанию накладывать «Разговор с животными» без траты ячейки.',
+      'Знак дурного предзнаменования':'Вы можете один раз за продолжительный отдых наложить «Проклятие» с помощью ячейки колдуна.',
+      'Шёпот могил':'Вы можете по желанию накладывать «Мнимую жизнь» на себя без траты ячейки.',
+      'Голос цепного владыки':'Вы можете телепатически общаться с фамильяром и воспринимать его чувства, пока он находится на одном плане с вами.',
+      'Видения далёких миров':'Вы можете по желанию накладывать «Обнаружение магии» без траты ячейки.',
+      'Мастер бесчисленных обликов':'Вы можете по желанию накладывать «Изменение внешности» без траты ячейки.',
+      'Похититель пяти судеб':'Вы можете один раз за продолжительный отдых наложить «Замедление» с помощью ячейки колдуна.',
+      'Ужасный разум':'Вы можете один раз за продолжительный отдых наложить «Смятение» с помощью ячейки колдуна.',
+      'Одно с тенями':'В тусклом свете или темноте вы можете действием стать невидимым, пока не двинетесь, не совершите действие или реакцию.' ,
+      'Жаждущий клинок':'Вы можете атаковать своим оружием договора дважды вместо одного раза, когда совершаете действие Атака в свой ход.',
+      'Проклятие миров':'Когда вы накладываете на существо «Проклятие» или аналогичное проклятие, можете бонусным действием нанести ему и выбранным существам рядом психический урон, равный вашему модификатору Харизмы (минимум 1).',
+      'Скульптор плоти':'Вы можете один раз за продолжительный отдых наложить «Превращение» с помощью ячейки колдуна.',
+      'Прыжок иных миров':'Вы можете по желанию накладывать «Прыжок» на себя без траты ячейки.'
+    };
+
     function getSelectableLevelFeatures(char) {
       const sel = char.selectedFeatures || {};
       const items = [];
@@ -13478,6 +13670,7 @@ function computeDerived(char) {
                 <span class="font-bold text-sm">${esc(sf.title)}</span>
                 ${sf.chosen ? `<span class="px-2 py-0.5 rounded accent-soft font-semibold">${esc(sf.chosen)}</span>` : `<span class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 font-bold">Требуется выбор</span>`}
               </div>
+              ${sf.id.startsWith('invocation-') && sf.chosen ? `<div class="w-full text-xs text-muted mt-2 leading-relaxed">${esc(ELDRITCH_INVOCATION_DESCRIPTIONS[sf.chosen] || 'Описание этого воззвания уточняется по его правилам. См. справочник воззваний колдуна.')}</div>` : ''}
               ${sf.locked ? `
                 <span class="text-[11px] text-muted px-2.5 py-1 rounded-lg surface border">Зафиксировано при создании</span>
               ` : `
@@ -14512,6 +14705,7 @@ function computeDerived(char) {
                     </div>
                   </div>
                   ${(() => { const chargeSpec = getItemChargeSpec(fullIt); if (!chargeSpec) return ''; const current = Number.isFinite(Number(item.chargesCurrent)) ? Number(item.chargesCurrent) : chargeSpec.max; return `<div class="w-full ml-1 mt-1 flex flex-wrap items-center gap-2 text-xs"><span class="text-muted">Заряды: <strong class="text-main">${current}/${chargeSpec.max}</strong></span><button onclick="spendItemCharge('${item.id}',1)" class="surface border rounded-lg px-2 py-1" ${current<1?'disabled':''}>Потратить 1</button><button onclick="adjustItemCharges('${item.id}',1)" class="surface border rounded-lg px-2 py-1" ${current>=chargeSpec.max?'disabled':''}>+1</button><button onclick="adjustItemCharges('${item.id}',-1)" class="surface border rounded-lg px-2 py-1" ${current<=0?'disabled':''}>−1</button>${chargeSpec.dawn?`<button onclick="rechargeItemAtDawn('${item.id}')" class="surface border rounded-lg px-2 py-1">Восстановить на рассвете</button>`:''}<span class="text-muted">${chargeSpec.dawn?'Восстановление: рассвет':chargeSpec.shortRest?'Восстановление: короткий отдых':chargeSpec.longRest?'Восстановление: продолжительный отдых':'Восстановление вручную по описанию'}</span></div>`; })()}
+                  ${/инструмент\s+бардов/i.test(fullIt.name||'') ? `<div class="w-full ml-1 mt-2 text-xs flex items-center gap-2"><label class="text-muted">Вид инструмента бардов</label><select class="surface border rounded-lg px-2 py-1" onchange="setBardInstrumentVariant('${item.id}',this.value)"><option value="">Выберите инструмент</option>${Object.keys(BARD_INSTRUMENT_SPELLS).map(v=>`<option value="${esc(v)}" ${item.bardInstrumentType===v?'selected':''}>${esc(v)}</option>`).join('')}</select><span class="text-muted">Заклинания появятся в разделе «Магия» после настройки предмета.</span></div>` : ''}
                   `;
                 }).join('')}
               </div>
@@ -14984,27 +15178,38 @@ function computeDerived(char) {
       `);
     }
     function executePrintBundle(layout) {
-      const c = getActiveChar(); const d = computeDerived(c); const race = getRace(c); const cls = getPrimaryClass(c);
-      const prepped = getAllSpells().filter(s => (c.spellsPrepared || []).includes(s.id) || (s.level === 0 && (c.spellsKnown || []).includes(s.id)));
-      const equipped = (c.inventory || []).filter(i => i.equipped || (c.attunedItems || []).includes(i.id));
-      const root = document.getElementById('printBundleRoot');
-      const gridClass = layout === '2col' ? 'print-2col' : layout === '1col' ? 'print-1col' : 'space-y-4';
-      root.innerHTML = `
-        <div class="border-b-2 border-black pb-3 mb-4">
-          <h1 class="text-2xl font-black">${esc(c.name)}</h1>
-          <div class="text-sm">${esc(race.name)} · ${esc(cls.shortName)} ${d.level} ур. · КД ${d.ac} · ХП ${c.hp.current}/${d.effectiveMaxHp} · БМ +${d.pb}</div>
-          <div class="text-xs mt-1">${ABILITIES.map(a => `${a.short}: ${c.abilities[a.key]} (${fmtMod(d.mods[a.key])})`).join(' | ')}</div>
-        </div>
-        <div class="${gridClass}">
-          ${prepped.map(s => `<div class="border border-gray-400 rounded-lg p-3 print-break"><div class="font-bold text-sm">${esc(s.name)} (${s.level === 0 ? 'Заговор' : s.level + ' ур.'})</div><div class="text-xs text-gray-600">${esc(s.school || '')} · ${esc(s.time || '')} · ${esc(s.range || '')}</div><div class="text-xs mt-1">${esc(s.desc)}</div></div>`).join('')}
-          ${equipped.map(i => `<div class="border border-gray-400 rounded-lg p-3 print-break"><div class="font-bold text-sm">${esc(i.name)}</div><div class="text-xs text-gray-600">Вес: ${i.weight || 0} фнт${(c.attunedItems || []).includes(i.id) ? ' · Настроено' : ''}</div></div>`).join('')}
-          ${[...(c.summonedCreatures || []), ...(c.mounts || [])].map(m => `<div class="border border-gray-400 rounded-lg p-3 print-break"><div class="font-bold text-sm">${esc(m.name)}</div><div class="text-xs text-gray-600">КД ${m.ac} · ХП ${m.hp.current}/${m.hp.max} · Скор. ${esc(String(m.speed || ''))}</div></div>`).join('')}
-        </div>
-      `;
-      closeModal();
-      setTimeout(() => { window.print(); }, 150);
+      const c=getActiveChar(),d=computeDerived(c),race=getRace(c),cls=getPrimaryClass(c),bg=getBackground(c),root=document.getElementById('printBundleRoot');
+      const escPdf=esc;
+      const skills=(SKILLS||[]).map(sk=>{const name=sk.name||sk.label||sk.id;const ability=sk.ability||sk.stat||'';const trained=(c.proficiencies?.skills||[]).some(x=>String(x).toLowerCase()===String(sk.id).toLowerCase()||String(x).toLowerCase()===String(name).toLowerCase());const expert=(c.proficiencies?.expertise||[]).some(x=>String(x).toLowerCase()===String(sk.id).toLowerCase()||String(x).toLowerCase()===String(name).toLowerCase());const val=Number(d.skills?.[sk.id]?.bonus??0);return {name,ability,trained,expert,val};});
+      const skillRows=skills.map(x=>`<tr><td>${escPdf(x.name)}</td><td>${escPdf(String(x.ability||''))}</td><td style="text-align:right;font-weight:700">${x.val>=0?'+':''}${x.val}</td><td style="text-align:center">${x.expert?'●●':x.trained?'●':'○'}</td></tr>`).join('');
+      const abilities=ABILITIES.map(a=>`<div class="mychar-pdf-ability"><b>${escPdf(a.short)} ${Number(c.abilities?.[a.key])||10}</b><strong>${fmtMod(d.mods[a.key]||0)}</strong><span class="mychar-pdf-muted">Спасбросок ${fmtMod((d.mods[a.key]||0)+((c.proficiencies?.savingThrows||[]).some(x=>String(x).toUpperCase()===a.key)?d.pb:0))}</span></div>`).join('');
+      const inv=(c.inventory||[]).filter(i=>Number(i.quantity??1)>0);const invRows=inv.map(i=>`<tr><td>${escPdf(i.name||'Предмет')}${i.equipped?' · надет':''}${(c.attunedItems||[]).includes(i.id)?' · настроен':''}</td><td style="text-align:right">${Number(i.quantity)||1}</td></tr>`).join('');
+      const languages=[...(c.proficiencies?.languages||[]),...(c.bgLanguages||[]),...(race.languages||[])];const profs=[...(c.proficiencies?.armor||[]),...(c.proficiencies?.weapons||[]),...(c.proficiencies?.tools||[]),...(c.bgTools||[])];
+      const notes=(c.notesSections||[]).map(n=>`${n.title||'Заметка'}\n${n.content||''}`).join('\n\n');
+      const classTraitRows=[]; (c.classes||[]).forEach(entry=>{const cl=getAllClasses().find(x=>x.id===entry.classId);if(!cl)return;const feats=cl.richKeyFeatures?.length?cl.richKeyFeatures.filter(f=>getFeatureUnlockLevel(f)<=entry.level):Object.entries(cl.features||{}).filter(([lv])=>Number(lv)<=entry.level).flatMap(([lv,items])=>items);feats.forEach(f=>classTraitRows.push({title:typeof f==='string'?f:f.name||'Особенность класса',text:typeof f==='string'?'':f.desc||f.description||'',source:`${cl.shortName} ${entry.level} ур.`}));if(entry.subclass&&entry.level>=(cl.subclassLevel||3)){const rs=(cl.richSubclasses||[]).find(x=>x.name===entry.subclass||`${x.name} (${x.source})`===entry.subclass);if(rs){classTraitRows.push({title:rs.name,text:rs.flavor||'',source:'Подкласс'});(rs.features||[]).filter(f=>getFeatureUnlockLevel(f)<=entry.level).forEach(f=>classTraitRows.push({title:typeof f==='string'?f:f.name||'Особенность подкласса',text:typeof f==='string'?'':f.desc||f.description||'',source:rs.name}));}else classTraitRows.push({title:entry.subclass,text:'',source:'Подкласс'});}});
+      const traits=[...(race.traits||[]).map(t=>({title:'Расовая особенность',text:t,source:'Раса'})),...(c.subraceDesc?[{title:c.subraceName||'Подраса',text:c.subraceDesc,source:'Подраса'}]:[]),...(c.lssInfo?.traits?[{title:'Особенности из Long Story Short',text:c.lssInfo.traits,source:'Импорт LSS'}]:[]),...(bg?.feature?[{title:bg.name,text:bg.feature,source:'Предыстория'}]:[]),...classTraitRows,...(c.feats||[]).map(f=>({title:typeof f==='string'?f:f.name||'Черта',text:typeof f==='string'?'':f.description||'',source:'Черта'})),...(c.customBonuses||[]).map(f=>({title:f.name||'Особенность',text:f.desc||'',source:f.source||'Дополнительно'})),...Object.entries(c.selectedFeatures||{}).map(([k,v])=>({title:k,text:typeof v==='string'?v:JSON.stringify(v),source:'Выбор'})),...(c.classResources||[]).map(r=>({title:r.name,text:`Использования: ${r.current}/${r.max}. ${r.resetOn==='short'?'Короткий отдых':r.resetOn==='long'?'Продолжительный отдых':'Восстановление по правилам способности'}.`,source:'Ресурс класса'}))];
+      const featureRows=traits.map(t=>`<div class="mychar-pdf-feature"><b>${escPdf(t.title)} <span class="mychar-pdf-muted">(${escPdf(t.source)})</span></b><div>${escPdf(t.text)}</div></div>`).join('');
+      const allSpells=getAllSpells();const selected=[...new Set([...(c.spellsKnown||[]),...(c.spellsPrepared||[])])].map(id=>allSpells.find(x=>x.id===id||x.slug===id)).filter(Boolean);const spellGroups=[0,1,2,3,4,5,6,7,8,9].map(level=>({level,items:selected.filter(x=>Number(x.level)===level)})).filter(g=>g.items.length);
+      const slots=Object.entries(c.spellSlots||{}).filter(([k,v])=>Number(v.total)>0).sort((a,b)=>Number(a[0])-Number(b[0])).map(([k,v])=>`<span style="display:inline-block;margin:2px 5px 2px 0"><b>Круг ${k}:</b> ${Array.from({length:Number(v.total)||0},(_,i)=>(i<Number(v.used)?'●':'○')).join(' ')}</span>`).join('')+(c.pactSlots?`<span style="display:inline-block;margin:2px 5px 2px 0"><b>Ячейки договора:</b> ${Array.from({length:Number(c.pactSlots.total)||2},(_,i)=>(i<Number(c.pactSlots.used)||0?'●':'○')).join(' ')}</span>`:'');
+      const spellSection=spellGroups.map(g=>`<div class="mychar-pdf-section"><div class="mychar-pdf-section-title">${g.level===0?'Заговоры':`Круг ${g.level}`}</div><table class="mychar-pdf-table"><thead><tr><th>Название</th><th>Наложение</th><th>Школа</th></tr></thead><tbody>${g.items.map(sp=>`<tr><td>${escPdf(sp.name)}</td><td>${escPdf(sp.time||sp.castingTime||'—')}</td><td>${escPdf(sp.school||'—')}</td></tr>`).join('')}</tbody></table></div>`).join('');
+      const portrait=c.avatarUrl?`<img class="mychar-pdf-portrait" src="${escPdf(c.avatarUrl)}"/>`:`<div class="mychar-pdf-portrait" style="display:flex;align-items:center;justify-content:center;color:#aaa">Портрет</div>`;
+      const bio=[['Внешность',c.appearance||c.lssInfo?.traits||''],['Черты характера',c.personality||c.lssInfo?.personality||''],['Идеалы',c.ideals||c.lssInfo?.ideals||''],['Привязанности',c.bonds||c.lssInfo?.bonds||''],['Слабости',c.flaws||c.lssInfo?.flaws||''],['Предыстория',c.backstory||c.lssInfo?.background||bg?.feature||''],['Заметки',notes]].map(([k,v])=>`<div class="mychar-pdf-section"><div class="mychar-pdf-section-title">${escPdf(k)}</div><div class="mychar-pdf-section-body mychar-pdf-lines" style="min-height:${v? '18mm':'24mm'}">${escPdf(v||' ')}</div></div>`).join('');
+      root.innerHTML=`
+        <section class="mychar-pdf-page">
+          <div style="display:grid;grid-template-columns:32mm 1fr;gap:8px;align-items:start;margin-bottom:7px">${portrait}<div><div class="mychar-pdf-title">${escPdf(c.name)}</div><div style="font-size:8pt;font-weight:700;margin-top:3px">КЛАССЫ: ${escPdf((c.classes||[]).map(x=>`${CLASSES_DATA.find(z=>z.id===x.classId)?.shortName||x.classId} ${x.level}`).join(' / '))}</div><div style="font-size:8pt;font-weight:700">ПРЕДЫСТОРИЯ: ${escPdf(bg?.name||c.customBackground?.name||'—')}</div><div style="font-size:8pt;font-weight:700">РАСА: ${escPdf(c.subraceName&&String(c.subraceName).toLowerCase().includes(String(race.name).toLowerCase())?c.subraceName:`${race.name}${c.subraceName?` (${c.subraceName})`:''}`)}</div><div style="font-size:8pt;font-weight:700">МИРОВОЗЗРЕНИЕ: ${escPdf(c.alignment||'—')}</div><div class="mychar-pdf-muted" style="margin-top:5px">Опыт: ${Number(c.xp)||0} XP · Игрок: ${escPdf(c.playerName||c.lssInfo?.playerName||'—')}</div></div></div>
+          <div style="display:grid;grid-template-columns:1.2fr .8fr 1fr 1fr 1fr;gap:5px;margin-bottom:7px"><div class="mychar-pdf-ability"><b>❤ ХИТЫ</b><strong style="font-size:15pt">${c.hp.current}/${d.effectiveMaxHp}</strong></div><div class="mychar-pdf-ability"><b>🛡 КД</b><strong>${d.ac}</strong></div><div class="mychar-pdf-ability"><b>ИНИЦИАТИВА</b><strong>${fmtMod(d.initBonus??d.mods.DEX)}</strong></div><div class="mychar-pdf-ability"><b>СКОРОСТЬ</b><strong>${race.speed||30}</strong></div><div class="mychar-pdf-ability"><b>ВЛАДЕНИЕ</b><strong>${fmtMod(d.pb)}</strong></div></div>
+          <div class="mychar-pdf-grid" style="grid-template-columns:44% 56%;gap:8px"><div><div class="mychar-pdf-section"><div class="mychar-pdf-section-title">Характеристики</div><div class="mychar-pdf-section-body"><div class="mychar-pdf-grid">${abilities}</div></div></div><div class="mychar-pdf-section"><div class="mychar-pdf-section-title">Владения</div><div class="mychar-pdf-section-body mychar-pdf-lines">${escPdf(profs.join(', ')||'—')}</div></div><div class="mychar-pdf-section"><div class="mychar-pdf-section-title">Языки</div><div class="mychar-pdf-section-body mychar-pdf-lines">${escPdf(languages.join(', ')||'—')}</div></div></div><div><div class="mychar-pdf-section"><div class="mychar-pdf-section-title">Навыки</div><table class="mychar-pdf-table"><thead><tr><th>Навык</th><th>Хар.</th><th style="text-align:right">Бонус</th><th></th></tr></thead><tbody>${skillRows}</tbody></table></div><div class="mychar-pdf-section"><div class="mychar-pdf-section-title">Инвентарь</div><table class="mychar-pdf-table"><thead><tr><th>Предмет</th><th style="text-align:right">Кол-во</th></tr></thead><tbody>${invRows||'<tr><td colspan="2">—</td></tr>'}</tbody></table><div class="mychar-pdf-section-body mychar-pdf-muted">Кошелёк: ${['pp','gp','ep','sp','cp'].map(k=>`${k.toUpperCase()} ${Number(c.currency?.[k])||0}`).join(' · ')}</div></div></div></div>
+        </section>
+        <section class="mychar-pdf-page"><div class="mychar-pdf-title">${escPdf(c.name)}</div><div class="mychar-pdf-muted" style="font-weight:900;letter-spacing:1px;border-bottom:2px solid #222;padding:4px 0 7px;margin-bottom:8px">ВНЕШНОСТЬ И ЛИЧНОСТЬ · ${escPdf(c.alignment||'')}</div>${bio}</section>
+        <section class="mychar-pdf-page"><div class="mychar-pdf-title">${escPdf(c.name)} — стр. 3</div><div class="mychar-pdf-section"><div class="mychar-pdf-section-title">Бонусы (раса / подраса / класс / подкласс / черты)</div>${featureRows||'<div class="mychar-pdf-section-body">Особые умения и черты не добавлены.</div>'}</div><div class="mychar-pdf-section"><div class="mychar-pdf-section-title">Дополнительные заметки и особенности</div><div class="mychar-pdf-section-body mychar-pdf-lines">${escPdf(notes||'—')}</div></div></section>
+        <section class="mychar-pdf-page"><div class="mychar-pdf-title">${escPdf(c.name)} (заклинания)</div><div class="mychar-pdf-section"><div class="mychar-pdf-section-title">Ячейки заклинаний</div><div class="mychar-pdf-section-body">${slots||'Заклинательные ячейки отсутствуют.'}</div></div><div class="mychar-pdf-section"><div class="mychar-pdf-section-title">Заклинания</div>${spellSection||'<div class="mychar-pdf-section-body">Заклинания не добавлены.</div>'}</div></section>`;
+      closeModal();setTimeout(()=>window.print(),180);
     }
-    function openAddXpModal() { openModal(`<div class="p-5 space-y-4"><h3 class="font-bold text-lg">Начислить опыт (XP)</h3><input id="xpAddInput" type="number" value="300" min="1" class="w-full surface border rounded-xl px-3 py-2 text-sm font-bold" /><div class="flex justify-end gap-2"><button onclick="closeModal()" class="elevated border px-4 py-2 rounded-xl text-sm">Отмена</button><button onclick="getActiveChar().xp+=Math.max(0,Number(document.getElementById('xpAddInput').value));closeModal();render()" class="accent-bg px-4 py-2 rounded-xl text-sm font-semibold">Добавить</button></div></div>`); }
+    function openAddXpModal() { const c=getActiveChar(); const cur=getTotalLevel(c); openModal(`<div class="p-5 space-y-4"><h3 class="font-bold text-lg">Опыт и уровень</h3><div class="text-xs text-muted">Текущий опыт: <b>${Number(c.xp)||0} XP</b> · Уровень: <b>${cur}</b></div><div class="grid grid-cols-2 gap-2"><label class="text-xs font-semibold space-y-1"><span>Количество XP</span><input id="xpAddInput" type="number" value="300" min="0" class="w-full surface border rounded-xl px-3 py-2 text-sm font-bold" /></label><label class="text-xs font-semibold space-y-1"><span>Операция</span><select id="xpOperation" class="w-full surface border rounded-xl px-3 py-2 text-sm"><option value="add">Добавить опыт</option><option value="subtract">Отнять опыт</option></select></label></div><button onclick="applyXpChange()" class="accent-bg w-full py-2 rounded-xl text-sm font-semibold">Применить XP</button><div class="border-t border-[var(--border-color)] pt-3 space-y-2"><div class="text-xs font-bold uppercase text-muted">Ручное управление уровнем</div><label class="block text-xs font-semibold space-y-1"><span>Класс, к которому относится изменение</span><select id="xpLevelClassSelect" class="w-full surface border rounded-xl px-3 py-2 text-sm">${CLASSES_DATA.map(cl=>`<option value="${cl.id}" ${c.classes[0]?.classId===cl.id?'selected':''}>${esc(cl.name)}${c.classes.some(x=>x.classId===cl.id)?` · ${c.classes.find(x=>x.classId===cl.id).level} ур.`:' · новый класс'}</option>`).join('')}</select></label><div class="grid grid-cols-2 gap-2"><button onclick="manualLevelChange(1)" ${cur>=20?'disabled':''} class="accent-bg py-2 rounded-xl text-sm font-semibold disabled:opacity-40">+ Добавить уровень</button><button onclick="manualLevelChange(-1)" ${cur<=1?'disabled':''} class="surface border py-2 rounded-xl text-sm font-semibold disabled:opacity-40">− Убрать уровень</button></div><p class="text-[11px] text-muted">Ручная корректировка уровня не меняет XP. При повышении создаётся обычное уведомление о ХП/ASI. При понижении убирается последний уровень выбранного класса; уже применённое увеличение ХП корректируется по среднему значению кости хитов.</p></div><div class="flex justify-end"><button onclick="closeModal()" class="elevated border px-4 py-2 rounded-xl text-sm">Закрыть</button></div></div>`); }
+    function applyXpChange(){const c=getActiveChar();const amount=Math.max(0,Math.floor(Number(document.getElementById('xpAddInput')?.value)||0));const op=document.getElementById('xpOperation')?.value;c.xp=Math.max(0,(Number(c.xp)||0)+(op==='subtract'?-amount:amount));showToast(`${op==='subtract'?'Отнято':'Добавлено'} ${amount} XP`,'success');closeModal();render();}
+    function addClassLevel(c,targetId){const cls=CLASSES_DATA.find(x=>x.id===targetId);if(!cls)return false;const existing=c.classes.find(x=>x.classId===targetId);let newClsLvl=1;if(existing){existing.level+=1;newClsLvl=existing.level;if(!existing.subclass&&newClsLvl>=(cls.subclassLevel||3)&&c.plannedSubclass)existing.subclass=c.plannedSubclass;}else c.classes.push({classId:targetId,level:1,subclass:'',hitDiceUsed:0});syncSpellSlots2014(c);c.hpPendingLevels=c.hpPendingLevels||[];c.hpPendingLevels.push({classId:targetId,className:cls.shortName,hitDie:cls.hitDie,newClassLevel:newClsLvl,totalLevel:getTotalLevel(c)});if(targetId==='artificer'&&existing&&newClsLvl>=3)c.artificerInfusionReplacementPending=true;if(targetId==='warlock'&&newClsLvl>=20){c.classResources=c.classResources||[];if(!c.classResources.some(r=>r.id==='eldritch-master'))c.classResources.push({id:'eldritch-master',name:'Мистический мастер (восст. ячеек)',current:1,max:1,resetOn:'long',actionType:'action'});}if((cls.asiLevels||[4,8,12,16,19]).includes(newClsLvl)){c.asiPendingLevels=c.asiPendingLevels||[];c.asiPendingLevels.push(newClsLvl);}syncMartialResources(c);syncRacialResources(c);return true;}
+    function removeClassLevel(c,targetId){const idx=c.classes.findIndex(x=>x.classId===targetId);if(idx<0||getTotalLevel(c)<=1)return false;const entry=c.classes[idx],cls=CLASSES_DATA.find(x=>x.id===targetId),oldClassLevel=Number(entry.level)||1;const pending=(c.hpPendingLevels||[]);const pendingIdx=pending.map(x=>x.classId).lastIndexOf(targetId);if(pendingIdx>=0)pending.splice(pendingIdx,1);else{const die=Number(cls?.hitDie)||8;const con=getMod(c.abilities?.CON);const hpLoss=Math.max(1,(oldClassLevel===1?die:Math.floor(die/2)+1)+con);c.hp.max=Math.max(1,(Number(c.hp.max)||1)-hpLoss);c.hp.current=Math.min(Number(c.hp.current)||0,c.hp.max);}entry.level=oldClassLevel-1;if(entry.level<=0)c.classes.splice(idx,1);if(entry.level<(cls?.subclassLevel||3))entry.subclass='';if((cls?.asiLevels||[4,8,12,16,19]).includes(oldClassLevel))c.asiPendingLevels=(c.asiPendingLevels||[]).filter(x=>x!==oldClassLevel);entry.hitDiceUsed=Math.min(entry.hitDiceUsed||0,Math.max(0,entry.level||0));syncSpellSlots2014(c);syncMartialResources(c);syncRacialResources(c);if(!c.classes.some(x=>x.classId==='bard'))c.classResources=c.classResources.filter(x=>x.id!=='bardic-insp');if(!c.classes.some(x=>x.classId==='fighter'))c.classResources=c.classResources.filter(x=>!['second-wind','action-surge','indomitable'].includes(x.id));if(!c.classes.some(x=>x.classId==='paladin'))c.classResources=c.classResources.filter(x=>!['lay-on-hands','divine-sense'].includes(x.id));if(!c.classes.some(x=>x.classId==='sorcerer'))c.classResources=c.classResources.filter(x=>!['sorcery-points','sorcerous-restoration'].includes(x.id));if(!c.classes.some(x=>x.classId==='wizard'))c.classResources=c.classResources.filter(x=>x.id!=='arcane-recovery');if(!c.classes.some(x=>x.classId==='ranger'))c.classResources=c.classResources.filter(x=>x.id!=='favored-foe');return true;}
+    function manualLevelChange(delta){const c=getActiveChar(),target=document.getElementById('xpLevelClassSelect')?.value||c.classes[0]?.classId;if(delta>0&&getTotalLevel(c)>=20){showToast('Максимальный уровень — 20','error');return;}if(delta<0&&getTotalLevel(c)<=1){showToast('Нельзя опустить персонажа ниже 1-го уровня','error');return;}const ok=delta>0?addClassLevel(c,target):removeClassLevel(c,target);if(!ok){showToast('Не удалось изменить уровень','error');return;}showToast(delta>0?`Уровень ${getTotalLevel(c)} получен — проверьте ХП и ASI`:`Уровень уменьшен до ${getTotalLevel(c)}`,'success');closeModal();render();}
 
     // --- REST ENGINE (UPGRADED FROM _3.docx: HIT DICE POOL, ARCANE RECOVERY, ELF TRANCE 4H) ---
     function openRestModal() {
@@ -15065,6 +15270,7 @@ function computeDerived(char) {
       if (getClassLevelForMechanics(c,'druid') >= 2 && String((c.classes||[]).find(x=>x.classId==='druid')?.subclass||'').toLowerCase().includes('круг земли')) c.landRecoveryReady = true;
       if (getClassLevelForMechanics(c,'wizard') >= 1) c.arcaneRecoveryReady = true;
       (c.classResources || []).forEach(r => { if (r.resetOn === 'short') r.current = r.max; });
+      (c.racialResources || []).forEach(r => { if (r.resetOn === 'short') r.current = r.max; });
       const sorcererLevel=getClassLevelForMechanics(c,'sorcerer');
       const sorceryPoints=c.classResources?.find(r=>r.id==='sorcery-points');
       if(sorcererLevel>=20 && sorceryPoints) sorceryPoints.current=Math.min(sorceryPoints.max,sorceryPoints.current+4);
@@ -15138,6 +15344,8 @@ function computeDerived(char) {
       (c.classResources || []).forEach(r => {
         if (r.resetOn === 'long' || r.resetOn === 'short' || !r.resetOn) r.current = r.max;
       });
+      (c.racialResources || []).forEach(r => { if (r.resetOn === 'long' || r.resetOn === 'short') r.current = r.max; });
+      c.aasimarTransformation = null;
       Object.values(c.spellSlots || {}).forEach(slot => { slot.used = 0; });
       Object.entries(c.sorceryCreatedSlots || {}).forEach(([lvl,count]) => { if (c.spellSlots?.[lvl]) c.spellSlots[lvl].total = Math.max(0, (Number(c.spellSlots[lvl].total)||0) - Math.max(0,Number(count)||0)); });
       c.sorceryCreatedSlots = {};
@@ -15184,26 +15392,7 @@ function computeDerived(char) {
       }
       box.classList.add('hidden');
     }
-    function applyLevelUp() {
-      const c = getActiveChar(); const targetId = document.getElementById('lvlClassSelect').value; const cls = CLASSES_DATA.find(x => x.id === targetId);
-      const existing = c.classes.find(x => x.classId === targetId);
-      let newClsLvl = 1;
-      if (existing) { existing.level += 1; newClsLvl = existing.level; if (!existing.subclass && newClsLvl >= (cls.subclassLevel || 3) && c.plannedSubclass) existing.subclass = c.plannedSubclass; } else c.classes.push({ classId: targetId, level: 1, subclass: '', hitDiceUsed: 0 });
-      syncSpellSlots2014(c);
-      c.hpPendingLevels = c.hpPendingLevels || [];
-      c.hpPendingLevels.push({ classId: targetId, className: cls.shortName, hitDie: cls.hitDie, newClassLevel: newClsLvl, totalLevel: getTotalLevel(c) });
-      if (targetId === 'artificer' && existing && newClsLvl >= 3) {
-        c.artificerInfusionReplacementPending = true;
-      }
-      if (targetId === 'warlock' && newClsLvl >= 20) {
-        c.classResources = c.classResources || [];
-        if (!c.classResources.some(r => r.id === 'eldritch-master')) {
-          c.classResources.push({ id: 'eldritch-master', name: 'Мистический мастер (восст. ячеек)', current: 1, max: 1, resetOn: 'long', actionType: 'action' });
-        }
-      }
-      if ((cls.asiLevels || [4, 8, 12, 16, 19]).includes(newClsLvl)) { c.asiPendingLevels = c.asiPendingLevels || []; c.asiPendingLevels.push(newClsLvl); }
-      closeModal(); showToast(`Уровень ${getTotalLevel(c)} получен! Примените бонусы и поднимите ХП во вкладке «Бонусы».`, 'success'); render();
-    }
+    function applyLevelUp() { const c=getActiveChar();const targetId=document.getElementById('lvlClassSelect').value;if(getTotalLevel(c)>=20){showToast('Максимальный уровень — 20','error');return;}if(!addClassLevel(c,targetId))return;closeModal();showToast(`Уровень ${getTotalLevel(c)} получен! Примените бонусы и поднимите ХП во вкладке «Бонусы».`,'success');render(); }
 
     // =========================================================================
     // 9.1. COMBAT OBJECTS: spiritual weapon, flaming sphere, animate objects

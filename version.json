@@ -1,6 +1,6 @@
 {
-  "version": "2026.12.10.18",
-  "updatedAt": "2026-12-10T12:45:00+03:00",
-  "phase": "15",
-  "notes": "Expanded D&D 5e 2014 class resource progression and combat controls for Fighter, Paladin, Cleric, Sorcerer, Warlock, Ranger, Wizard, Monk, Druid and Rogue; corrected rest and spell-slot conversion rules."
+  "version": "2026.12.10.20",
+  "updatedAt": "2026-12-10T13:23:00+03:00",
+  "phase": "17",
+  "notes": "Added XP add/subtract and manual class-level controls; Long Story Short v2 JSON import/export; four-page A4 character-sheet PDF layout based on the supplied reference."
 }
