@@ -1,6 +1,10 @@
 {
-  "version": "2026.12.14.24",
-  "updatedAt": "2026-12-14T13:40:00+03:00",
-  "phase": "24",
-  "notes": "Phase 24: audit and correct class starting equipment and class tool proficiencies; add creature filters by CR, type, and class availability in the prepared-creature bestiary picker."
+  "version": "2026.12.14.25",
+  "phase": 25,
+  "updatedAt": "2026-12-14T14:22:00+03:00",
+  "changes": [
+    "Proficiency add/remove is consistently applied to derived character mechanics",
+    "Weapon proficiency matching fixed for full category labels and specific weapon names",
+    "Complete PHB 2014 standard weapon catalog and canonical metadata audit"
+  ]
 }
