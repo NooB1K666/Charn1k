@@ -1,0 +1,5 @@
+const fs=require('fs'),a=require('node:assert/strict');const s=fs.readFileSync(__dirname+'/../index.html','utf8');
+const getArtificerLevel=c=>c.level,getInfusionById=id=>({minLevel:2}),getInfusionEligibleInventory=c=>c.inventory;
+eval(s.slice(s.indexOf('function getArtificerInfusionLimits('),s.indexOf('    function getInfusionById('))+'\nglobalThis.apply=applyQueuedInfusions3615;globalThis.same=infusionSameTarget3615');
+const c={level:3,inventory:[{id:'a',name:'Меч'},{id:'b',name:'Меч'}],artificerInfusionsKnown:['x'],activeInfusions:[{source:'granted',infusionId:'x',targetItemId:'a',targetName:'Меч'}],pendingArtificerInfusions:[{infusionId:'x',targetItemId:'b',targetName:'Меч'}]};
+a.equal(same(c.activeInfusions[0],c.inventory[1]),false);apply(c);a.equal(c.activeInfusions.length,2);a.equal(c.activeInfusions[0].source,'granted');a.equal(c.pendingArtificerInfusions.length,0);c.pendingArtificerInfusions=[{infusionId:'x',targetItemId:'a'}];apply(c);a.equal(c.activeInfusions.length,2);console.log('5 infusion assertions passed');

@@ -86,3 +86,35 @@ Phase 31: class companion cards, primal beasts, steel defender, homunculus, eldr
 Phase 32: PHB beast companion, chain familiar, wildfire spirit, combat-render companion scaling. Manual command economy, component payment, revival and repair; classic beast damage text parsing requires further verification. No browser test.
 
 Phase 33: команды, лимит ремонта защитника, Починка с ручным подтверждением, оживление с ячейкой. Смешанные группы и полная экономика атак не завершены.
+
+Phase 36.2: subclass scaling and Land recovery fixes.
+
+Phase 36.4: invocation prerequisites and descriptions; maneuver selection correction.
+
+Phase 36.5: see AUDIT.md and tests/mechanics365.js.
+
+Phase 36.6: feat choices and restricted metamagic resources.
+
+Phase 36.7: Flash of Genius and infusion summary fixes.
+
+Phase 36.8: cannon detonation, cover guidance and steel defender stat details. Existing saved cards are not migrated.
+
+Phase 36.10: elixir inventory and Soul of Artifice save bonus; see AUDIT.md.
+
+Phase 36.11: death saves and voluntary infusion sacrifice.
+
+Phase 36.12: модели бронника и броски оружия.
+
+Phase 36.13: Armorer passive speed and stealth, Perfected Armor guidance.
+
+Phase 36.14: учёт реакции Идеальной брони Стража.
+
+Phase 36.15: исправление применения инфузий; дополнительные инфузии бронника остаются в работе.
+
+Phase 36.16: armor component targets and shield compatibility; partial implementation.
+
+Phase 36.17: хранящий заклинания предмет.
+
+
+### Phase 36.18
+Native Charn1k snapshot embedded in LSS export; restored on import with new character ID, preserving inventory IDs and resources. Fixed duplicate first character on bulk import. Tightened stored spell target filter. LSS third-party compatibility and full browser workflow not verified.
