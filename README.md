@@ -67,3 +67,22 @@ The attached race dataset contains 39 races. This phase implements the explicit 
 - Кинжал распознаётся как простое рукопашное оружие со свойствами лёгкое, метательное и фехтовальное; владение простым оружием корректно даёт бонус мастерства.
 - Метательное/фехтовальное/лёгкое/тяжёлое/двуручное/досягаемость/особое не подменяют категории простого и воинского оружия. Фехтовальность остаётся свойством оружия, а не стандартной категорией владения PHB.
 - Миграция Supabase не требуется.
+
+## Phase 26
+Unified summon cards in combat, individual HP and action rolls, additional spell pickers, Mordenkainen sword. Partial coverage: item-specific summons and scalable Tasha spirit blocks not automated.
+
+## Phase 27
+Group conjuration options by slot level; same-spell concentration cleanup; independent animated objects. Mixed creature groups, Tasha spirits and direct item summons remain pending.
+
+## Phase 28
+Nine TCE summon spells with form selection, slot-based AC/HP/attack and concentration-linked cards. Partial special traits; item audit pending.
+
+Phase 29: direct item summon cards for 12 catalog entries. Manual adjudication of recharge, duration, special variants and random tables; elemental gem consumption and concentration link. Full audit not complete.
+
+Phase 30: game-time controls, item summon use limits, dawn reset and timed expiration for selected items. Other item variants and class companions remain manual.
+
+Phase 31: class companion cards, primal beasts, steel defender, homunculus, eldritch cannon and wild companion. Manual command and replacement conditions; no browser test.
+
+Phase 32: PHB beast companion, chain familiar, wildfire spirit, combat-render companion scaling. Manual command economy, component payment, revival and repair; classic beast damage text parsing requires further verification. No browser test.
+
+Phase 33: команды, лимит ремонта защитника, Починка с ручным подтверждением, оживление с ячейкой. Смешанные группы и полная экономика атак не завершены.

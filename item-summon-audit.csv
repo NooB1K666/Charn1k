@@ -1,0 +1,902 @@
+﻿id,name,status
+664,Адамантиновый доспех [Adamantine armor] DMG14 DMG24,no keyword match
+200,Бусина силы [Bead of force] DMG14 DMG24,no keyword match
+780,Кольцо падения пёрышком [Ring of feather falling] DMG14 DMG24,no keyword match
+745,Кольцо плавания [Ring of swimming] DMG14 DMG24,no keyword match
+835,Кольцо призыва джинна [Ring of djinni summoning] DMG14 DMG24,picker
+781,Кольцо проникающего зрения [Ring of x-ray vision] DMG14 DMG24,no keyword match
+747,Кольцо прыжков [Ring of jumping] DMG14 DMG24,no keyword match
+815,Кольцо регенерации [Ring of regeneration] DMG14 DMG24,no keyword match
+782,Кольцо свободных действий [Ring of free action] DMG14 DMG24,no keyword match
+783,Кольцо сопротивления [Ring of resistance] DMG14 DMG24,no keyword match
+784,Кольцо тарана [Ring of the ram] DMG14 DMG24,no keyword match
+816,Кольцо телекинеза [Ring of telekinesis] DMG14 DMG24,no keyword match
+328,Бутылка с ифритом  [Efreeti bottle] DMG14 DMG24,manual review
+748,Кольцо тепла [Ring of warmth] DMG14 DMG24,no keyword match
+836,Кольцо трёх желаний [Ring of three wishes] DMG14 DMG24,no keyword match
+785,Кольцо уклонения [Ring of evasion] DMG14 DMG24,no keyword match
+749,Кольцо хождения по воде [Ring of water walking] DMG14 DMG24,no keyword match
+786,Кольцо хранения заклинаний  [Ring of spell storing] DMG14 DMG24,no keyword match
+718,Кольчуга ифритов [Efreeti Chain] DMG14 DMG24,no keyword match
+685,Красивый проклёпанный кожаный доспех [Glamoured studded leather] DMG14 DMG24,no keyword match
+108,Крылатые сапоги [Winged boots] DMG14 DMG24,no keyword match
+234,Крылья полёта [Wings of flying] DMG14 DMG24,no keyword match
+436,Куб врат [Cubic gate] DMG14 DMG24,no keyword match
+80,Веер ветра [Wind fan] DMG14 DMG24,no keyword match
+236,Куб силового поля [Cube of force] DMG14 DMG24,no keyword match
+719,Латный доспех эфирности [Plate armor of etherealness] DMG14 DMG24,no keyword match
+703,Латы дварфов [Dwarven plate] DMG14 DMG24,no keyword match
+686,Ловящий стрелы щит [Arrow-catching shield] DMG14 DMG24,no keyword match
+585,Лук клятвы [Oathbow] DMG14 DMG24,no keyword match
+858,Любовное зелье [Philter of love] DMG14 DMG24,no keyword match
+110,Мазь Кеогтома [Keoghtom’s ointment] DMG14 DMG24,no keyword match
+437,Мантия архимага [Robe of the archmagi] DMG14 DMG24,no keyword match
+243,Мантия глаз [Robe of eyes] DMG14 DMG24,no keyword match
+352,Мантия звёзд [Robe of stars] DMG14 DMG24,manual review
+82,Верёвка лазания [Rope of climbing] DMG14 DMG24,manual review
+112,Мантия полезных предметов [Robe of useful items] DMG14 DMG24,no keyword match
+354,Мантия сияющих цветов [Robe of scintillating colors] DMG14 DMG24,no keyword match
+246,Мантия сопротивления заклинаниям [Mantle of spell resistance] DMG14 DMG24,no keyword match
+882,Масло остроты [Oil of sharpness] DMG14 DMG24,no keyword match
+859,Масло ускользания  [Oil of slipperiness] DMG14 DMG24,no keyword match
+871,Масло эфирности [Oil of etherealness] DMG14 DMG24,no keyword match
+247,Мгновенная крепость Даэрн [Daern’s instant fortress] DMG14 DMG24,manual review
+115,Медальон затягивающихся ран [Periapt of wound closure] DMG14 DMG24,no keyword match
+248,Медальон защиты от яда [Periapt of proof against poison] DMG14 DMG24,no keyword match
+116,Медальон здоровья [Periapt of health] DMG14 DMG24,no keyword match
+202,Верёвка опутывания  [Rope of entanglement] DMG14 DMG24,no keyword match
+117,Медальон мыслей [Medallion of thoughts] DMG14 DMG24,no keyword match
+520,Метательное копьё молнии [Javelin of lightning] DMG14 DMG24,no keyword match
+627,Меч головоруб [Vorpal sword] DMG14 DMG24,no keyword match
+550,Меч кражи жизни [Sword of life stealing] DMG14 DMG24,no keyword match
+521,Меч мести [Sword of vengeance] DMG14 DMG24,no keyword match
+590,Меч остроты [Sword of sharpness] DMG14 DMG24,no keyword match
+628,Меч ответа [Sword of answering] DMG14 DMG24,no keyword match
+551,Меч ранения [Sword of wounding] DMG14 DMG24,no keyword match
+672,Мифрильный доспех [Mithral armor] DMG14 DMG24,no keyword match
+630,Молот грома [Hammer of thunderbolts] DMG14 DMG24,no keyword match
+84,Вечнодымящаяся бутылка [Eversmoking bottle] DMG14 DMG24,no keyword match
+593,Морозный клинок [Frost brand] DMG14 DMG24,no keyword match
+253,Наручи защиты  [Bracers of defense] DMG14 DMG24,no keyword match
+121,Наручи стрельбы из лука [Bracers of archery] DMG14 DMG24,no keyword match
+750,Неподвижный жезл [Immovable rod] DMG14 DMG24,no keyword match
+123,Ночные очки [Goggles of night] DMG14 DMG24,no keyword match
+124,Обруч сжигания [Circlet of blasting] DMG14 DMG24,no keyword match
+125,Ожерелье адаптации [Necklace of adaptation] DMG14 DMG24,no keyword match
+257,Ожерелье молитвенных чёток [Necklace of prayer beads] DMG14 DMG24,manual review
+258,Ожерелье огненных шаров  [Necklace of fireballs] DMG14 DMG24,no keyword match
+259,Оковы измерений [Dimensional Shackles] DMG14 DMG24,no keyword match
+1166,"Волшебная палочка боевого мага +1, +2, +3 [Wand of the war mage +1, +2, +3] DMG14",no keyword match
+1167,"Оружие +1, +2, +3 [Weapon +1, +2, +3] DMG14",no keyword match
+522,Оружие предупреждения [Weapon of warning] DMG14 DMG24,no keyword match
+128,Очки детального зрения [Eyes of minute seeing] DMG14 DMG24,no keyword match
+130,Очки орлиного зрения [Eyes of the eagle] DMG14 DMG24,no keyword match
+131,Очки очарования  [Eyes of charming] DMG14 DMG24,no keyword match
+133,Парящая сфера  [Driftglobe] DMG14 DMG24,no keyword match
+268,Переносная дыра [Portable hole] DMG14 DMG24,manual review
+269,Перо Кваля [Quaal’s feather token] DMG14 DMG24,manual review
+134,Перчатки воровства [Gloves of thievery] DMG14 DMG24,no keyword match
+135,Перчатки ловли снарядов  [Gloves of missile snaring] DMG14 DMG24,no keyword match
+767,Волшебная палочка молний [Wand of lightning bolts] DMG14 DMG24,no keyword match
+136,Перчатки плавания и лазания [Gloves of swimming and climbing] DMG14 DMG24,no keyword match
+139,Плащ защиты [Cloak of protection] DMG14 DMG24,no keyword match
+274,Плащ летучей мыши [Cloak of the bat] DMG14 DMG24,no keyword match
+450,Плащ невидимости  [Cloak of invisibility] DMG14 DMG24,no keyword match
+364,Плащ паука  [Cloak of arachnida] DMG14 DMG24,no keyword match
+140,Плащ ската [Cloak of the manta ray] DMG14 DMG24,manual review
+275,Плащ ускользания [Cloak of displacement] DMG14 DMG24,no keyword match
+276,Плащ шарлатана [Cape of the Mountebank] DMG14 DMG24,manual review
+141,Повязка интеллекта [Headband of intellect] DMG14 DMG24,no keyword match
+366,Подковы ветра [Horseshoes of a Zephyr] DMG14 DMG24,no keyword match
+768,Волшебная палочка обнаружения врагов [Wand of enemy detection] DMG14 DMG24,no keyword match
+277,Подковы скорости [Horseshoes of speed] DMG14 DMG24,no keyword match
+143,Помело полёта [Broom of flying] DMG14 DMG24,no keyword match
+144,Порошок исчезновения [Dust of disappearance] DMG14 DMG24,no keyword match
+146,Порошок сухости [Dust of dryness] DMG14 DMG24,no keyword match
+147,Порошок чихания и удушья [Dust of sneezing and choking] DMG14 DMG24,no keyword match
+762,Посох гадюки [Staff of the adder] DMG14 DMG24,manual review
+818,Посох грома и молнии [Staff of thunder and lightning] DMG14 DMG24,no keyword match
+791,Посох иссушения [Staff of withering] DMG14 DMG24,no keyword match
+794,Посох леса [Staff of the woodlands] DMG14 DMG24,no keyword match
+795,Посох лечения [Staff of healing] DMG14 DMG24,no keyword match
+735,Волшебная палочка обнаружения магии [Wand of magic detection] DMG14 DMG24,no keyword match
+837,Посох магов  [Staff of the magi] DMG14 DMG24,manual review
+820,Посох мороза [Staff of frost] DMG14 DMG24,no keyword match
+821,Посох огня [Staff of fire] DMG14 DMG24,no keyword match
+796,Посох очарования [Staff of charming] DMG14 DMG24,no keyword match
+763,Посох питона [Staff of the python] DMG14 DMG24,picker
+799,Посох роя насекомых [Staff of swarming insects] DMG14 DMG24,no keyword match
+823,Посох силы  [Staff of power] DMG14 DMG24,no keyword match
+825,Посох ударов [Staff of striking] DMG14 DMG24,no keyword match
+279,Пояс дварфов [Belt of dwarvenkind] DMG14 DMG24,no keyword match
+452,Пояс силы великана [Belt of giant strength] DMG14 DMG24,no keyword match
+71,Алхимический сосуд [Alchemy Jug] DMG14 DMG24,no keyword match
+769,Волшебная палочка огненных шаров  [Wand of fireballs] DMG14 DMG24,no keyword match
+453,Превосходный клей [Sovereign glue] DMG14 DMG24,no keyword match
+455,Рог Валгаллы [Horn of Valhalla] DMG14 DMG24,picker
+285,Рог взрыва [Horn of blasting] DMG14 DMG24,no keyword match
+152,Рукавицы силы огра [Gauntlets of ogre power] DMG14 DMG24,no keyword match
+292,Сапоги левитации [Boots of levitation] DMG14 DMG24,no keyword match
+293,Сапоги скорости [Boots of speed] DMG14 DMG24,no keyword match
+156,Сапоги ходьбы и прыжков [Boots of striding and springing] DMG14 DMG24,no keyword match
+380,Свеча мольбы [Candle of invocation] DMG14 DMG24,no keyword match
+157,Свирель канализации [Pipes of the sewers] DMG14 DMG24,manual review
+158,Свирель ужаса [Pipes of haunting] DMG14 DMG24,no keyword match
+863,Зелье водной формы [Potion of Aqueous Form] MOT,no keyword match
+770,Волшебная палочка паралича [Wand of paralysis] DMG14 DMG24,no keyword match
+887,Свиток заклинания [Spell scroll] DMG14 DMG24,no keyword match
+240,Лира песни сирен [Siren Song Lyre] MOT,no keyword match
+555,Праща двух зайцев [Two-Birds Sling] MOT,no keyword match
+689,Расплавленная бронзовая кожа [Molten Bronze Skin] MOT,no keyword match
+313,Шлем богов [Helm of the Gods] MOT,no keyword match
+603,Снаряды Альтемоны для пращи  [Sling Bullets of Althemone] MOT,no keyword match
+448,Пиксида Пандемония [Pyxis of Pandemonium] MOT,manual review
+238,Летающая колесница [Flying Chariot] MOT,no keyword match
+891,"Акмон, молот Пирфора [Akmon, hammer of Purphoros] MOT",manual review
+896,"Декелла, двузубец Тассы [Dekella, bident of Thassa] MOT",no keyword match
+912,"Мастикс, кнут Эреба [Mastix, Whip of Erebos] MOT",no keyword match
+885,Свиток защиты [Scroll of protection] DMG14 DMG24,no keyword match
+909,"Крусор, копьё Гелиода [Khrusor, spear of Heliod] MOT",no keyword match
+930,"Эфиксида, лук Нилеи [Ephixis, Bow of Nylea] MOT",manual review
+72,Алхимический сосуд (оранжевый) [Alchemy Jug (Orange)] CM,no keyword match
+73,Алхимический сосуд (синий) [Alchemy Jug (Blue)] CM,no keyword match
+886,Нетерильский свиток Азумара [Nether Scroll of Azumar] CM,manual review
+409,Шлем бдительности [Watchful Helm] CM,no keyword match
+824,Посох судьбы [Staff of Fate] CM,no keyword match
+540,Змеиный клык [Serpent’s Fang] CM,no keyword match
+167,Треснувшая парящая сфера [Cracked Driftglobe] CM,no keyword match
+666,Доспех из змеиной чешуи [Serpent Scale Armor] CM,no keyword match
+638,Святой мститель [Holy avenger] DMG14 DMG24,no keyword match
+447,Перчатки ловли душ [Gloves of Soul Catching] CM,no keyword match
+841,Кольцо Стонки [Stonky's ring] CM,no keyword match
+844,Сияние [Radiance] CM,no keyword match
+505,Статуэтка Оркуса [Orcus Figurine] CM,no keyword match
+191,Алхимический сборник [Alchemical compendium] TCE,no keyword match
+1168,Амулет благочестия [Amulet of the devout] TCE,no keyword match
+196,Архив астромантии [Astromancy archive] TCE,no keyword match
+197,Астральный осколок [Astral shard] TCE,no keyword match
+198,Атлас бесконечных горизонтов [Atlas of endless horizons] TCE,no keyword match
+159,Седло кавалериста [Saddle of the Cavalier] DMG14 DMG24,no keyword match
+1169,Барабан задающего ритм [Rhythm-maker’s drum] TCE,no keyword match
+203,Ветвь с колокольчиками [Bell branch] TCE,no keyword match
+207,Гремящий трактат [Fulminating treatise] TCE,no keyword match
+209,Двойственная рукопись [Duplicitous manuscript] TCE,no keyword match
+30,Набор для голосования [Voting Kit] AI,no keyword match
+897,Демономикон Иггвилв [Demonomicon of Iggwilv] TCE DMG24,manual review
+40,Подзорная труба ясновидения [Spyglass of Clairvoyance] AI,no keyword match
+461,Скарабей защиты  [Scarab of Protection] DMG14 DMG24,no keyword match
+65,Футляр картографа [Cartographer's Map Case] AI,no keyword match
+899,Зубы Дальвер-Нара [Teeth of Dahlver-Nar] TCE,manual review
+87,Дорожный алхимический набор [Travel Alchemical Kit] AI,no keyword match
+542,Кадило фанатика [Devotee’s censer] TCE,no keyword match
+222,Книга начинающего сердцееда [Heart weaver’s primer] TCE,no keyword match
+496,Камень послания [Sending Stone] AI,no keyword match
+161,Справочник старшего картографа [Elder Cartographers Glossography] AI,no keyword match
+787,Палочка неудачного эксперимента [Failed Experiment Wand] AI,no keyword match
+556,Пронзатель [Piercer] AI,no keyword match
+226,Кодекс планолога [Planecaller’s codex] TCE,manual review
+602,Скимитар скорости [Scimitar of speed] DMG14 DMG24,no keyword match
+333,Запредельный механизм [Far Gear] AI,manual review
+334,Звездная шестерня [Wheel of Stars] AI,no keyword match
+373,Пространственная петля [Dimensional Loop] AI,no keyword match
+375,Ротор возврата [Rotor of Return] AI,manual review
+406,Хронолометр  [Chronolometer] AI,no keyword match
+407,Часы путешествия [Timepiece of Travel] AI,no keyword match
+918,Планетарий странника [Orrery of the Wanderer] AI,no keyword match
+332,Живая сумка с добычей [Living Loot Satchel] AI,no keyword match
+239,Линзы риск-менеджера [Obviator’s Lenses] AI,no keyword match
+252,Монета принятия решений [Coin of Decisionry] AI,manual review
+297,Складная лодка [Folding boat] DMG14 DMG24,no keyword match
+278,Портфель с документами [Documancy Satchel] AI,no keyword match
+383,Сосуд шёпотов [Whisper Jar] AI,no keyword match
+391,Счёты оккультиста [Occultant Abacus] AI,manual review
+309,Хранитель портфолио [Portfolio Keeper] AI,no keyword match
+538,Жестокая рапира +1 [+1 Vicious Rapier] AI,no keyword match
+688,Мифрильные полулаты +1 [+1 Mithral Half Plate] AI,no keyword match
+19,Краска узоров настроения [Moodmark Paint] GGR,no keyword match
+119,Миззиевый аппарат [Mizzium Apparatus] GGR,manual review
+752,Печатка гильдии Азориус [Azorius Guild Signet] GGR,no keyword match
+753,Печатка гильдии Бороса [Boros Guild Signet] GGR,no keyword match
+560,Солнечный клинок [Sun blade] DMG14 DMG24,no keyword match
+756,Печатка гильдии Димир [Dimir Guild Signet] GGR,no keyword match
+754,Печатка гильдии Голгари [Golgari Guild Signet] GGR,no keyword match
+755,Печатка гильдии Груул [Gruul Guild Signet] GGR,no keyword match
+757,Печатка гильдии Иззет  [Izzet Guild Signet] GGR,no keyword match
+758,Печатка гильдии Орзова [Orzhov Guild Signet] GGR,no keyword match
+759,Печатка гильдии Ракдоса [Rakdos Guild Signet] GGR,no keyword match
+760,Печатка гильдии Селезнии [Selesnya Guild Signet] GGR,no keyword match
+761,Печатка гильдии Симиков  [Simic Guild Signet] GGR,no keyword match
+138,Пирослияние [Pyroconverger] GGR,no keyword match
+764,"Посох, ослепляющий небеса [Skyblinder staff] GGR",no keyword match
+384,Справочник быстроты действий [Manual of quickness of action] DMG14 DMG24,no keyword match
+153,Рунный ключ Ракдоса [Rakdos Keyrune] GGR,no keyword match
+154,Рунный ключ Симиков [Simic Keyrune] GGR,no keyword match
+184,Шпионский шёпот [Spies’ Murmur] GGR,no keyword match
+687,Миззиевый доспех [Mizzium Armor] GGR,no keyword match
+249,Миззиевая мортира [Mizzium Mortar] GGR,no keyword match
+286,Рунный ключ Азориуса [Azorius Keyrune] GGR,no keyword match
+287,Рунный ключ Бороса [Boros Keyrune] GGR,no keyword match
+288,Рунный ключ Груул [Gruul Keyrune] GGR,no keyword match
+289,Рунный ключ Иззет [Izzet Keyrune] GGR,no keyword match
+290,Рунный ключ Орзова  [Orzhov Keyrune] GGR,no keyword match
+385,Справочник по големам  [Manual of golems] DMG14 DMG24,manual review
+291,Рунный ключ Селезнии [Selesnya Keyrune] GGR,no keyword match
+561,Солнечный молот [Sunforger] GGR,manual review
+692,Щит Парии [Pariahs Shield] GGR,no keyword match
+355,Маска сокола [Peregrine Mask] GGR,no keyword match
+591,Меч отцов [Sword of the Paruns] GGR,no keyword match
+359,Наручи иллюзиониста [Illusionist’s Bracers] GGR,no keyword match
+822,Посох путешественника [Voyager Staff] GGR,no keyword match
+379,Рунный ключ Димир [Dimir Keyrune] GGR,no keyword match
+378,Рунный ключ Голгари [Golgari Keyrune] GGR,no keyword match
+637,Ритуальный нож Ракдосов [Rakdos Riteknife] GGR,no keyword match
+737,Волшебная палочка паутины [Wand of web] DMG14 DMG24,no keyword match
+386,Справочник полезных упражнений [Manual of gainful exercise] DMG14 DMG24,no keyword match
+518,Кровавое копьё [Blood spear] COS,no keyword match
+788,Посох Галтиас [Gulthias staff] COS,no keyword match
+459,Святой символ Равенкинд [Holy symbol of Ravenkind] COS,no keyword match
+460,Символ Равенлофта [Icon of Ravenloft] COS,no keyword match
+533,Бедренная кость святой Марковии [Saint Markovia’s thighbone] COS,no keyword match
+641,Солнечный меч [Sunsword] COS,no keyword match
+230,Концертина гуляки [Reveler’s concertina] TCE,no keyword match
+346,Котёл перерождения [Cauldron of rebirth] TCE DMG24,manual review
+347,Кристаллическая хроника [Crystalline chronicle] TCE,no keyword match
+387,Справочник телесного здоровья [Manual of bodily health] DMG14 DMG24,no keyword match
+241,Лира строительства [Lyre of building] TCE,manual review
+1170,Лунный серп [Moon sickle] TCE,no keyword match
+910,Любина тарокка душ [Luba’s tarokka of souls] TCE,manual review
+1171,Магический гримуар [Arcane grimoire] TCE,no keyword match
+113,Мантия природы [Nature’s mantle] TCE DMG24,no keyword match
+127,Осколок Страны Фей [Feywild shard] TCE,no keyword match
+264,Осколок Царства Теней [Shadowfell shard] TCE,no keyword match
+265,Осколок эссенции Внешних Планов [Outer essence shard] TCE,no keyword match
+266,Осколок эссенции стихийных планов [Elemental essence shard] TCE,no keyword match
+41,Протез [Prosthetic limb] TCE DMG24,no keyword match
+298,Статуэтка чудесной силы [Figurine of wondrous power] DMG14 DMG24,picker
+295,Сборник защитных стихов [Protective verses] TCE,no keyword match
+924,Ступа и пест Бабы-яги [Baba Yaga’s mortar and pestle] TCE,no keyword match
+895,Глаз и рука Векны [Eye and hand of Vecna] DMG14 DMG24,no keyword match
+903,Книга восторженных деяний [Book of exalted deeds] DMG14 DMG24,no keyword match
+904,Книга мерзкой тьмы [Book of Vile Darkness] DMG14 DMG24,no keyword match
+914,Меч Каса [Sword of Kas] DMG14 DMG24,manual review
+916,Око Дракона [Orb of Dragonkind] DMG14 DMG24,no keyword match
+926,Топор владык дварфов [Axe of the dwarvish lords] DMG14 DMG24,manual review
+917,Палочка Оркуса [Wand of Orcus] DMG14 DMG24,picker
+606,Стрела убийства [Arrow of slaying] DMG14,no keyword match
+611,Волна [Wave] DMG14 DMG24,no keyword match
+624,Лунный клинок [Moonblade] DMG14 DMG24,manual review
+640,Сокрушитель  [Whelm] DMG14 DMG24,manual review
+647,Чёрный клинок [Blackrazor] DMG14 DMG24,no keyword match
+169,Укус Харкона [Harkon’s Bite] VRGR,no keyword match
+631,Непенте [Nepenthe] VRGR,no keyword match
+652,Древоубийца [Treebane] COS,no keyword match
+499,Кувшин зелёной меди [Green copper ewer] COS,no keyword match
+657,Потерянный меч [Lost sword] COS,manual review
+506,Статуэтка святой Марковии [Statuette of Saint Markovia] COS,no keyword match
+388,Сумка пожирания [Bag of devouring] DMG14 DMG24,no keyword match
+725,Щит ордена Серебряного дракона [Shield of the Silver Dragon] COS,no keyword match
+515,Адское оружие [Hellfire Weapon] BGDA,no keyword match
+95,Инфернальная головоломка [Infernal Puzzle Box] BGDA,no keyword match
+120,Монета души [Soul Coin] BGDA,manual review
+271,Перчатки пламенной ярости [Gauntlets of Flaming Fury] BGDA,no keyword match
+326,Боевое знамя войск ада [Battle Standard of Infernal Power] BGDA,manual review
+411,Шлем командования дьяволами [Helm of Devil Command] BGDA,no keyword match
+901,Клинок Авернуса [Blade of Avernus] BGDA,manual review
+625,Маталоток  [Matalotok] BGDA,no keyword match
+299,Сумка с бобами [Bag of beans] DMG14 DMG24,manual review
+720,Обсидианово-кремневые латы дракона [Obsidian Flint Dragon Plate] BGDA,no keyword match
+645,Храмовый пожиратель [Fane-Eater] BGDA,no keyword match
+723,Щит скрытого лорда [Shield of the Hidden Lord] BGDA,manual review
+658,Светящаяся булава [Candle Mace] BGDA,no keyword match
+913,Меч Зариэли [Sword of Zariel] BGDA,no keyword match
+3,Вечно горящий фонарь [Everbright Lantern] RLW,no keyword match
+8,Жетон с перышком [Feather Token] RLW,no keyword match
+10,Защитная сфера [Orb of Shielding] RLW,no keyword match
+11,Изменяющаяся ткань [Shiftweave] RLW,no keyword match
+17,Ключ-брелок [Keycharm] RLW,no keyword match
+162,Сумка фокусов [Bag of tricks] DMG14 DMG24,picker
+511,Наручный клинок [Armblade] RLW,no keyword match
+31,Ножны волшебной палочки [Wand Sheath] RLW,no keyword match
+33,Осколок чар [Spellshard] RLW,no keyword match
+34,Очищающий камень [Cleansing Stone] RLW,no keyword match
+36,Писчее перо [Scribes Pen] RLW,no keyword match
+734,Пропитанная древесная фокусировка [Imbued wood focus] RLW,no keyword match
+91,Живые перчатки [Living Gloves] RLW,no keyword match
+129,Очки искателя [Finder's Goggles] RLW,no keyword match
+175,Ушной червь [Earworm] RLW,no keyword match
+185,Штурвал ветра и воды [Wheel of Wind and Water] RLW,no keyword match
+163,Сумка хранения  [Bag of holding] DMG14 DMG24,manual review
+201,Вентилируемые легкие [Ventilating Lungs] RLW,manual review
+212,Доцент [Docent] RLW,no keyword match
+700,Живой доспех [Living Armor] RLW,no keyword match
+337,Камень общения [Speaking Stone] RLW,no keyword match
+582,Кнут–щупальце Диррна [Dyrrn’s Tentacle Whip] RLW,no keyword match
+331,Движимая магией рука [Arcane propulsion arm] RLW,no keyword match
+381,Слизь Кирзина [Kyrzin’s Ooze] RLW,no keyword match
+435,Корона бехолдеров Белаширры [Belashyrra’s Beholder Crown] RLW,no keyword match
+310,Чароткань [Glamerweave] RLW,no keyword match
+472,Сфера аннигиляции [Sphere of annihilation] DMG14 DMG24,no keyword match
+7,Дыхательный пузырь [Breathing Bubble] EGW CRCN,no keyword match
+15,Искатель голоса [Vox Seeker] EGW,no keyword match
+29,Монета спуска [Coin of Delving] EGW,no keyword match
+75,Амулет пьяницы [Amulet of the Drunkard] EGW,no keyword match
+76,Брошь живого существа [Brooch of Living Essence] EGW,no keyword match
+740,Жезл возмездия [Rod of Retribution] EGW,no keyword match
+741,Кольцо затуманивания [Ring of Obscuring] EGW,manual review
+132,Очки распознавания объектов [Goggles of Object Reading] EGW,no keyword match
+145,Порошок наслаждения [Dust of Deliciousness] EGW,no keyword match
+866,Зелье максимальной мощи [Potion of Maximum Power] EGW,no keyword match
+475,Талисман абсолютного зла  [Talisman of ultimate evil] DMG14 DMG24,no keyword match
+541,Игла починки [Needle of Mending] EGW,no keyword match
+546,Клинок Ахерона [Acheron Blade] EGW,no keyword match
+778,Кольцо временного спасения [Ring of Temporal Salvation] EGW,manual review
+552,Оружие неминуемой гибели [Weapon of Certain Death] EGW,no keyword match
+793,Посох костяного когтя [Staff of the Ivory Claw] EGW,no keyword match
+690,Таранный щит [Battering Shield] EGW,no keyword match
+567,Убийца мертвецов [Corpse Slayer] EGW,no keyword match
+307,Фартук мясника [Butcher’s Bib] EGW,no keyword match
+699,Доспех последней битвы [Last Stand Armor] EGW,no keyword match
+873,Зелье возможностей [Potion of Possibility] EGW,no keyword match
+804,Волшебная палочка превращения  [Wand of polymorph] DMG14 DMG24,no keyword match
+476,Талисман сферы [Talisman of the sphere] DMG14 DMG24,no keyword match
+338,Камень рассеивания [Dispelling Stone] EGW,no keyword match
+584,Кровавый топор [Bloodaxe] EGW,no keyword match
+348,Магическая пушка [Arcane Cannon] EGW,no keyword match
+704,Охотничье пальто [Hunter’s Coat] EGW,no keyword match
+819,Посох дюнамантии [Staff of dunamancy] EGW,no keyword match
+368,Порошок реинкарнации [Reincarnation Dust] EGW,no keyword match
+604,Сокрушитель сумерек [Duskcrusher] EGW,no keyword match
+389,Сфера вуали [Orb of the Veil] EGW,no keyword match
+416,Бесконечный гримуар [Grimoire Infinitus] EGW,no keyword match
+417,Бутылка заклинаний [Spell Bottle] EGW,no keyword match
+477,Талисман чистого добра [Talisman of pure good] DMG14 DMG24,no keyword match
+454,Радужный венец [Wreath of the Prism] EGW,manual review
+418,Визор Данота [Danoth’s Visor] EGW,no keyword match
+427,Ключ лазутчика [Infiltrator’s Key] EGW,no keyword match
+444,Маяк Люксона [Luxon Beacon] EGW,no keyword match
+451,Покров вредителей [Verminshroud] EGW,no keyword match
+471,Сумрачная жемчужина [Nightfall Pearl] EGW,no keyword match
+721,Шкура дикого стража [Hide of the Feral Guardian] EGW,no keyword match
+489,Штормовой пояс [Stormgirdle] EGW,no keyword match
+893,Булава черной короны [Mace of the Black Crown] EGW,no keyword match
+894,Воля когтя [Will of the Talon] EGW,no keyword match
+607,Танцующий меч [Dancing sword] DMG14 DMG24,no keyword match
+902,Клинок разбитых зеркал [Blade of Broken Mirrors] EGW,no keyword match
+908,Кровавая смерть [The bloody end] EGW,no keyword match
+919,Плеть теней [Lash of Shadows] EGW,manual review
+920,Ползучий молотильщик [Grovelthrash] EGW,no keyword match
+923,Сеющий разорение [Ruin’s Wake] EGW,no keyword match
+929,Шелковая ненависть [Silken Spite] EGW,no keyword match
+531,Тёмный укус зимы [Winter’s Dark Bite] HT,no keyword match
+651,Драконий луч [Dragongleam] HDQ,no keyword match
+498,Кружка изобилия [Tankard of Plenty] HDQ,no keyword match
+59,Тепловой куб [Thermal Cube] IDRF,no keyword match
+403,Фолиант лидерства и влияния [Tome of leadership and influence] DMG14 DMG24,no keyword match
+64,Фонарь отслеживания [Lantern of Tracking] IDRF,no keyword match
+126,Орочий камень [Orc Stone] IDRF,manual review
+150,Пси-кристалл [Psi Crystal] IDRF,no keyword match
+195,Амулет Щитостража [Shield Guardian Amulet] IDRF,no keyword match
+232,Котёл изобилия [Cauldron of Plenty] IDRF,no keyword match
+235,Крючок рыбацкого восторга [Hook of Fisher’s Delight] IDRF,manual review
+281,Профессор Скант [Professor Skant] IDRF,manual review
+315,Абракадабрус [Abracadabrus] IDRF,manual review
+445,Мифаллар Итрина [Ythryn Mythallar] IDRF,no keyword match
+888,Свиток кометы [Scroll of the Comet] IDRF,no keyword match
+420,Гримуар молчаливого языка  [Tome of the stilled tongue] DMG14 DMG24,manual review
+889,Свиток призыва тараска [Scroll of Tarrasque Summoning] IDRF,manual review
+491,Белоснежный кодицилл [The Codicil of White] IDRF,no keyword match
+114,Маска зверя [Mask of the Beast] TOA,no keyword match
+280,Призрачный фонарь [Ghost Lantern] TOA,no keyword match
+322,Амулет чёрного черепа [Amulet of the Black Skull] TOA,manual review
+618,Закладка [Bookmark] TOA,manual review
+649,Боб [Bob] TOA,no keyword match
+650,Драконий длинный меч [Draconic Longsword] TOA,no keyword match
+500,Музыкальная шкатулка арканалота [Arcanaloth’s Music Box] TOA,no keyword match
+502,Окаменевшее яйцо грунга [Petrified Grung Egg] TOA,no keyword match
+404,Фолиант понимания [Tome of understanding] DMG14 DMG24,no keyword match
+507,Фрукт танцующей обезьяны [Dancing Monkey Fruit] TOA,no keyword match
+906,Кольцо зимы [Ring of Winter] TOA,manual review
+921,Посох Забытого [Staff of the Forgotten One] TOA,manual review
+438,Маска белого дракона [White Dragon Mask] ROT,no keyword match
+439,Маска зеленого дракона [Green Dragon Mask] ROT,no keyword match
+440,Маска красного дракона [Red Dragon Mask] ROT,no keyword match
+441,Маска синего дракона [Blue Dragon Mask] ROT,no keyword match
+614,Двуручный серебряный меч [Greater Silver Sword] MTF,no keyword match
+425,Инфернальный набор для верховой езды [Infernal Tack] MTF,manual review
+673,Панцирный доспех разума [Mind Carapace Armor] VGM,no keyword match
+405,Фолиант чистых мыслей [Tome of clear thought] DMG14 DMG24,no keyword match
+547,Клинок разума  [Mind Blade] VGM,no keyword match
+554,Плеть разума [Mind Lash] VGM,no keyword match
+691,Щит Дальнего Взора [Shield of Far Sight] VGM,no keyword match
+492,Граната Гномгарда [Gnomengarde Grenade] EKDC,no keyword match
+922,Рунный камень [Runestone] EKDC,no keyword match
+16,Капсула давления [Pressure Capsule] GOS,no keyword match
+52,Статуэтка для поклонения Секолаху [Sekolahian Worshiping Statuette] GOS,manual review
+61,Трубка воспоминаний [Pipe of Remembrance] GOS,no keyword match
+149,Проклятый камень удачи [Cursed Luckstone] GOS,no keyword match
+180,Шлем подводных действий [Helm of Underwater Action] GOS,no keyword match
+563,Топор берсерка [Berserker axe] DMG14 DMG24,no keyword match
+194,Амулет командования растениями [Charm of Plant Command] GOS,no keyword match
+206,Говорящий с камнями кристалл [Stonespeaker Crystal] OTA,no keyword match
+765,Волшебная палочка вязких шаров [Wand of Viscid Globs] OTA,no keyword match
+458,Самоцвет заклинаний [Spell Gem] OTA,no keyword match
+842,Кольцо-компас Грейвенхоллоу [Gravenhollow Compass Ring] OTA,no keyword match
+632,Несущая Рассвет [Dawnbringer] OTA,no keyword match
+272,Пивафви сопротивления огню [Piwafwi of Fire Resistance] OTA,no keyword match
+137,Пивафви (Эльфийский плащ) [Piwafwi (Cloak of Elvenkind)] OTA,no keyword match
+848,Бутилированное дыхание [Bottled Breath] POA,no keyword match
+516,Грозовой бумеранг [Storm Boomerang] POA,no keyword match
+530,Трезубец командования рыбами [Trident of fish command] DMG14 DMG24,no keyword match
+517,Дротик-искатель [Seeker Dart] POA,no keyword match
+224,Когти бурого увальня [Claws of the Umber Hulk] POA,no keyword match
+142,Полётное одеяние [Wingwear] POA,no keyword match
+283,Резервуар с аномалией [Weird Tank] POA,manual review
+155,Рюкзак с аэростатом [Balloon Pack] POA,no keyword match
+390,Сфера опустошения [Devastation Orb] POA,no keyword match
+612,Высекающий искры [Tinderstrike] POA,no keyword match
+617,Железный клык [Ironfang] POA,no keyword match
+634,Перст ветра [Windvane] POA,no keyword match
+636,Рассекатель орков [Orcsplitter] POA,no keyword match
+168,Туфли паука [Slippers of spider climbing] DMG14 DMG24,no keyword match
+643,Топитель [Drown] POA,no keyword match
+481,Утерянная корона Безилмеров [Lost Crown of Besilmer] POA,no keyword match
+656,Ощущающий драконов длинный меч [Dragon Sensing Longsword] POA,no keyword match
+526,Реззур  [Reszur] POA,no keyword match
+659,Секира землепроходца [Pathfinder’s Greataxe] POA,no keyword match
+229,Концертина [Concertina] LDR,no keyword match
+562,Счётчик костей  [Bonecounter] EKSDW,manual review
+111,Мантия змиев [Robe of Serpents] SKT,no keyword match
+774,Жезл Вониндода [Rod of the Vonindod] SKT,no keyword match
+217,Знамя руны Криг [Banner of the Krig Rune] SKT,no keyword match
+738,Волшебная палочка секретов [Wand of secrets] DMG14 DMG24,no keyword match
+565,Убийца великанов [Giant slayer] DMG14 DMG24,no keyword match
+221,Камень с руной Блод [Blod Stone] SKT,no keyword match
+223,Коготь с руной Вирм [Claw of the Wyrm Rune] SKT,no keyword match
+251,Молоток с руной Венн [Gavel of the Venn Rune] SKT,no keyword match
+260,Опал с руной Ильд [Opal of the Ild Rune] SKT,manual review
+312,Шар с руной Стейн [Orb of the Stein Rune] SKT,manual review
+329,Вымпел с руной Винд [Pennant of the Vind Rune] SKT,manual review
+358,Навигационный шар [Navigation Orb] SKT,no keyword match
+363,Осколок с руной Иса [Shard of the Ise Rune] SKT,manual review
+374,Раковина телепортации [Conch of Teleportation] SKT,manual review
+382,Слиток с руной Скёльд [Ingot of the Skold Rune] SKT,manual review
+566,Убийца драконов [Dragon slayer] DMG14 DMG24,no keyword match
+639,Секира Гурта [Gurt’s Greataxe] SKT,no keyword match
+884,Зелье размеров великана [Potion of Giant Size] SKT,no keyword match
+462,Скипетр Королнора [Korolnor Scepter] SKT,no keyword match
+648,Бедренная кость красного дракона [Dragon Thighbone Club] SKT,no keyword match
+495,Заводная собака [Clockwork Dog] SKT,no keyword match
+504,Пыль пикси [Pixie Dust] SKT,no keyword match
+927,Трон драконьих черепов [Wyrmskull Throne] SKT,no keyword match
+83,Весы гармонии [Balance of Harmony] TYP,no keyword match
+736,Волшебная палочка опутывания [Wand of Entangle] TYP,no keyword match
+93,Зовущий в ночи [Night Caller] TYP,manual review
+305,Удобный рюкзак Хеварда [Heward’s handy haversack] DMG14 DMG24,manual review
+96,Камень неудачи [Stone of Ill Luck] TYP,no keyword match
+524,Разрушающее остриё [Shatterspike] TYP,no keyword match
+192,Амулет защиты от изгнания [Amulet of Protection from Turning] TYP,no keyword match
+208,Грузный камень [Loadstone] TYP,no keyword match
+216,Зеркало прошлого [Mirror of the Past] TYP,no keyword match
+244,Мантия лета [Robe of Summer] TYP,no keyword match
+261,Орлиный свисток [Eagle Whistle] TYP,no keyword match
+273,Плащ адского пса [Hell Hound Cloak] TYP,no keyword match
+327,Браслет каменной магии  [Bracelet of Rock Magic] TYP,no keyword match
+583,Копьё злословия [Spear of Backbiting] TYP,no keyword match
+480,Универсальный растворитель [Universal solvent] DMG14 DMG24,no keyword match
+613,Вэйз [Waythe] TYP,manual review
+876,Зелье контроля разума [Potion of Mind Control] TYP,no keyword match
+654,Макуауитль [Macuahuitl] TYP,no keyword match
+501,Накидка белого дракона [White Dragon Cape] TYP,no keyword match
+655,Ни для чего не пригодный кинжал [Junky Dagger] TYP,no keyword match
+78,Бумажная птица [Paper Bird] WDH,no keyword match
+89,Дымный порох [Smokepowder] WDH,no keyword match
+746,Кольцо правды [Ring of Truth Telling] WDH,no keyword match
+751,Обгоревшая волшебная палочка снарядов [Charred Wand of Magic Missiles] WDH,no keyword match
+205,Глазная повязка пройдохи [Knave’s Eye Patch] WDH,no keyword match
+176,Фонарь обнаружения [Lantern of revealing] DMG14 DMG24,no keyword match
+215,Жетон Дозора [Badge of the Watch] WDH,manual review
+254,Наручи летающих кинжалов [Bracer of Flying Daggers] WDH,no keyword match
+270,Перо призыва диатримы [Feather of Diatryma Summoning] WDH,no keyword match
+343,Комплект одежды Лорда [Lord’s Ensemble] WDH,no keyword match
+829,Драконий посох Агерона [Dragonstaff of Ahghairon] WDH,no keyword match
+623,Лазурное лезвие [Azuredge] WDH,no keyword match
+840,Чёрный посох [Blackstaff] WDH,manual review
+900,Камень Голорра [Stone of Golorr] WDH,no keyword match
+845,Зелье бдительного отдыха [Potion of Watchful Rest] WDMM,no keyword match
+847,Зелье понимания [Potion of Comprehension] WDMM DMG24,no keyword match
+484,Хрустальный шар  [Crystal ball] DMG14 DMG24,no keyword match
+733,Посох цветов Уиллоу [Wyllow’s Staff of Flowers] WDMM,no keyword match
+53,Сундук консервации [Chest of Preserving] WDMM,no keyword match
+66,Шар с гонгом [Orb of Gonging] WDMM,no keyword match
+81,Венец совершенного человека [Circlet of human perfection] WDMM,no keyword match
+671,Мифрильная кольчужная рубаха Ванрака [Vanrak’s Mithral Shirt] WDMM,no keyword match
+183,Шлем-пропеллер [Propeller Helm] WDMM,no keyword match
+210,Додекаэдр судьбы [Dodecahedron of Doom] WDMM,no keyword match
+544,Кинжал слепого зрения [Dagger of Blindsight] WDMM,no keyword match
+284,Рог бесконечного лабиринта [Horn of the Endless Maze] WDMM,manual review
+311,Чаша командования водяными элементалями [Bowl of commanding water elementals] DMG14 DMG24,picker
+300,Сфера профессора [Professor Orb] WDMM,no keyword match
+826,Рогатое кольцо [Horned Ring] WDMM,no keyword match
+827,Скипетр взрыва [Blast Scepter] WDMM,no keyword match
+608,Тиарулай [Tearulai] WDMM,no keyword match
+412,Шлем Мэдгота [Maddgoth’s Helm] WDMM,no keyword match
+712,Щит с руной Увен [Shield of the Uven Rune] WDMM,no keyword match
+487,Чёрная кристаллическая табличка [Black Crystal Tablet] WDMM,no keyword match
+408,Чудесные краски Нолзура [Nolzur’s marvelous pigments] DMG14 DMG24,no keyword match
+490,Штурвал мародера [Helm of the Scavenger] WDMM,no keyword match
+494,Жемчужина обнаружения нежити [Pearl of Undead Detection] WDMM,no keyword match
+653,Кинжал гитарного соло [Dagger of Guitar Solos] WDMM,no keyword match
+843,Посох нефритового змея [Jade Serpent Staff] WDMM,manual review
+508,Череп пожирателя разума [Mind Flayer Skull] WDMM,no keyword match
+510,Шлем твердолобости Фалкира [Falkir’s Helm of Pigheadedness] WDMM,no keyword match
+392,Татуировка жизненной энергии [Lifewell Tattoo] TCE,manual review
+164,Татуировка жутких когтей [Eldritch claw tattoo] TCE,manual review
+303,Татуировка заклинания [Spellwrought Tattoo] TCE,no keyword match
+393,Татуировка защиты [Barrier Tattoo] TCE,manual review
+178,Шапка маскировки [Hat of disguise] DMG14 DMG24,no keyword match
+478,Татуировка кровавой ярости [Blood Fury Tattoo] TCE,manual review
+57,Татуировка маскарада [Masquerade Tattoo] TCE,manual review
+165,Татуировка обвивающей хватки [Coiling Grasp Tattoo] TCE,manual review
+394,Татуировка поглощения [Absorbing tattoo] TCE,manual review
+395,Татуировка призрачных шагов [Ghost Step Tattoo] TCE,manual review
+58,Татуировка просветителя [Illuminator’s Tattoo] TCE,manual review
+304,Татуировка с клеймом Царства Теней [Shadowfell Brand Tattoo] TCE,manual review
+928,Трость Рао [Crook of Rao] TCE,manual review
+1172,Универсальный инструмент [All-purpose tool] TCE,no keyword match
+1173,Флакон с кровью [Bloodwell Vial] TCE,no keyword match
+179,Шапка подводного дыхания [Cap of water breathing] DMG14 DMG24,no keyword match
+308,Фолиант души и плоти [Libram of Souls and Flesh] TCE,manual review
+189,Эмблема стража [Guardian Emblem] TCE,no keyword match
+771,Волшебная палочка сковывания  [Wand of binding] DMG14 DMG24,no keyword match
+410,Шлем блеска [Helm of brilliance] DMG14 DMG24,no keyword match
+181,Шлем понимания языков [Helm of comprehending languages] DMG14 DMG24,no keyword match
+182,Шлем телепатии  [Helm of telepathy] DMG14 DMG24,no keyword match
+915,Могучий слуга Леук-о [Mighty Servant of Leuk-o] TCE,manual review
+314,Шлем телепортации  [Helm of teleportation] DMG14 DMG24,no keyword match
+1174,"Щит +1, +2, +3 [Shield +1, +2 ,+3] DMG14",no keyword match
+711,Щит от заклинаний [Spellguard shield] DMG14 DMG24,no keyword match
+693,Щит притягивания снарядов [Shield of missile attraction] DMG14 DMG24,no keyword match
+674,Щит часового [Sentinel shield] DMG14 DMG24,no keyword match
+872,Эликсир здоровья [Elixir of health] DMG14 DMG24,no keyword match
+694,Эльфийская кольчуга [Elven chain] DMG14 DMG24,no keyword match
+739,Волшебная палочка снарядов [Wand of magic missiles] DMG14 DMG24,no keyword match
+186,Эльфийские сапоги [Boots of Elvenkind] DMG14 DMG24,no keyword match
+187,Эльфийский плащ  [Cloak of Elvenkind] DMG14 DMG24,no keyword match
+570,Язык пламени  [Flame tongue] DMG14 DMG24,no keyword match
+790,Посох защиты [Staff of defense] LMOP,no keyword match
+798,Посох паука [Spider staff] LMOP,no keyword match
+772,Волшебная палочка страха [Wand of fear] DMG14 DMG24,no keyword match
+527,Светоносная [Lightbringer] LMOP,no keyword match
+683,Драконий страж [Dragonguard] LMOP,no keyword match
+77,Брошь защиты [Brooch of shielding] DMG14 DMG24,no keyword match
+1175,"Боеприпас +1, +2, +3 [Ammunition +1, +2, +3] DMG14",no keyword match
+773,Волшебная палочка чудес [Wand of wonder] DMG14 DMG24,manual review
+485,Часы Сумеречного света [Witchlight Watch] WBW,no keyword match
+482,Флюгер Сумеречного света [Witchlight Vane] WBW,no keyword match
+367,Покачивающаяся кувшинка [Bobbing Lily Pad] WBW,no keyword match
+282,Разноцветная роза [Chromatic Rose] WBW,no keyword match
+107,Коррозийный порошок [Dust Of Corrosion] WBW,no keyword match
+817,Мистический посох [Eldritch Staff] WBW,no keyword match
+356,Махолёт полёта [Ornithopter of Flying] WBW,no keyword match
+151,Пыльца пикси [Pixie Dust] WBW,no keyword match
+852,Зелье преимущества [Potion of Advantage] WBW,no keyword match
+256,"Ножницы, отсекающие тени [Scissors Of Shadow Snipping ] WBW",no keyword match
+610,Взы-взы [Snicker-Snack] WBW,manual review
+605,Сталь [Steel] WBW,no keyword match
+564,Топор дровосека [Woodcutter’s Axe] WBW,no keyword match
+907,Котёл Иггвилв [Iggwilv’s Cauldron] WBW,manual review
+576,Вор девяти жизней [Nine lives stealer] DMG14 DMG24,no keyword match
+316,Аметистовый магнетит [Amethyst Lodestone] FTD,no keyword match
+569,Хрустальный клинок [Crystal Blade] FTD,no keyword match
+1176,Пояс из драконьей кожи [Dragonhide Belt] FTD,no keyword match
+616,Драконье копьё [Dragonlance] FTD SDQ,no keyword match
+548,Крыло дракона [Dragon Wing Bow] FTD,no keyword match
+94,Изумрудное перо [Emerald Pen] FTD,no keyword match
+646,Цеп Тиамат [Flail of Tiamat] FTD,no keyword match
+470,Статуэтка чудесной силы золотой канарейки [Gold Canary Figurine of Wondrous Power] FTD,manual review
+442,Маска черного дракона [Black dragon mask] HDQ,no keyword match
+449,Платиновый шарф [Platinum Scarf] FTD,no keyword match
+883,Зелье величия дракона [Potion of Dragon’s Majesty] FTD,no keyword match
+457,Рубин плетения [Ruby Weave Gem] FTD,no keyword match
+707,Сапфировый баклер [Sapphire Buckler] FTD,no keyword match
+642,Топазовый аннигилятор [Topaz Annihilator] FTD,no keyword match
+644,Хазирун [Hazirawn] HDQ,no keyword match
+188,Эмблема когтей [Insignia of Claws] HDQ,no keyword match
+74,Амулет защиты от обнаружения и поиска [Amulet of proof against detection and location] DMG14 DMG24,no keyword match
+86,Графин бесконечной воды  [Decanter of endless water] DMG14 DMG24,no keyword match
+766,Волшебная палочка зимы [Wand of winter] HDQ,no keyword match
+633,Оружие драконьего гнева [Dragon’s Wrath Weapon] FTD,no keyword match
+483,"Фокусировка, затронутая драконом  [Dragon-Touched Focus] FTD",no keyword match
+422,Драконий сосуд [Dragon Vessel] FTD,no keyword match
+486,Чешуйчатый орнамент [Scaled Ornament] FTD,manual review
+911,Маска королевы драконов [Mask of the dragon queen] ROT,no keyword match
+898,Драакхорн [Draakhorn] ROT,no keyword match
+543,Кинжал драконьего зуба [Dragontooth dagger] ROT,no keyword match
+525,Рассекатель [Hew] LMOP,no keyword match
+578,Дварфийский метатель [Dwarven thrower] DMG14 DMG24,no keyword match
+2,Бутылка с бесконечным кофе [Bottle of Boundless Coffee] SCC,no keyword match
+39,Плюшевый талисман Стриксхейвена [Cuddly Strixhaven Mascot] SCC,no keyword match
+4,Вымпел Стриксхейвена [Strixhaven Pennant] SCC,no keyword match
+172,Учебник Лорхолда [Lorehold Primer] SCC,no keyword match
+173,Учебник Призмари [Prismari Primer] SCC,no keyword match
+171,Учебник Квандрикса [Quandrix Primer] SCC,no keyword match
+174,Учебник Сильверквилла [Silverquill Primer] SCC,no keyword match
+170,Учебник Визерблума [Witherbloom Primer] SCC,no keyword match
+473,Сфера Мургаксора [Murgaxor’s Orb] SCC,no keyword match
+695,Демонический доспех [Demon armor] DMG14 DMG24,no keyword match
+1177,"Доспех +1, +2, +3 [Armor +1, +2, +3] DMG14",no keyword match
+698,Доспех из драконьей чешуи [Dragon scale mail] DMG14 DMG24,no keyword match
+262,Осколок Дальнего Предела [Far Realm Shard] TCE,no keyword match
+667,Доспех моряка [Mariner’s armor] DMG14 DMG24,no keyword match
+716,Доспех неуязвимости [Armor of invulnerability] DMG14 DMG24,no keyword match
+48,Серьга сообщения [Earring of Message] CRCN,no keyword match
+421,Драгоценность трёх молитв [Jewel of Three Prayers] CRCN,manual review
+24,Медаль мышц [Medal of Muscle] CRCN,no keyword match
+22,Медаль из ракушки [Medal of the Conch] CRCN,no keyword match
+26,Медаль небосклона [Medal of the Horizonback] CRCN,no keyword match
+23,Медаль лабиринта [Medal of the Maze] CRCN,no keyword match
+25,Медаль мясного пирога [Medal of the Meat Pie] CRCN,no keyword match
+21,Медаль болот [Medal of the Wetlands] CRCN,no keyword match
+27,Медаль остроумия [Medal of Wit] CRCN,no keyword match
+813,Кольцо красной ярости [Ring of Red Fury] CRCN,no keyword match
+705,Руидиевый доспех [Ruidium Armor] CRCN,no keyword match
+706,Руидиевый щит [Ruidium Shield] CRCN,no keyword match
+600,Руидиевое оружие [Ruidium Weapon] CRCN,no keyword match
+302,Табличка телепортации [Teleportation Tablet] CRCN,manual review
+678,Доспех сопротивления [Armor of resistance] DMG14 DMG24,no keyword match
+860,Противоядие крови ликантропа [Blood of the Lycanthrope Antidote] IMR,no keyword match
+306,Уздечка захвата [Bridle of Capturing] IMR,no keyword match
+861,Противоядие пыли мумии [Mummy Rot Antidote] IMR,no keyword match
+626,Меч гибели [Ruinblade] IMR,no keyword match
+862,Противоядие фессалтоксин [Thessaltoxin Antidote] IMR,no keyword match
+680,Доспех уязвимости  [Armor of vulnerability] DMG14 DMG24,no keyword match
+213,Жаровня командования огненными элементалями  [Brazier of commanding fire elementals] DMG14 DMG24,picker
+0,Амулет тёмного осколка [Dark Shard Amulet] XGE DMG24,no keyword match
+1,Бусина насыщения [Bead of Nourishment] XGE DMG24,no keyword match
+5,Говорящая кукла [Talking Doll] XGE WBW DMG24,no keyword match
+6,Горшок пробуждения [Pot of Awakening] XGE DMG24,no keyword match
+726,Дирижёрская палочка [Wand of conducting] XGE DMG24,no keyword match
+890,Адская машина Лума Безумного [The Infernal Machine of Lum the Mad] IMR,manual review
+660,Доспех быстрого снятия [Cast-Off Armor] XGE DMG24,no keyword match
+661,Дымящий доспех [Smoldering Armor] XGE DMG24,no keyword match
+9,Запасной глаз [Ersatz Eye] XGE DMG24,no keyword match
+193,Амулет здоровья [Amulet of health] DMG14 DMG24,no keyword match
+806,Жезл бдительности [Rod of alertness] DMG14 DMG24,no keyword match
+12,Износостойкая книга заклинаний [Enduring Spellbook] XGE DMG24,no keyword match
+13,Инструмент иллюзий [Instrument of Illusions] XGE DMG24,no keyword match
+14,Инструмент надписей [Instrument of Scribing] XGE WBW DMG24,no keyword match
+18,Кость шарлатана [Charlatan’s Die] XGE DMG24,no keyword match
+20,Кружка трезвости [Tankard of Sobriety] XGE DMG24,no keyword match
+28,Механистический амулет [Clockwork Amulet] XGE DMG24,no keyword match
+512,Несломимая стрела [Unbreakable Arrow] XGE,no keyword match
+513,Опрокидывающий боеприпас [Walloping Ammunition] XGE DMG24,no keyword match
+32,Освежающая бусина [Bead of Refreshment] XGE DMG24,no keyword match
+807,Жезл безопасности  [Rod of security] DMG14 DMG24,no keyword match
+514,Осенённый луной меч [Moon-Touched Sword] XGE DMG24,no keyword match
+727,Палочка пиротехники [Wand of Pyrotechnics] XGE DMG24,no keyword match
+728,Палочка улыбок [Wand of Smiles] XGE WBW,no keyword match
+729,Палочка хмурых взглядов [Wand of Scowls] XGE WBW,no keyword match
+35,Парфюм очарования [Perfume of Bewitching] XGE DMG24,no keyword match
+37,Плащ множества стилей [Cloak of Many Fashions] XGE WBW DMG24,no keyword match
+38,Плутовской замок [Lock of Trickery] XGE DMG24,no keyword match
+730,Посох птичьего щебета [Staff of Birdcalls] XGE DMG24,no keyword match
+731,Посох украшения [Staff of Adornment] XGE DMG24,no keyword match
+732,Посох цветов [Staff of Flowers] XGE DMG24,no keyword match
+830,Жезл величественной мощи [Rod of lordly might] DMG14 DMG24,manual review
+42,Развевающийся плащ [Cloak of Billowing] XGE DMG24,no keyword match
+43,Рог беззвучного сигнала [Horn of Silent Alarm] XGE DMG24,no keyword match
+44,Рубин боевого мага [Ruby of the war mage] XGE DMG24,manual review
+45,Самочинящаяся одежда [Clothes of Mending] XGE DMG24,no keyword match
+46,Сапоги ложных следов [Boots of False Tracks] XGE DMG24,no keyword match
+662,Сверкающий доспех [Armor of Gleaming] XGE DMG24,no keyword match
+47,Свеча глубин [Candle of The Deep] XGE DMG24,no keyword match
+49,Складной шест [Pole of Collapsing] XGE WBW DMG24,no keyword match
+50,Слуховой рог [Ear Horn of Hearing] XGE DMG24,no keyword match
+51,Срастающаяся верёвка [Rope of Mending] XGE DMG24,no keyword match
+831,Жезл воскрешения [Rod of resurrection] DMG14 DMG24,no keyword match
+54,Сфера времени [Orb of Time] XGE DMG24,no keyword match
+55,Сфера направления [Orb of Direction] XGE WBW DMG24,no keyword match
+419,Гамак миров [Hammock of Worlds] JRC,manual review
+434,Компактный гамак миров [Lesser Hammock of Worlds] JRC,manual review
+56,Таинственный ключ [Mystery Key] XGE DMG24,no keyword match
+60,Трость ветерана [Veteran’s Cane] XGE DMG24,no keyword match
+62,Трубка дымных чудовищ [Pipe of Smoke Monsters] XGE WBW DMG24,no keyword match
+63,Удобный мешочек специй Хеварда [Heward’s Handy Spice Pouch] XGE DMG24,no keyword match
+67,Шест рыболовства [Pole of Angling] XGE DMG24,no keyword match
+68,Шлем ужаса [Dread Helm] XGE WBW DMG24,no keyword match
+69,Шляпа волшебства [Hat of Wizardry] XGE DMG24,no keyword match
+242,Магический руль [Spelljamming helm] SAS,no keyword match
+345,Костюм рыбы [Fish suit] SAS,no keyword match
+166,Теллурий Дикого космоса [Wildspace orrery] SAS,no keyword match
+70,Шляпа вредителей [Hat of Vermin] XGE DMG24,manual review
+808,Жезл поглощения [Rod of absorption] DMG14 DMG24,no keyword match
+663,Щит экспрессии [Shield of Expression] XGE DMG24,no keyword match
+775,Жезл правления [Rod of rulership] DMG14 DMG24,no keyword match
+839,Таларит [Talarith] SAS,manual review
+1178,Жезл хранителя договора [Rod of the pact keeper] DMG14 DMG24,no keyword match
+122,Ножной браслет хождения [Anklet of walking] DDHC-SE,no keyword match
+177,Хитиновый доспех [Chitinous armor] DDHC-SE,no keyword match
+109,Кубок красок [Chalice of colors] DDHC-SE,no keyword match
+79,Бутыль лунного света [Bottle of moonlight] DDHC-SE,no keyword match
+118,Меха ветров [Bellows of breezes] DDHC-SE,no keyword match
+190,Якорь мореходства [Anchor of seafaring] DDHC-SE,no keyword match
+776,Жезл щупалец [Tentacle rod] DMG14 DMG24,no keyword match
+423,Железная фляга  [Iron flask] DMG14 DMG24,picker
+214,Железные ленты Биларро [Iron bands of Bilarro] DMG14 DMG24,no keyword match
+320,Амулет планов [Amulet of the planes] DMG14 DMG24,no keyword match
+90,Жемчужина силы [Pearl of power] DMG14 DMG24,no keyword match
+539,Жестокое оружие [Vicious weapon] DMG14 DMG24,no keyword match
+701,Живой щит [Animated shield] DMG14 DMG24,no keyword match
+905,Книга мерзкой тьмы (разновидность) [Book of Vile Darkness (Variant)] KGV,no keyword match
+263,Осколок Кселуана [Shard of Xeluan] KGV,no keyword match
+369,Портрет Константори [Constantori's Portrait] KGV,no keyword match
+464,Солитер раскола [Shard Solitaire] KGV,no keyword match
+469,Солитер раскола (Чёрный сапфир) [Shard Solitaire (Black sapphire)] KGV,no keyword match
+465,Солитер раскола (Алмаз) [Shard Solitaire (Diamond)] KGV,no keyword match
+466,Солитер раскола (Гранат) [Shard Solitaire (Jacinth)] KGV,no keyword match
+467,Солитер раскола (Радужный жемчуг) [Shard Solitaire (Rainbow pearl)] KGV,no keyword match
+468,Солитер раскола (Рубин) [Shard Solitaire (Ruby)] KGV,no keyword match
+92,Заполярные сапоги [Boots of the winterlands] DMG14 DMG24,no keyword match
+635,Приносящая ночь [Nightbringer] MC2,no keyword match
+619,Защитник [Defender] DMG14 DMG24,no keyword match
+377,Руль летающей крепости [Flying Citadel Helm] SDQ,no keyword match
+237,Лесной покров кагонести [Kagonesti Forest Shroud] SDQ,no keyword match
+335,Зеркало отражённого прошлого [Mirror of Reflected Pasts] SDQ,no keyword match
+864,Зелье газообразной формы  [Potion of gaseous form] DMG14 DMG24,no keyword match
+463,Скрижаль повторного пробуждения [Tablet of Reawakening] HaT,no keyword match
+620,Клинок Красного Волшебника [Red Wizard Blade] HaT,no keyword match
+456,Рог Манящей Смерти [Horn of Beckoning Death] HaT,manual review
+838,Посох Туда-Сюда [Hither-Thither Staff] HaT,no keyword match
+488,Шлем разъединения [Helm of Disjunction] HaT,no keyword match
+865,Зелье героизма  [Potion of heroism] DMG14 DMG24,no keyword match
+874,Зелье долголетия [Potion of longevity] DMG14 DMG24,no keyword match
+849,Зелье дружбы с животными [Potion of animal friendship] DMG14 DMG24,no keyword match
+875,Зелье живучести  [Potion of vitality] DMG14 DMG24,no keyword match
+414,Аппарат Квалиша [Apparatus of Kwalish] DMG14 DMG24,no keyword match
+846,Зелье лазания [Potion of climbing] DMG14 DMG24,no keyword match
+877,Зелье лечения [Potion of healing] DMG14 DMG24 DMG24,no keyword match
+878,Зелье невидимости [Potion of invisibility] DMG14 DMG24,no keyword match
+867,Зелье неуязвимости [Potion of invulnerability] DMG14 DMG24,no keyword match
+497,Кристалл Края [End Crystal] MC3,no keyword match
+493,Жемчуг Края [Ender Pearl] MC3,no keyword match
+850,Зелье огненного дыхания [Potion of fire breath] DMG14 DMG24,no keyword match
+925,Тесло Аннама [Adze of Annam] BPGG,no keyword match
+697,Доспех защиты [Armor of Safeguarding] BPGG,no keyword match
+892,Благотворный браслет Бигби [Bigby’s Beneficent Bracelet] BPGG,manual review
+581,Клинок кровопролития [Bloodshed Blade] BPGG,no keyword match
+231,Корона Несущего Гнев [Crown of the Wrath Bringer] BPGG,no keyword match
+225,Когти Искателя [Delver’s Claws] BPGG,no keyword match
+296,Светящийся рунический пигмент [Glowrune Pigment] BPGG,no keyword match
+415,Арфа позолоченного изобилия [Harp of Gilded Plenty] BPGG,manual review
+509,Шлем совершенного потенциала [Helm of Perfect Potential] BPGG,manual review
+553,Плеть жертвоприношения [Lash of Immolation] BPGG,no keyword match
+615,Длинный лук исцеляющего очага [Longbow of the Healing Hearth] BPGG,no keyword match
+601,Светящийся Разрушитель [Lucent Destroyer] BPGG,no keyword match
+353,Мантия Мистраля [Mistral Mantle] BPGG,no keyword match
+339,Клубящийся венок [Nimbus Coronet] BPGG,manual review
+474,Сфера Скориуса [Orb of Skoraeus] BPGG,no keyword match
+211,Доисторические статуэтки чудесной силы [Prehistoric Figurines of Wondrous Power] BPGG,no keyword match
+622,Крик Жнеца [Reaper’s Scream] BPGG,no keyword match
+812,Кольцо дружелюбия [Ring of Amity] BPGG,no keyword match
+321,Амулет святилища [Sanctum Amulet] BPGG,no keyword match
+722,Щит пылающего дредноута [Shield of the Blazing Dreadnought] BPGG,no keyword match
+792,Посох Корневых Холмов [Staff of the Rooted Hills] BPGG,no keyword match
+717,Кираса камнелома [Stonebreaker’s Breastplate] BPGG,no keyword match
+577,Громобой [Thunderbuss] BPGG,no keyword match
+199,Боевой рог доблести [War Horn of Valor] BPGG,no keyword match
+294,Сапоги странника [Wayfarer’s Boots] BPGG,no keyword match
+376,Рукавицы Змеепохитителя [Wyrmreaver Gauntlets] BPGG,no keyword match
+677,Доспех Зефира [Zephyr Armor] BPGG,no keyword match
+851,Зелье подводного дыхания [Potion of water breathing] DMG14 DMG24,no keyword match
+879,Зелье полёта [Potion of flying] DMG14 DMG24,no keyword match
+255,Наручи стремительности [Bracers of Celerity] PBSO,no keyword match
+365,Плащ увеличения [Cape of Enlargement] PBSO,no keyword match
+537,Гроза свежевателей [Flayer Slayer] PBSO,no keyword match
+559,Сияющий клевец [Luminous War Pick] PBSO,no keyword match
+233,Кристалл разума [Mind Crystal] PBSO,no keyword match
+880,Зелье силы великана [Potion of giant strength] DMG14 DMG24,no keyword match
+357,Мозговая шапка [Mindblasting Cap] PBSO,no keyword match
+344,Корона стража разума [Mindguard Crown] PBSO,no keyword match
+330,Грязевая башня [Mudslick Tower] PBSO,manual review
+853,Зелье псионической стойкости [Potion of Psionic Fortitude] PBSO,no keyword match
+743,Кольцо оратора [Ring of the Orator] PBSO,no keyword match
+1179,Посох паука [Spider Staff] PBSO,no keyword match
+1180,Посох защиты [Staff of Defense] PBSO,no keyword match
+881,Зелье скорости [Potion of speed] DMG14 DMG24,no keyword match
+855,Зелье сопротивления [Potion of resistance] DMG14 DMG24,no keyword match
+250,Мимир [Mimir] PAM,no keyword match
+148,Портальный компас [Portal Compass] PAM,no keyword match
+160,Сенсорный камень [Sensory Stone] PAM,manual review
+534,Булава кары [Mace of smiting] DMG14 DMG24,no keyword match
+856,Зелье увеличения [Potion of growth] DMG14 DMG24,no keyword match
+868,Зелье уменьшения [Potion of diminution] DMG14 DMG24,no keyword match
+854,Зелье силы холмового великана [Potion of hill giant strength] DMG14,no keyword match
+696,Доспех Антимагии [Antimagic Armor] BMT,no keyword match
+665,Доспех грибковых спор [Armor of Fungal Spores] BMT,no keyword match
+669,Доспехи падшего [Armor of the Fallen] BMT,no keyword match
+668,Доспехи невесомости [Armor of Weightlessness] BMT,no keyword match
+702,Заводные доспехи [Clockwork Armor] BMT,no keyword match
+528,Секира кровавой ярости [Bloodrage Greataxe] BMT,no keyword match
+575,Боеприпасы кровавого искателя [Bloodseeker Ammunition] BMT,no keyword match
+676,Щит-бумеранг [Boomerang Shield] BMT,no keyword match
+549,Лук Воспламенения [Bow of Conflagration] BMT,no keyword match
+586,Лук мелодий [Bow of Melodies] BMT,no keyword match
+529,Сушёная пиявка [Dried Leech] BMT,manual review
+682,Доспехи фей [Feywrought Armor] BMT,no keyword match
+599,Оружие разрушения силы [Forcebreaker Weapon] BMT,no keyword match
+681,Доспехи Мрака [Gloomwrought Armor] BMT,no keyword match
+568,Хватающий кнут [Grasping Whip] BMT,no keyword match
+592,Молот рунного фокуса [Hammer of Runic Focus] BMT,no keyword match
+675,Щит черепахи [Shield of the Tortoise] BMT,no keyword match
+523,Праща ниспровержения великанов [Sling of Giant Felling] BMT,no keyword match
+1181,Обмотки безоружного мастерства [Wraps of Unarmed Prowess] BMT,no keyword match
+519,Крылатые боеприпасы [Winged Ammunition] BMT,no keyword match
+609,Трезубец зова приливов [Tidecaller Trident] BMT,no keyword match
+629,Меч Плановых Измерений [Sword of the Planes] BMT,no keyword match
+571,Боевая кирка камнетворца [Stonemaker War Pick] BMT,no keyword match
+579,Зловещий Коготь [Baleful Talon] BMT,no keyword match
+684,Кираса Баланса [Breastplate of Balance] BMT,no keyword match
+396,Тиара кружащихся комет [Crown of Whirling Comets] BMT,no keyword match
+301,Сфера разрыва донжона [Donjon’s Sundering Sphere] BMT,manual review
+724,Эгида Эвриаллы [Euryale’s Aegis] BMT,no keyword match
+88,Драгоценный камень баснописца [Fabulist Gem] BMT,no keyword match
+580,Клинок дурака [Fool’s Blade] BMT,no keyword match
+558,Сверкающий Лунный Лук [Glimmering Moonbow] BMT,no keyword match
+443,Маска Шута [Jester’s Mask] BMT,no keyword match
+670,Латы Рыцарского Братства [Plate of Knight’s Fellowship] BMT,no keyword match
+744,Кольцо остроумия Головоломщика [Ring of Puzzler’s Wit] BMT,no keyword match
+869,Зелье чтения мыслей [Potion of mind reading] DMG14 DMG24,no keyword match
+805,Жезл адского пламени [Rod of Hellish Flames] BMT,no keyword match
+245,Мантия плута [Rogue’s Mantle] BMT,no keyword match
+557,Разрушающий цеп [Ruinous Flail] BMT,no keyword match
+85,Взрывные очки [Blasted Goggles] BMT,no keyword match
+204,Вопящие поножи [Shrieking Greaves] BMT,no keyword match
+104,Колода карточного шулера [Card Sharp’s Deck] BMT,no keyword match
+342,Колода измерений [Deck of Dimensions] BMT,manual review
+102,Колода всякой всячины [Deck of Miscellany] BMT,no keyword match
+341,Колода диких карт [Deck of Wild Cards] BMT,no keyword match
+428,Колода ещё больших вещей  [Deck of Many More Things] BMT,manual review
+105,Колода чудес [Deck of Wonder] BMT,manual review
+227,Колода оракула [Deck of Oracles] BMT,no keyword match
+594,Ножницы отсекающие судьбу [Fate Cutter Shears] BMT,no keyword match
+1182,Колода сдающего судьбу [Fate Dealer’s Deck] BMT,no keyword match
+101,Карточный домик [House of Cards] BMT,manual review
+479,Телескопический транспортёр [Telescopic Transporter] BMT,manual review
+503,Печатка мудреца [Sage’s Signet] BMT,no keyword match
+413,Шлем-череп [Skull Helm] BMT,no keyword match
+828,Веретено судьбы [Spindle of Fate] BMT,no keyword match
+532,Арбалет звёздострел [Starshot Crossbow] BMT,no keyword match
+800,Солнечный посох [Sun Staff] BMT,no keyword match
+679,Доспех странника пустоты [Voidwalker Armor] BMT,manual review
+267,Отмычка воителя [Warrior’s Passkey] BMT,no keyword match
+598,Оружие повеления Трона [Weapon of Throne’s Command] BMT,no keyword match
+857,Зелье яда [Potion of poison] DMG14 DMG24,no keyword match
+870,Зелье ясновидения [Potion of clairvoyance] DMG14 DMG24,no keyword match
+336,Зеркало похищения жизни [Mirror of life trapping] DMG14 DMG24,manual review
+424,Инструмент бардов  [Instrument of the bards] DMG14 DMG24,no keyword match
+446,Око Ззифу [The Eye of Xxiphu] AL,no keyword match
+218,Кадило контролирования воздушных элементалей [Censer of controlling air elementals] DMG14 DMG24,picker
+219,Камень зрения [Gem of seeing] DMG14 DMG24,no keyword match
+426,Камень Йоун [Ioun stone] DMG14 IMR AL00-06 DMG24,no keyword match
+535,Булава распада [Mace of disruption] DMG14 DMG24,no keyword match
+220,Камень контролирования земляных элементалей [Stone of controlling earth elementals] DMG14 DMG24,picker
+97,Камень сияния [Gem of brightness] DMG14 DMG24,no keyword match
+98,Камень удачи [Stone of good luck] DMG14,no keyword match
+99,Камень элементаля [Elemental gem] DMG14 DMG24,picker
+100,Камни послания [Sending stones] DMG14 DMG24,no keyword match
+545,Кинжал яда [Dagger of venom] DMG14 DMG24,no keyword match
+621,Клинок удачи [Luck blade] DMG14 DMG24,no keyword match
+340,Ковёр-самолёт [Carpet of flying] DMG14 DMG24,no keyword match
+103,Колода иллюзий [Deck of illusions] DMG14 DMG24,manual review
+429,Колода многих вещей [Deck of many things] DMG14 DMG24,manual review
+536,Булава ужаса [Mace of terror] DMG14 DMG24,no keyword match
+433,Колодец многих миров [Well of many worlds] DMG14 DMG24,no keyword match
+228,Колокольчик открывания [Chime of opening] DMG14 DMG24,no keyword match
+106,Колчан Элонны [Quiver of Ehlonna] DMG14 DMG24,no keyword match
+777,Кольцо влияния на животных [Ring of animal influence] DMG14 DMG24,no keyword match
+779,Кольцо защиты [Ring of protection] DMG14 DMG24,no keyword match
+742,Кольцо защиты разума [Ring of mind shielding] DMG14 DMG24,no keyword match
+832,Кольцо командования элементалями  [Ring of elemental command] DMG14 DMG24,no keyword match
+833,Кольцо невидимости  [Ring of invisibility] DMG14 DMG24,no keyword match
+834,Кольцо отражения заклинаний [Ring of spell turning] DMG14 DMG24,no keyword match
+814,Кольцо падающих звёзд [Ring of shooting stars] DMG14 DMG24,manual review

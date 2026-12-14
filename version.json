@@ -1,10 +1,1 @@
-{
-  "version": "2026.12.14.25",
-  "phase": 25,
-  "updatedAt": "2026-12-14T14:22:00+03:00",
-  "changes": [
-    "Proficiency add/remove is consistently applied to derived character mechanics",
-    "Weapon proficiency matching fixed for full category labels and specific weapon names",
-    "Complete PHB 2014 standard weapon catalog and canonical metadata audit"
-  ]
-}
+{"version": "2026.12.14.33", "phase": 33}
