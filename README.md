@@ -36,3 +36,25 @@ No database schema migration is required. Existing Supabase keys and internal `m
 
 ## Phase 22: полный каталог базового снаряжения
 Исправлена видимость базового снаряжения в фильтрах магазина. Добавлены быстрые переключатели категорий: оружие, доспехи и щиты, снаряжение приключенца, магические предметы. Добавлен полный стандартный список 5e 2014: простое и воинское рукопашное/дальнобойное оружие, свойства, урон, стоимость и вес; добавлен щит с +2 КД. Существующие записи совпадающих предметов обновляются без дублирования и с сохранением ID.
+
+
+## Phase 23 — weapon ability selection, attack animation, and creation audit
+
+- Combat weapon rows now expose a Strength/Dexterity selector for finesse weapons. The same choice is available for base monk weapons under the 2014 Monk weapon rule. Ranged weapons use Dexterity; ordinary melee weapons use Strength; thrown melee weapons retain the melee weapon ability unless finesse allows Dexterity.
+- The selected ability is used consistently for attack bonus and weapon damage modifier. Existing weapon proficiency, proficiency bonus, magic bonus, fighting styles, rage, and feat modifiers remain in the formula.
+- Attack resolution now animates the d20 result using the same rolling-value animation used by other rolls, and includes a Repeat Attack button that makes a fresh attack roll with the same mode and modifiers.
+- Bard 2014 starting equipment choice corrected to Diplomat's Pack or Entertainer's Pack. The builder now asks for one starting musical instrument and three distinct musical-instrument proficiencies.
+- Race creation review added explicit choices for Half-Elf's two skill proficiencies, Dwarf's artisan tool proficiency, Rock Gnome's tinker's tools, and Elf weapon proficiencies. Half-Elf's two skills and Bard's three instruments are validated before creation.
+- No Supabase schema changes. Existing character save format remains compatible; weapon ability overrides are stored in app state.
+- Validation: JavaScript syntax checked; ZIP integrity checked. Full interactive browser testing against Supabase was not performed.
+
+
+### Race review scope note
+The attached race dataset contains 39 races. This phase implements the explicit selectable proficiency choices identified in the PHB 2014 data (Half-Elf skills, Dwarf artisan tool, Elf subrace weapon proficiencies, Rock Gnome tinker's tools). The full trait list was reviewed for gaps, but this phase does not yet convert every passive/activated racial trait across all 39 races into automation (for example, Dragonborn ancestry selection/breath weapon, Halfling Lucky reroll, Variant Human feat choice, and several source-specific race traits remain separate follow-up work).
+
+## Phase 24 — аудит создания персонажа и фильтры существ
+- Проверен шаг 6 для всех 12 базовых классов PHB 2014, а также изобретателя (Tasha's) и дополнительного класса охотника на монстров, который не относится к базовому PHB 2014.
+- Исправлены варианты стартового снаряжения и недостающие боеприпасы: болты и стрелы выдаются соответствующими наборами; наборы священника/учёного приведены к вариантам соответствующих классов; у колдуна добавлен выбор дополнительного гарантированного простого оружия.
+- Добавлены классовые выборы владения инструментами на шаге 6: бард выбирает три разных музыкальных инструмента, изобретатель — один тип ремесленных инструментов. Существующие расовые и фоновые владения сохраняются; плут получает владение воровскими инструментами, изобретатель — воровскими и жестянщика.
+- В модальном окне добавления существ из бестиария появились фильтры по КО и типу существа, а также переключатель «Для моего класса / Все». В режиме класса список ограничивается типами существ, соответствующими призывным возможностям класса; ограничения конкретного заклинания (тип и максимальный КО) продолжают действовать.
+- Изменения хранятся в данных персонажа и локальном приложении; миграция Supabase не требуется.

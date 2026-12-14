@@ -1,6 +1,6 @@
 {
-  "version": "2026.12.14.26",
-  "updatedAt": "2026-12-14T11:10:00+01:00",
-  "phase": "22",
-  "notes": "Phase 22: complete PHB 2014 weapon catalogue, shield and visible shop category shortcuts; normalized basic gear category filters."
+  "version": "2026.12.14.24",
+  "updatedAt": "2026-12-14T13:40:00+03:00",
+  "phase": "24",
+  "notes": "Phase 24: audit and correct class starting equipment and class tool proficiencies; add creature filters by CR, type, and class availability in the prepared-creature bestiary picker."
 }
