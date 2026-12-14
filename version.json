@@ -1,6 +1,6 @@
 {
-  "version": "2026.12.14.25",
-  "updatedAt": "2026-12-14T10:30:00+01:00",
-  "phase": "21",
-  "notes": "Charn1k Phase 21: added PHB 2014 basic adventuring equipment, tools, kits, spellcasting foci, containers, ammunition, supplies and consumables to shop and inventory."
+  "version": "2026.12.14.26",
+  "updatedAt": "2026-12-14T11:10:00+01:00",
+  "phase": "22",
+  "notes": "Phase 22: complete PHB 2014 weapon catalogue, shield and visible shop category shortcuts; normalized basic gear category filters."
 }
