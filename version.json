@@ -1,6 +1,6 @@
 {
-  "version": "2026.12.14.23",
-  "updatedAt": "2026-12-14T09:10:00+01:00",
-  "phase": "19",
-  "notes": "Charn1k Phase 19: hit/miss confirmation for weapon and spell attacks; damage is rolled only on hit; critical hits double damage dice."
+  "version": "2026.12.14.25",
+  "updatedAt": "2026-12-14T10:30:00+01:00",
+  "phase": "21",
+  "notes": "Charn1k Phase 21: added PHB 2014 basic adventuring equipment, tools, kits, spellcasting foci, containers, ammunition, supplies and consumables to shop and inventory."
 }
