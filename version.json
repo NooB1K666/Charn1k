@@ -1,6 +1,6 @@
 {
-  "version": "2026.12.10.20",
-  "updatedAt": "2026-12-10T13:23:00+03:00",
-  "phase": "17",
-  "notes": "Added XP add/subtract and manual class-level controls; Long Story Short v2 JSON import/export; four-page A4 character-sheet PDF layout based on the supplied reference."
+  "version": "2026.12.14.23",
+  "updatedAt": "2026-12-14T09:10:00+01:00",
+  "phase": "19",
+  "notes": "Charn1k Phase 19: hit/miss confirmation for weapon and spell attacks; damage is rolled only on hit; critical hits double damage dice."
 }
