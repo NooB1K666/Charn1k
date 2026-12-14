@@ -13331,7 +13331,7 @@ function createItemSummon29(){const c=getActiveChar(),ctx=window._itemSummon29,i
           ${levels.length === 0 ? `
             <div class="text-center py-6 space-y-2">
               <div class="text-sm text-muted">Нет подготовленных заклинаний или заговоров.</div>
-              <button onclick="closeModal();state.activeSheetTab='spells';render()" class="accent-soft px-3.5 py-1.5 rounded-xl text-xs font-semibold">Перейти во вкладку «Магия»</button>
+              <button onclick="closeModal();state.activeSheetTab='magic';render()" class="accent-soft px-3.5 py-1.5 rounded-xl text-xs font-semibold">Перейти во вкладку «Магия»</button>
             </div>
           ` : levels.map(lvl => `
             <div class="space-y-2">
@@ -13358,7 +13358,7 @@ function createItemSummon29(){const c=getActiveChar(),ctx=window._itemSummon29,i
                     </div>
                     <div class="flex items-center gap-1.5 shrink-0">
                       <button onclick="openRichSpellModal('${sp.id}')" class="surface border px-2.5 py-1.5 rounded-lg text-xs font-semibold">Инфо</button>
-                      ${ritualOptions3718(char,sp).length?`<button onclick="startRitual3718('${sp.id}')" class="surface border px-3 py-1.5 rounded-lg text-xs">Ритуал</button>`:''}
+                      ${ritualOptions3718(c,sp).length?`<button onclick="startRitual3718('${sp.id}')" class="surface border px-3 py-1.5 rounded-lg text-xs">Ритуал</button>`:''}
                   <button onclick="openCastModal('${sp.id}')" class="${d.nonProfArmorPenalty ? 'bg-red-500/20 text-red-300 border border-red-500/40' : 'accent-bg'} px-3 py-1.5 rounded-lg text-xs font-semibold">Каст</button>
                     </div>
                   </div>

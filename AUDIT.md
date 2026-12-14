@@ -118,3 +118,5 @@ Cantrip tier formulas, total character level, conditional Toll the Dead dice, sh
 
 ## Phase 37.23
 Regression: 29 test files passed. Clamp stale item charge balance before debit; reject invalid charge maxima and fractional balances. Unknown cantrips retain catalog formula rather than guessed scaling. Six new assertions. Browser, live cloud sync and full catalog verification remain pending.
+
+Phase 37.24: fixed undefined char in combat magic ritual button and empty-state navigation; added modal rendering regression.
