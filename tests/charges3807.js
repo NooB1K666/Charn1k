@@ -1,4 +1,4 @@
-const fs=require('fs'),assert=require('assert');const s=fs.readFileSync(__dirname+'/../index.html','utf8');const getAllItems=()=>[];eval(s.slice(s.indexOf('    function parseRechargeFormula'),s.indexOf('    function getAttunementLimit'))+`
+const fs=require('fs'),assert=require('assert');const s=fs.readFileSync(__dirname+'/../index.html','utf8');const getAllItems=()=>[],replicaSpell3814=()=>null;eval(s.slice(s.indexOf('    function parseRechargeFormula'),s.indexOf('    function getAttunementLimit'))+`
 const wand=getItemChargeSpec({desc:'У этой волшебной палочки 7 зарядов. Палочка ежедневно восстанавливает 1к6 + 1 заряд на рассвете.'});assert.equal(wand.max,7);assert.equal(wand.recharge.die,6);assert.equal(wand.recharge.modifier,1);assert(wand.dawn);
 assert.equal(getItemChargeSpec({desc:'Можно потратить 2 заряда.'}),null);
 assert.equal(getItemChargeSpec({desc:'У этого посоха есть 10 зарядов. Посох ежедневно восстанавливает 1к6 + 4 заряда на рассвете.'}).max,10);
