@@ -163,3 +163,66 @@ Six replica spell sources; attunement and infusion-local charges, dawn recharge.
 
 ### 38.15 regression
 Replica inventory charge counter and manual adjustment; shared debit balance normalization; dawn skips duplicate ordinary charge pool and zero-quantity replicas. 45 test files passed. Full catalog and interactive browser verification pending.
+
+## Phase 39.1
+Corrected upcast summon counts for animals, woodland beings and minor elementals; added conjure elemental configuration; reject stale spell picker context. 46 test files passed. Mixed groups and browser verification pending.
+
+## Phase 39.2a
+Summon cards: manual temporary HP replacement, damage absorbs temporary HP first, healing capped, integer validation, steel defender revival restriction retained. Browser untested.
+
+### Phase 39.2b
+Summon saves from statblock metadata or ability modifier; separate optional damage rolls for explicitly typed dice. 48 test files passed. Browser not tested; conditional damage and special actions remain manual.
+
+### 39.3
+Spell summon duration 60 game minutes for supported spells; elemental/fey loss of concentration retains uncontrolled creature until expiry. Existing saves without expiry remain manual. 49 test files passed; browser not tested.
+
+## Phase 39.4a
+Wildfire HP corrected to 5 + 5 × druid level; structured companion saving throws; unlimited Wild Shape at level 20; homunculus removed when infusion ends. 50 test files passed. Browser and remaining companion mechanics pending.
+
+### Phase 39.4b
+Preserve temporary HP during companion stat refresh; distinguish steel repair and protector temporary HP from damage rolls; dedicated protector roll. 51 test files passed. Browser untested; familiar lifecycle remains pending.
+
+## 39.4c
+Familiar dismissal and return, zero HP healing guard, replacement on new spell. Legacy tracker and browser checks pending.
+
+## 39.4d
+Chain invocation guidance and selection; manual steel defender replacement after long rest. No automatic invocation healing/DC or legacy tracker verification.
+
+## 39.5a
+Wild Shape duration in game minutes, expiry, Moon-only healing guard, stale animation guard and integer HP input. 54 test files passed. Mental stats, form defenses and browser verification pending.
+
+### 39.5b
+Form card mental scores, form saves and typed damage defenses. Existing 54 test files pass; skills, conditional defenses and browser verification remain pending.
+
+### 39.5c — навыки формы
+Добавлены 18 проверок навыков формы, сохранение владения и компетентности дикого облика, бонусы бестиария, отдельный расчёт превращения. 55 файлов тестов. Условные защиты и браузерная проверка остаются открытыми.
+
+### 39.6a
+Polymorph expires after 60 game minutes; previous concentration cleared on activation; rage resistance excluded during polymorph. Silver/adamantine conditional defenses require manual adjudication. Browser untested.
+
+### 39.6b
+Temporary HP absorbs damage before form HP; overflow reaches original HP; concentration zero-HP check respects active form. Browser and legacy tracker unverified.
+
+### 39.7
+Unified legacy summon cards with combat cards; guard inactive summon effects; Wild Shape feature adjudication guidance. 58 test files pass. Conditional features remain manual; no full browser interaction regression.
+
+## Phase 40.1
+Combat section shortcuts, explicit positive integer HP input, active-form healing, turn header simplified. 59 Node test files passed. Browser interaction not verified.
+
+## Phase 40.2
+Miss closes attack dialog directly; natural 1 guarded in handler; closing clears pending attack. 60 test files passed. Browser untested.
+
+### 40.3 — Атаки заклинаниями
+Натуральные 1/20, защита от повторного разрешения, скрыт преждевременный переброс урона. 61 файл тестов. Браузер не проверен.
+
+### 40.4
+Shared class action handler no longer enforces tracker turn economy; Action Surge spends its actual class resource without requiring tracker; slot picker no longer pre-spends bonus action. 62 test files passed. Other tracker-specific guards remain. Browser untested.
+
+### 40.5–40.6
+Removed tracker bonus/reaction and owner-turn guards for rage, opportunity attacks and spell objects; Mending button states one minute and no redundant confirmation. Mobile combat navigation scrolls horizontally, HP controls wrap and have 44px minimum height. 63 Node test files passed; browser not verified. Other confirmations retained where consequential.
+
+### 40.7 — Regression
+Legacy action and reaction handlers no longer reject repeated use based on turn counters. Incapacitation and resource checks retained. 64 Node test files passed; JS syntax passed. Chromium navigation blocked by environment policy (ERR_BLOCKED_BY_ADMINISTRATOR); visual and end-to-end testing deferred.
+
+## Mobile navigation
+Responsive drawer below 768px; desktop unchanged; existing export handlers reused.

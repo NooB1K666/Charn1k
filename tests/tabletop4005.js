@@ -1,0 +1,3 @@
+const fs=require('fs'),assert=require('assert');const s=fs.readFileSync(require('path').join(__dirname,'../index.html'),'utf8');
+for(const [a,b] of [['toggleBarbarianRage','usePaladinDivineSmite'],['useCombatObject','renderCombatObjects'],['performOpportunityAttack','getCombatActiveCharacter']]){const x=s.slice(s.indexOf('function '+a+'('),s.indexOf('function '+b+'(',s.indexOf('function '+a+'(')));assert(!x.includes('уже использовано'));assert(x.length>100);}
+assert(s.includes('class="battle-nav40'));assert(s.includes('min-height:44px'));assert(!s.includes("confirm('Подтвердите сотворение Починки"));console.log('tabletop guards and mobile CSS OK');

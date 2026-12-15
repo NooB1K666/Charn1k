@@ -143,6 +143,29 @@
       .grimoire-print-compact { column-count: 2; column-gap: 16px; }
       .grimoire-print-compact-item { break-inside: avoid; page-break-inside: avoid; border-bottom: 1px solid #ccc; padding: 6px 0; font-size: 11px; line-height: 1.35; }
     }
+    @media (max-width: 640px) {
+      .battle-nav40 { display:flex; flex-wrap:nowrap; overflow-x:auto; padding-bottom:6px; }
+      .battle-nav40 button { flex-shrink:0; min-height:44px; }
+      #battle40-health .flex.gap-2 { flex-wrap:wrap; }
+      #battle40-health .flex.gap-2 > button { min-height:44px; }
+      #hpDeltaInput { min-height:44px; }
+    }
+
+    #mobileMenuToggle, #mobileMenuLayer { display:none; }
+    @media screen and (max-width: 767px) {
+      #mainNav, #headerAuthBtn, .desktop-export { display:none !important; }
+      #brandBtn > span:last-child { display:inline; }
+      #mobileMenuToggle { display:flex; align-items:center; justify-content:center; width:44px; height:44px; border:1px solid var(--accent); border-radius:12px; color:var(--accent); }
+      #mobileMenuLayer:not([hidden]) { display:flex; position:fixed; inset:0; z-index:45; justify-content:flex-end; background:rgba(0,0,0,.62); }
+      #mobileMenuPanel { width:min(84vw,360px); height:100%; height:100dvh; overflow-y:auto; overscroll-behavior:contain; background:var(--bg-card); border-left:1px solid var(--border-color); border-radius:18px 0 0 18px; padding:12px 14px max(16px,env(safe-area-inset-bottom)); color:var(--text-primary); box-shadow:-12px 0 40px #0005; }
+      #mobileMenuPanel button { min-height:48px; }
+      .mobile-menu-row { display:flex; align-items:center; gap:14px; width:100%; text-align:left; padding:10px 12px; border-bottom:1px solid var(--border-color); font-size:16px; }
+      .mobile-menu-row svg { width:21px; height:21px; color:var(--accent); flex-shrink:0; }
+      .mobile-menu-row svg:last-child { margin-left:auto; color:var(--text-secondary); width:16px; }
+      .mobile-menu-row:disabled { opacity:.4; }
+      body.mobile-menu-open { overflow:hidden; }
+    }
+    @media print { #mobileMenuLayer, #mobileMenuToggle { display:none !important; } }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -184,8 +207,15 @@
       <button id="headerAuthBtn" onclick="openAuthModal()" class="px-2.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium flex items-center gap-1.5 whitespace-nowrap border elevated hover:opacity-90 transition shrink-0" title="Аккаунт и облачная синхронизация">
         <i data-lucide="user" class="w-4 h-4"></i><span class="hidden sm:inline">Войти</span>
       </button>
+      <button id="mobileMenuToggle" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobileMenuPanel"><i data-lucide="menu"></i></button>
     </div>
   </header>
+  <div id="mobileMenuLayer" hidden>
+    <aside id="mobileMenuPanel" role="dialog" aria-modal="true" aria-label="Меню Charn1k">
+      <div class="flex items-center justify-between mb-3"><strong class="accent-text">Charn1k</strong><button id="mobileMenuClose" aria-label="Закрыть меню" class="px-3"><i data-lucide="x"></i></button></div>
+      <div id="mobileMenuRows"></div>
+    </aside>
+  </div>
 
   <main id="appRoot" class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-4 sm:py-6 pb-24 no-print"></main>
   <div id="printBundleRoot" class="hidden p-6 max-w-5xl mx-auto text-black bg-white"></div>
@@ -9690,6 +9720,7 @@ function computeDerived(char) {
       if (window.lucide) lucide.createIcons();
     }
     function closeModal() {
+      window._pendingAttackResolution = null;
       clearRollAnimations();
       const root = document.getElementById('modalRoot'); root.classList.add('hidden'); root.classList.remove('flex');
     }
@@ -9771,11 +9802,11 @@ function computeDerived(char) {
       const natural20 = (natural.naturalRolls || []).includes(20);
       const natural1 = (natural.naturalRolls || []).includes(1);
       const note = advCount && disadvCount ? 'Преимущество и помеха взаимно аннулировались.' : [sysAdv.length ? `Преимущество: ${sysAdv.join(', ')}` : '', sysDisadv.length ? `Помеха: ${sysDisadv.join(', ')}` : ''].filter(Boolean).join(' · ');
-      window._pendingAttackResolution = { title, attackFormula, damageFormula, requestedMode, checkSystemDisadv, damageType, critical: natural20 };
+      window._pendingAttackResolution = { title, attackFormula, damageFormula, requestedMode, checkSystemDisadv, damageType, critical: natural20, natural1 };
       openModal(`<div class="p-4 space-y-4"><div class="flex items-center justify-between"><h3 class="font-bold text-lg">${esc(title)}</h3><button onclick="closeModal()">✕</button></div>
         <div class="surface border rounded-xl p-4 text-center"><div class="text-xs text-muted">Бросок атаки · ${esc(attackFormula)}</div><div id="attackRollAnimatedTotal" class="text-5xl font-black accent-text">${total}</div><div class="text-xs text-muted">${esc(r1.details)}${r2 ? ` · ${esc(r2.details)}` : ''}</div>${note ? `<div class="text-[11px] text-muted mt-2">${esc(note)}</div>` : ''}${natural20 ? '<div class="text-sm font-bold text-amber-400 mt-2">Критическое попадание! Натуральная 20</div>' : ''}${natural1 ? '<div class="text-sm font-bold text-red-400 mt-2">Натуральная 1: автоматический промах</div>' : ''}</div>
-        <p class="text-sm text-center">Подтвердите результат атаки относительно КД цели.</p>
-        <div class="grid grid-cols-2 gap-2"><button ${natural1 ? 'disabled' : ''} onclick="resolvePendingAttack(true)" class="bg-emerald-600 text-white py-3 rounded-xl font-bold disabled:opacity-40">Попал</button><button onclick="resolvePendingAttack(false)" class="bg-red-600 text-white py-3 rounded-xl font-bold">Не попал</button></div>
+        <p class="text-sm text-center">Мастер определяет попадание. Можно закрыть окно без подтверждения.</p>
+        <div class="grid grid-cols-2 gap-2"><button ${natural1 ? 'disabled' : ''} onclick="resolvePendingAttack(true)" class="bg-emerald-600 text-white py-3 rounded-xl font-bold disabled:opacity-40">Попал · урон</button><button onclick="resolvePendingAttack(false)" class="bg-red-600 text-white py-3 rounded-xl font-bold">Не попал</button></div>
         <button onclick="repeatPendingAttack()" class="w-full surface border py-2 rounded-xl text-sm font-semibold">↻ Повторить бросок атаки</button>
         <div class="text-[10px] text-muted text-center">Урон бросается только после подтверждения попадания. При натуральной 20 кости урона удваиваются.</div></div>`);
       addCombatLog(`${title}: атака ${total}${natural20 ? ' (нат. 20)' : natural1 ? ' (нат. 1)' : ''}`);
@@ -9790,9 +9821,10 @@ function computeDerived(char) {
     function resolvePendingAttack(hit) {
       const pending = window._pendingAttackResolution;
       if (!pending) return;
+      if (pending.natural1) hit = false;
       if (!hit) {
         addCombatLog(`${pending.title}: промах`); window._pendingAttackResolution = null;
-        openModal(`<div class="p-5 space-y-3 text-center"><div class="text-2xl font-black text-red-400">Промах</div><p class="text-sm text-muted">Урон не бросался.</p><button onclick="closeModal();render()" class="surface border rounded-xl px-5 py-2">Готово</button></div>`); return;
+        closeModal(); render(); return;
       }
       const formula = pending.critical ? doubleDamageDiceFormula(pending.damageFormula) : pending.damageFormula;
       const dmg = formula ? rollFormula(formula) : null;
@@ -10957,7 +10989,7 @@ function computeDerived(char) {
                       <div class="text-[10px] font-bold uppercase text-muted">Системные действия</div>
                       <div class="flex gap-1.5">
                         <button onclick="state.sheetHeaderMenuOpen=false;cloneCharacter('${char.id}')" class="flex-1 px-2.5 py-1.5 rounded-lg elevated border font-semibold">Клонировать</button>
-                        <button onclick="state.sheetHeaderMenuOpen=false;exportCharacterJson('${char.id}')" class="flex-1 px-2.5 py-1.5 rounded-lg elevated border font-semibold">Экспорт JSON · LSS</button>
+                        <button onclick="state.sheetHeaderMenuOpen=false;exportCharacterJson('${char.id}')" class="desktop-export flex-1 px-2.5 py-1.5 rounded-lg elevated border font-semibold">Экспорт JSON · LSS</button>
                       </div>
                     </div>
                   </div>
@@ -11010,8 +11042,8 @@ function computeDerived(char) {
           <div class="max-w-7xl mx-auto flex items-center justify-between gap-2 overflow-x-auto">
             <div class="flex items-center gap-2">
               <button onclick="saveState();showToast('Сохранено', 'success')" class="elevated border px-3 py-1.5 rounded-xl text-xs font-medium flex items-center gap-1.5"><i data-lucide="save" class="w-3.5 h-3.5"></i> Сохранить</button>
-              <button onclick="exportCharacterJson('${esc(char.id)}')" class="elevated border px-3 py-1.5 rounded-xl text-xs font-medium flex items-center gap-1.5"><i data-lucide="download" class="w-3.5 h-3.5"></i> Экспорт JSON · LSS</button>
-              <button onclick="openPrintBundleModal()" class="elevated border px-3 py-1.5 rounded-xl text-xs font-medium flex items-center gap-1.5"><i data-lucide="printer" class="w-3.5 h-3.5 text-amber-400"></i> Скачать PDF</button>
+              <button onclick="exportCharacterJson('${esc(char.id)}')" class="desktop-export elevated border px-3 py-1.5 rounded-xl text-xs font-medium flex items-center gap-1.5"><i data-lucide="download" class="w-3.5 h-3.5"></i> Экспорт JSON · LSS</button>
+              <button onclick="openPrintBundleModal()" class="desktop-export elevated border px-3 py-1.5 rounded-xl text-xs font-medium flex items-center gap-1.5"><i data-lucide="printer" class="w-3.5 h-3.5 text-amber-400"></i> Скачать PDF</button>
             </div>
             <div class="flex items-center gap-2">
               <button onclick="openDawn3812()" class="elevated border px-3 py-1.5 rounded-xl text-xs font-semibold">☀ Рассвет</button>
@@ -11246,10 +11278,6 @@ function computeDerived(char) {
       if (c.rageActive) { c.rageActive = false; addCombatLog('Ярость окончена'); showToast('Ярость окончена'); render(); return; }
       const r = c.classResources.find(x => x.id === 'rage');
       if (!r || (getClassLevelForMechanics(c,'barbarian')<20 && r.current < 1)) { showToast('Нет доступных использований Ярости', 'error'); return; }
-      if (state.combat?.combatants?.[state.combat.activeTurnIndex]?.characterId === c.id && state.combat.turnResources) {
-        if (!state.combat.turnResources.bonus) { showToast('Бонусное действие уже использовано', 'error'); return; }
-        state.combat.turnResources.bonus = false;
-      }
       if(getClassLevelForMechanics(c,'barbarian')<20) r.current--; if(c.activeConcentration) clearConcentrationEffects(c); c.rageActive = true; c.rageStartedRound = state.combat?.round || 0;
       addCombatLog('Вошёл в Ярость'); showToast('Ярость активирована: сопротивление дробящему, колющему и рубящему урону; бонус к урону в ближнем бою Силой'); render();
     }
@@ -11522,9 +11550,6 @@ function computeDerived(char) {
       if (f.cost === 'slot') {
         const available = Object.entries(c.spellSlots || {}).filter(([l,v]) => Number(l)>=1 && Number(l)<=9 && (Number(v.total)||0)>(Number(v.used)||0)).map(([l])=>Number(l)).sort((a,b)=>a-b);
         if (!available.length) { showToast('Нет доступных ячеек заклинаний', 'error'); return; }
-        const tr = state.combat?.turnResources;
-        const isActive = state.combat?.combatants?.[state.combat.activeTurnIndex]?.characterId === c.id;
-        if (isActive && tr && f.action === 'bonus') { if (!tr.bonus) { showToast('Бонусное действие уже использовано', 'error'); return; } tr.bonus = false; }
         const choices = available.map(l=>`<button onclick="confirmSubclassSlot('${f.key}',${l})" class="surface border rounded-lg p-2 w-full text-sm">${l}-й круг</button>`).join('');
         openModal(`<div class="p-4 space-y-3"><h3 class="font-bold">${f.name}</h3><p class="text-xs text-muted">Выберите ячейку заклинания.</p>${choices}<button onclick="closeModal()" class="w-full py-2 surface rounded-lg">Отмена</button></div>`);
         return;
@@ -11696,17 +11721,8 @@ function computeDerived(char) {
     }
 
     function consumeCharacterTurnAction(char, actionType, label) {
-      if(!state.combat?.active) return true;
-      if(actionType==='reaction') {
-        if(char.reactionUsed) { showToast('Реакция уже использована до начала вашего следующего хода','error'); return false; }
-        char.reactionUsed=true; return true;
-      }
-      const active=state.combat.combatants?.[state.combat.activeTurnIndex];
-      if(active?.characterId!==char?.id) { showToast(`${label}: можно использовать только в свой ход`,'error'); return false; }
-      const tr=state.combat.turnResources;
-      if(actionType==='action' && !tr?.action && (Number(tr?.actionSurgeActions)||0)>0) { tr.actionSurgeActions=Math.max(0,Number(tr.actionSurgeActions)-1); return true; }
-      if(!tr?.[actionType]) { showToast(actionType==='bonus'?'Бонусное действие уже использовано':'Основное действие уже использовано','error'); return false; }
-      tr[actionType]=false; return true;
+      // Tabletop helper: the player and DM adjudicate action economy.
+      return true;
     }
     function getBardInspirationDie(level) { return level>=15?12:level>=10?10:level>=5?8:6; }
     function grantBardicInspiration() {
@@ -11903,13 +11919,7 @@ function computeDerived(char) {
         adjustResource('second-wind',-1); return;
       }
       if(resId==='action-surge') {
-        if(!state.combat?.active) { showToast('Всплеск действий используется в боевом ходу','error'); return; }
-        const active=state.combat?.combatants?.[state.combat.activeTurnIndex];
-        if(state.combat?.active && active?.characterId!==c.id) { showToast('Всплеск действий можно использовать только в свой ход','error'); return; }
-        const turnKey=state.combat?.active?`${state.combat.round||0}:${state.combat.activeTurnIndex??'free'}`:'free';
-        if(c.actionSurgeTurnKey===turnKey) { showToast('Всплеск действий уже использован в этом ходу','error'); return; }
-        c.actionSurgeTurnKey=turnKey; r.current--;
-        if(active?.characterId===c.id && state.combat?.turnResources) state.combat.turnResources.actionSurgeActions=(Number(state.combat.turnResources.actionSurgeActions)||0)+1;
+        r.current--;
         addCombatLog('Воин: Всплеск действий — получает одно дополнительное действие в этом ходу');
         showToast('Всплеск действий использован: доступно дополнительное действие','success'); render(); return;
       }
@@ -12062,46 +12072,76 @@ function computeDerived(char) {
 
 // Phase 32: PHB companions and Wildfire Spirit.
 function companionOptions32(c){const out=[],l=id=>getClassLevelForMechanics(c,id),sub=id=>String(c.classes?.find(x=>x.classId===id)?.subclass||'').toLowerCase();if(l('ranger')>=3&&/повелител.*звер|beast master/.test(sub('ranger')))out.push(['classic','Зверь-спутник (PHB 2014)']);if(l('druid')>=2&&/дикого огня|wildfire/.test(sub('druid')))out.push(['wildfire','Дух дикого огня']);if(l('warlock')>=3&&/цепи|chain/i.test(c.selectedFeatures?.['warlock-pact-3']||''))out.push(['chain','Фамильяр договора цепи']);return out;}
-function buildCompanion32(c,k,m){const d=computeDerived(c),p=d.pb,r=getClassLevelForMechanics(c,'ranger'),l=getClassLevelForMechanics(c,'druid'),wis=d.mods.WIS;let sc;if(k==='wildfire'){sc={name:'Дух дикого огня',ac:13,hp:{max:10+5*l,current:10+5*l},size:'Маленький',creatureType:'Элементаль',speed:'30 фт., полёт 30 фт. (парение)',abilities:{STR:10,DEX:14,CON:14,INT:13,WIS:15,CHA:11},actions:[`Огненное семя. +${p+wis} к попаданию, дальность 60 фт. Попадание: 1к6+${p} урона огнём.`,`Огненная телепортация. Телепортация на 15 фт. Спасбросок Ловкости Сл ${8+p+wis}, 1к6+${p} урона огнём при провале.`],traits:['Иммунитет к огню, захвату, испугу, опутанности, очарованию и сбиванию с ног.','Команда бонусным действием; иначе Уклонение. Ход сразу после друида.'],expiresGameMinute30:(Number(c.gameMinutes30)||0)+60};}else if(m){sc={...m,bestiaryId:String(m.id),hp:{max:Number(m.hp),current:Number(m.hp)},creatureType:m.type};if(k==='classic'){sc.ac=Number(m.ac)+p;sc.hp.max=sc.hp.current=Math.max(Number(m.hp),4*r);sc.actions=(m.actions||[]).map(t=>t.replace(/([+-]\d+)\s+к попаданию/gi,(_,n)=>`+${Number(n)+p} к попаданию`).replace(/(\d+[кd]\d+)(?:\s*([+−-])\s*(\d+))?/gi,(all,dice,sign,n)=>`${dice}${(sign==='-'||sign==='−'?-Number(n):Number(n||0))+p>=0?'+':''}${(sign==='-'||sign==='−'?-Number(n):Number(n||0))+p}`));sc.traits=[...(m.traits||[]),`БМ хозяина +${p} к освоенным спасброскам и навыкам (учитывать вручную). Команда атаковать действием; с Дополнительной атакой хозяин может атаковать один раз.`,r>=11?'Звериная ярость: две атаки или Мультиатака.':''];}else{sc.summonSpellId='find-familiar';sc.traits=[...(m.traits||[]),'Договор цепи: при действии Атака хозяин может отказаться от одной атаки, чтобы фамильяр атаковал реакцией.'];}}else return null;return {...sc,companion31:k,summonSource:'Классовый компаньон',concentrationLinked:false};}
+function buildCompanion32(c,k,m){const d=computeDerived(c),p=d.pb,r=getClassLevelForMechanics(c,'ranger'),l=getClassLevelForMechanics(c,'druid'),wis=d.mods.WIS;let sc;if(k==='wildfire'){sc={name:'Дух дикого огня',ac:13,hp:{max:5+5*l,current:5+5*l},size:'Маленький',creatureType:'Элементаль',speed:'30 фт., полёт 30 фт. (парение)',abilities:{STR:10,DEX:14,CON:14,INT:13,WIS:15,CHA:11},actions:[`Огненное семя. +${p+wis} к попаданию, дальность 60 фт. Попадание: 1к6+${p} урона огнём.`,`Огненная телепортация. Телепортация на 15 фт. Спасбросок Ловкости Сл ${8+p+wis}, 1к6+${p} урона огнём при провале.`],traits:['Иммунитет к огню, захвату, испугу, опутанности, очарованию и сбиванию с ног.','Команда бонусным действием; иначе Уклонение. Ход сразу после друида.'],expiresGameMinute30:(Number(c.gameMinutes30)||0)+60};}else if(m){sc={...m,bestiaryId:String(m.id),hp:{max:Number(m.hp),current:Number(m.hp)},creatureType:m.type};if(k==='classic'){sc.ac=Number(m.ac)+p;sc.hp.max=sc.hp.current=Math.max(Number(m.hp),4*r);sc.actions=(m.actions||[]).map(t=>t.replace(/([+-]\d+)\s+к попаданию/gi,(_,n)=>`+${Number(n)+p} к попаданию`).replace(/(\d+[кd]\d+)(?:\s*([+−-])\s*(\d+))?/gi,(all,dice,sign,n)=>`${dice}${(sign==='-'||sign==='−'?-Number(n):Number(n||0))+p>=0?'+':''}${(sign==='-'||sign==='−'?-Number(n):Number(n||0))+p}`));sc.traits=[...(m.traits||[]),`БМ хозяина +${p} к освоенным спасброскам и навыкам (учитывать вручную). Команда атаковать действием; с Дополнительной атакой хозяин может атаковать один раз.`,r>=11?'Звериная ярость: две атаки или Мультиатака.':''];}else{sc.summonSpellId='find-familiar';sc.traits=[...(m.traits||[]),'Договор цепи: при действии Атака хозяин может отказаться от одной атаки, чтобы фамильяр атаковал реакцией.'];}}else return null;return {...sc,companion31:k,summonSource:'Классовый компаньон',concentrationLinked:false};}
 function openCompanion32(k){const c=getActiveChar();if(!companionOptions32(c).some(x=>x[0]===k))return;if(k==='wildfire')return createCompanion32(k);const names=/^(бес|имп|квазит|псевдодракон|спрайт|кошка|крыса|сова|ворон|летучая мышь|лягушка|краб|паук|куница|ящерица|осьминог|морской конёк|ястреб|рыба|змея)$/i;window._comp32=getAllBestiary().filter(m=>k==='classic'?/зверь/i.test(m.type)&&/крошеч|маленьк|средн/i.test(m.size)&&parseCRValue(m.cr)<=.25&&!m.isNamedNPC:names.test(m.name));openModal(`<div class="p-4 space-y-2"><h3>Выберите компаньона</h3>${window._comp32.map((m,i)=>`<button class="surface border rounded p-2" onclick="createCompanion32('${k}',${i})">${esc(m.name)}</button>`).join(' ')}</div>`);}
-function createCompanion32(k,i){const c=getActiveChar();if(!companionOptions32(c).some(x=>x[0]===k))return;const sc=buildCompanion32(c,k,window._comp32?.[i]);if(!sc)return;const list=c.summonedCreatures||=[];if(k==='classic'&&list.some(x=>['classic','land','sea','sky'].includes(x.companion31)))return showToast('Сначала уберите прежнего спутника');if(k==='chain'&&!confirm('Подтвердите сотворение Поиска фамильяра и расход компонентов (10 зм).'))return;if(k==='wildfire'){syncMartialResources(c);const res=c.classResources.find(x=>x.id==='wild-shape');if(!res||res.current<1)return showToast('Нет использований дикого облика');if(getClassLevelForMechanics(c,'druid')<20)res.current--;c.summonedCreatures=list.filter(x=>x.companion31!=='wildfire');}else if(k==='chain')c.summonedCreatures=list.filter(x=>x.summonSpellId!=='find-familiar');sc.id='comp32-'+Date.now();c.summonedCreatures.push(sc);closeModal();render();}
-function syncCompanions32(c){for(const sc of c.summonedCreatures||[]){const k=sc.companion31;if(!k||['wild','chain'].includes(k))continue;const m=k==='classic'?getAllBestiary().find(x=>String(x.id)===sc.bestiaryId):null;const next=['classic','wildfire'].includes(k)?buildCompanion32(c,k,m):buildCompanion31(c,k);if(!next||!sc.hp)continue;const old=sc.hp,expiry=sc.expiresGameMinute30,id=sc.id;Object.assign(sc,next,{id,expiresGameMinute30:expiry});sc.hp.current=old.current===0?0:Math.max(0,Math.min(sc.hp.max,old.current+sc.hp.max-old.max));}c.summonedCreatures=(c.summonedCreatures||[]).filter(x=>x.companion31!=='wildfire'||x.hp?.current>0);}
+function createCompanion32(k,i){const c=getActiveChar();if(!companionOptions32(c).some(x=>x[0]===k))return;const sc=buildCompanion32(c,k,window._comp32?.[i]);if(!sc)return;const list=c.summonedCreatures||=[];if(k==='classic'&&list.some(x=>['classic','land','sea','sky'].includes(x.companion31)))return showToast('Сначала уберите прежнего спутника');if(k==='chain'&&!confirm('Подтвердите сотворение Поиска фамильяра и расход компонентов (10 зм).'))return;if(k==='wildfire'){syncMartialResources(c);const res=c.classResources.find(x=>x.id==='wild-shape');if(getClassLevelForMechanics(c,'druid')<20){if(!res||res.current<1)return showToast('Нет использований дикого облика');res.current--;}c.summonedCreatures=list.filter(x=>x.companion31!=='wildfire');}else if(k==='chain')c.summonedCreatures=list.filter(x=>x.summonSpellId!=='find-familiar');sc.id='comp32-'+Date.now();c.summonedCreatures.push(sc);closeModal();render();}
+function syncCompanions32(c){c.summonedCreatures=(c.summonedCreatures||[]).filter(sc=>sc.companion31!=='hom'||companionOptions31(c).some(x=>x[0]==='hom'));for(const sc of c.summonedCreatures||[]){const k=sc.companion31;if(!k||['wild','chain'].includes(k))continue;const m=k==='classic'?getAllBestiary().find(x=>String(x.id)===sc.bestiaryId):null;const next=['classic','wildfire'].includes(k)?buildCompanion32(c,k,m):buildCompanion31(c,k);if(!next||!sc.hp)continue;const old=sc.hp,expiry=sc.expiresGameMinute30,id=sc.id;Object.assign(sc,next,{id,expiresGameMinute30:expiry});sc.hp.current=old.current===0?0:Math.max(0,Math.min(sc.hp.max,old.current+sc.hp.max-old.max));if(old.temp>0)sc.hp.temp=old.temp;}c.summonedCreatures=(c.summonedCreatures||[]).filter(x=>x.companion31!=='wildfire'||x.hp?.current>0);}
 function companionOptions31(c){const out=[], l=id=>getClassLevelForMechanics(c,id), sub=id=>String(c.classes?.find(x=>x.classId===id)?.subclass||'').toLowerCase();if(l('druid')>=2)out.push(['wild','Дикий спутник (опция Таши)']);if(l('ranger')>=3&&/повелител.*звер|beast master/.test(sub('ranger')))out.push(['land','Земной зверь'],['sea','Морской зверь'],['sky','Небесный зверь']);if(l('artificer')>=3&&/боевой кузнец|battle smith/.test(sub('artificer')))out.push(['steel','Стальной защитник']);if(l('artificer')&&(c.activeInfusions||[]).some(x=>x.infusionId==='homunculus-servant'))out.push(['hom','Слуга-гомункул']);if(l('artificer')>=3&&/артиллерист|artillerist/.test(sub('artificer')))out.push(['force','Силовая пушка'],['fire','Огнемёт'],['protect','Защитная пушка']);return out;}
-function buildCompanion31(c,k){const d=computeDerived(c),p=d.pb,a=getClassLevelForMechanics(c,'artificer'),r=getClassLevelForMechanics(c,'ranger'),int=d.mods.INT,wis=d.mods.WIS,art=p+int,ran=p+wis,dc=8+ran;let name=companionOptions31(c).find(x=>x[0]===k)?.[1];if(!name||k==='wild')return null;let sc={name,companion31:k,summonSource:'Классовый компаньон',concentrationLinked:false,cr:'—',size:'Средний',creatureType:'Конструкт',actions:[],traits:[],reactions:[]};const set=(ac,hp,speed,ab)=>Object.assign(sc,{ac,hp:{max:Math.max(1,hp),current:Math.max(1,hp)},speed,abilities:Object.fromEntries(['STR','DEX','CON','INT','WIS','CHA'].map((x,i)=>[x,ab[i]]))});const hit=(n,b,f,t)=>`${n}. ${b>=0?'+':''}${b} к попаданию. Попадание: ${f} ${t} урона.`;if(k==='steel'){set(a>=15?17:15,2+int+5*a,'40 фт.',[14,12,14,4,10,6]);sc.actions=[hit('Исполненный силы удар',art,`1к8+${p}`,'силовым полем'),'Ремонт (3/день). Восстанавливает 2к8+'+p+' хитов конструкту или объекту.'];sc.reactions=['Отражение атаки. Помеха атаке существа в 5 фт. по другой цели.'+(a>=15?' Атакующий получает 1к4+'+int+' урона силовым полем.':'')];sc.traits=['Бдительный: нельзя застать врасплох. Иммунитет к урону ядом, истощению, отравлению и очарованию.',`Спасброски: Лов +${1+p}, Тел +${2+p}. Атлетика +${2+p}, Восприятие +${2*p}. Пассивное Восприятие ${10+2*p}. Тёмное зрение 60 фт.`];}else if(k==='hom'){set(13,1+int+a,'20 фт., полёт 30 фт.',[4,15,12,10,10,7]);sc.size='Крошечный';sc.actions=[hit('Силовой удар',art,`1к4+${p}`,'силовым полем')];sc.reactions=['Канал магии. Передача заклинания касанием в пределах 120 фт.'];sc.traits=['Увёртливость. Иммунитет к яду, истощению и отравлению.'];}else if(['land','sea','sky'].includes(k)){const sky=k==='sky';set(13+p,sky?4+4*r:5+5*r,sky?'10 фт., полёт 60 фт.':k==='sea'?'5 фт., плавание 60 фт.':'40 фт., лазание 40 фт.',sky?[6,16,13,8,14,11]:[14,14,15,8,14,11]);sc.creatureType='Зверь';sc.size=sky?'Маленький':'Средний';sc.actions=[hit(sky?'Кромсание':k==='sea'?'Опутывающий удар':'Растерзание',ran,`1к${sky?4:k==='sea'?6:8}+${p+(sky?3:2)}`,k==='sea'?'колющего или дробящего':'рубящего')];sc.traits=['Первичная связь: БМ ко всем проверкам и спасброскам.',sky?'Облёт.':k==='sea'?`Амфибия. Захват при попадании, Сл ${dc}.`:`Атака в броске: после 20 фт. дополнительно 1к6, спасбросок Силы Сл ${dc} или сбит с ног.`,r>=11?'Звериная ярость: две атаки по команде.':'Одна атака по команде.'];}else{set(18,5*a,'15 фт. при наличии ног',[10,10,10,10,10,10]);sc.creatureType='Магический объект';sc.size='Маленький / Крошечный';sc.expiresGameMinute30=(Number(c.gameMinutes30)||0)+60;sc.actions=k==='force'?[hit('Силовая баллиста',art,`${a>=9?3:2}к8`,'силовым полем')]:k==='fire'?[`Огнемёт. Конус 15 фт., спасбросок Ловкости Сл ${8+art}, ${a>=9?3:2}к8 огнём, половина при успехе.`]:[`Защитник. Временные хиты 1к8+${Math.max(1,int)} союзникам в 10 фт.`];sc.traits=['Активация бонусным действием в пределах 60 фт. Иммунитет к яду и психическому урону.'];if(a>=9)sc.traits.push(`Взрывоопасная пушка: действие, в пределах 60 фт.; уничтожает пушку. Радиус 20 фт., спасбросок Ловкости Сл ${8+art}, 3к8 силовым полем, половина при успехе.`);if(a>=15)sc.traits.push('Укреплённая позиция: вы и союзники в 10 фт. от пушки получают укрытие наполовину (+2 КД и спасброски Ловкости). Две пушки можно активировать одним бонусным действием.');return sc;}sc.traits.push('По умолчанию Уклонение; команда бонусным действием.');return sc;}
+function buildCompanion31(c,k){const d=computeDerived(c),p=d.pb,a=getClassLevelForMechanics(c,'artificer'),r=getClassLevelForMechanics(c,'ranger'),int=d.mods.INT,wis=d.mods.WIS,art=p+int,ran=p+wis,dc=8+ran;let name=companionOptions31(c).find(x=>x[0]===k)?.[1];if(!name||k==='wild')return null;let sc={name,companion31:k,summonSource:'Классовый компаньон',concentrationLinked:false,cr:'—',size:'Средний',creatureType:'Конструкт',actions:[],traits:[],reactions:[]};const set=(ac,hp,speed,ab)=>Object.assign(sc,{ac,hp:{max:Math.max(1,hp),current:Math.max(1,hp)},speed,abilities:Object.fromEntries(['STR','DEX','CON','INT','WIS','CHA'].map((x,i)=>[x,ab[i]]))});const hit=(n,b,f,t)=>`${n}. ${b>=0?'+':''}${b} к попаданию. Попадание: ${f} ${t} урона.`;if(k==='steel'){set(a>=15?17:15,2+int+5*a,'40 фт.',[14,12,14,4,10,6]);sc.actions=[hit('Исполненный силы удар',art,`1к8+${p}`,'силовым полем'),'Ремонт (3/день). Восстанавливает 2к8+'+p+' хитов конструкту или объекту.'];sc.reactions=['Отражение атаки. Помеха атаке существа в 5 фт. по другой цели.'+(a>=15?' Атакующий получает 1к4+'+int+' урона силовым полем.':'')];sc.traits=['Бдительный: нельзя застать врасплох. Иммунитет к урону ядом, истощению, отравлению и очарованию.',`Спасброски: Лов +${1+p}, Тел +${2+p}. Атлетика +${2+p}, Восприятие +${2*p}. Пассивное Восприятие ${10+2*p}. Тёмное зрение 60 фт.`];}else if(k==='hom'){set(13,1+int+a,'20 фт., полёт 30 фт.',[4,15,12,10,10,7]);sc.size='Крошечный';sc.actions=[hit('Силовой удар',art,`1к4+${p}`,'силовым полем')];sc.reactions=['Канал магии. Передача заклинания касанием в пределах 120 фт.'];sc.traits=['Увёртливость. Иммунитет к яду, истощению и отравлению.'];}else if(['land','sea','sky'].includes(k)){const sky=k==='sky';set(13+p,sky?4+4*r:5+5*r,sky?'10 фт., полёт 60 фт.':k==='sea'?'5 фт., плавание 60 фт.':'40 фт., лазание 40 фт.',sky?[6,16,13,8,14,11]:k==='sea'?[14,14,15,8,14,11]:[14,14,15,8,14,11]);sc.creatureType='Зверь';sc.size=sky?'Маленький':'Средний';sc.actions=[hit(sky?'Кромсание':k==='sea'?'Опутывающий удар':'Растерзание',ran,`1к${sky?4:k==='sea'?6:8}+${p+(sky?3:2)}`,k==='sea'?'колющего или дробящего':sky?'рубящего':'рубящего')];sc.traits=['Первичная связь: БМ ко всем проверкам и спасброскам.',sky?'Облёт.':k==='sea'?`Амфибия. Захват при попадании, Сл ${dc}.`:`Атака в броске: после 20 фт. дополнительно 1к6, спасбросок Силы Сл ${dc} или сбит с ног.`,r>=11?'Звериная ярость: две атаки по команде.':'Одна атака по команде.'];}else{set(18,5*a,'15 фт. при наличии ног',[10,10,10,10,10,10]);sc.creatureType='Магический объект';sc.size='Маленький / Крошечный';sc.expiresGameMinute30=(Number(c.gameMinutes30)||0)+60;sc.actions=k==='force'?[hit('Силовая баллиста',art,`${a>=9?3:2}к8`,'силовым полем')]:k==='fire'?[`Огнемёт. Конус 15 фт., спасбросок Ловкости Сл ${8+art}, ${a>=9?3:2}к8 огнём, половина при успехе.`]:[`Защитник. Временные хиты 1к8+${Math.max(1,int)} союзникам в 10 фт.`];sc.traits=['Активация бонусным действием в пределах 60 фт. Иммунитет к яду и психическому урону.'];if(a>=9)sc.traits.push(`Взрывоопасная пушка: действие, в пределах 60 фт.; уничтожает пушку. Радиус 20 фт., спасбросок Ловкости Сл ${8+art}, 3к8 силовым полем, половина при успехе.`);if(a>=15)sc.traits.push('Укреплённая позиция: вы и союзники в 10 фт. от пушки получают укрытие наполовину (+2 КД и спасброски Ловкости). Две пушки можно активировать одним бонусным действием.');return sc;}sc.saveBonuses3905=companionSaves3905(sc,p);sc.traits.push('По умолчанию Уклонение; команда бонусным действием.');return sc;}
 function renderCompanions31(c){const opts=[...companionOptions31(c),...companionOptions32(c)];return opts.length?`<div class="card border rounded-2xl p-4 space-y-2"><h3 class="font-bold">Классовые компаньоны</h3>${opts.map(([k,n])=>`<button class="surface border rounded-xl p-2 text-xs" onclick="${['classic','wildfire','chain'].includes(k)?'openCompanion32':'createCompanion31'}('${k}')">${esc(n)}</button>`).join(' ')}<p class="text-xs text-muted">Команды и условия создания отслеживаются по правилам; первичный зверь заменяет обычного спутника.</p></div>`:'';}
 function createCompanion31(k){const c=getActiveChar();if(!companionOptions31(c).some(x=>x[0]===k))return;const list=c.summonedCreatures||=[];if(k==='wild'){const choices=getAllBestiary().filter(m=>/^(кошка|крыса|сова|ворон|летучая мышь|лягушка|краб|паук|куница|ящерица|осьминог|морской конёк|ястреб|рыба|змея)$/i.test(m.name));window._wild31=choices;openModal(`<div class="p-4"><h3>Дикий спутник</h3>${choices.map((m,i)=>`<button class="surface border rounded p-2" onclick="wildCompanion31(${i})">${esc(m.name)}</button>`).join(' ')}</div>`);return;}const cannon=['force','fire','protect'].includes(k),primal=['land','sea','sky'].includes(k);if(cannon){const a=getClassLevelForMechanics(c,'artificer');if(list.filter(x=>['force','fire','protect'].includes(x.companion31)).length>=(a>=15?2:1))return showToast('Достигнут предел пушек');if(c.cannonUsed31){const slot=Object.entries(c.spellSlots||{}).find(([l,s])=>+l>=1&&s.total>s.used);if(!slot)return showToast('Нет доступной ячейки');slot[1].used++;}c.cannonUsed31=true;}else if(list.some(x=>primal&&x.companion31==='classic'||(primal?['land','sea','sky'].includes(x.companion31):x.companion31===k)))return showToast('Компаньон уже создан');const sc=buildCompanion31(c,k);if(!sc)return;sc.id='comp31-'+Date.now();list.push(sc);render();}
-function wildCompanion31(i){const c=getActiveChar(),m=window._wild31?.[i];if(!m||!companionOptions31(c).some(x=>x[0]==='wild'))return;syncMartialResources(c);const res=c.classResources.find(x=>x.id==='wild-shape');if(!res||res.current<1)return showToast('Нет использований дикого облика');if(getClassLevelForMechanics(c,'druid')<20)res.current--;c.summonedCreatures=(c.summonedCreatures||[]).filter(x=>x.summonSpellId!=='find-familiar');c.summonedCreatures.push({...m,id:'wild31-'+Date.now(),hp:{current:m.hp,max:m.hp},creatureType:'Фея',companion31:'wild',summonSpellId:'find-familiar',summonSource:'Дикий спутник',concentrationLinked:false,expiresGameMinute30:(Number(c.gameMinutes30)||0)+30*Math.floor(getClassLevelForMechanics(c,'druid')/2)*2});closeModal();render();}
+function wildCompanion31(i){const c=getActiveChar(),m=window._wild31?.[i];if(!m||!companionOptions31(c).some(x=>x[0]==='wild'))return;syncMartialResources(c);const res=c.classResources.find(x=>x.id==='wild-shape');if(getClassLevelForMechanics(c,'druid')<20){if(!res||res.current<1)return showToast('Нет использований дикого облика');res.current--;}c.summonedCreatures=(c.summonedCreatures||[]).filter(x=>x.summonSpellId!=='find-familiar');c.summonedCreatures.push({...m,id:'wild31-'+Date.now(),hp:{current:m.hp,max:m.hp},creatureType:'Фея',companion31:'wild',summonSpellId:'find-familiar',summonSource:'Дикий спутник',concentrationLinked:false,expiresGameMinute30:(Number(c.gameMinutes30)||0)+30*Math.floor(getClassLevelForMechanics(c,'druid')/2)*2});closeModal();render();}
 
 // Phase 33: companion command and maintenance resources.
 function resetCompanionTurn33(c){for(const sc of c.summonedCreatures||[]){sc.command33=false;sc.action33=false;sc.reaction33=false;}}
-function commandCompanion33(i){const c=getActiveChar(),sc=c.summonedCreatures[i];if(!sc||sc.hp?.current===0||sc.command33)return;const k=sc.companion31;if(!consumeCharacterTurnAction(c,k==='classic'?'action':'bonus','Команда компаньону'))return;sc.command33=true;render();}
-function repairCompanion33(i,mending=false){const c=getActiveChar(),sc=c.summonedCreatures[i];if(!sc?.hp||sc.hp.current<=0)return;const k=sc.companion31;if(mending){if(!['steel','hom','force','fire','protect'].includes(k)||!confirm('Подтвердите сотворение Починки (1 минута).'))return;advanceSummonClock30(c,1);if(!(c.summonedCreatures||[]).includes(sc)){render();return;}}else{if(k!=='steel'||(sc.repairUsed33||0)>=3)return showToast('Ремонт исчерпан');sc.repairUsed33=(sc.repairUsed33||0)+1;sc.action33=true;}const n=rollDie(mending?6:8)+rollDie(mending?6:8)+(mending?0:computeDerived(c).pb);sc.hp.current=Math.min(sc.hp.max,sc.hp.current+n);showToast('Восстановлено до '+n+' хитов');render();}
-function reviveSteel33(i){const c=getActiveChar(),sc=c.summonedCreatures[i];if(sc?.companion31!=='steel'||sc.hp.current!==0)return;if(sc.deadAt33==null||Number(c.gameMinutes30||0)-sc.deadAt33>60)return showToast('Срок оживления истёк или время гибели неизвестно');const slots=Object.entries(c.spellSlots||{}).filter(([l,v])=>+l>=1&&v.total>v.used);if(!slots.length)return showToast('Нет ячеек');if(!confirm('Подтвердите инструменты кузнеца, расстояние 5 фт. и расход ячейки '+slots[0][0]+' уровня.'))return;if(!consumeCharacterTurnAction(c,'action','Оживление защитника'))return;slots[0][1].used++;advanceSummonClock30(c,1);sc.hp.current=sc.hp.max;delete sc.deadAt33;render();}
+function commandCompanion33(i){const c=getActiveChar(),sc=c.summonedCreatures[i];if(!sc||sc.dismissed3907||sc.hp?.current===0||sc.command33)return;const k=sc.companion31;if(!consumeCharacterTurnAction(c,k==='classic'?'action':'bonus','Команда компаньону'))return;sc.command33=true;render();}
+function repairCompanion33(i,mending=false){const c=getActiveChar(),sc=c.summonedCreatures[i];if(!sc?.hp||sc.hp.current<=0)return;const k=sc.companion31;if(mending){if(!['steel','hom','force','fire','protect'].includes(k))return;advanceSummonClock30(c,1);if(!(c.summonedCreatures||[]).includes(sc)){render();return;}}else{if(k!=='steel'||(sc.repairUsed33||0)>=3)return showToast('Ремонт исчерпан');sc.repairUsed33=(sc.repairUsed33||0)+1;sc.action33=true;}const n=rollDie(mending?6:8)+rollDie(mending?6:8)+(mending?0:computeDerived(c).pb);sc.hp.current=Math.min(sc.hp.max,sc.hp.current+n);showToast('Восстановлено до '+n+' хитов');render();}
+function reviveSteel33(i){const c=getActiveChar(),sc=c.summonedCreatures[i];if(sc?.companion31!=='steel'||sc.hp.current!==0)return;if(sc.deadAt33==null||Number(c.gameMinutes30||0)-sc.deadAt33>60)return showToast('Срок оживления истёк или время гибели неизвестно');const slots=Object.entries(c.spellSlots||{}).filter(([l,v])=>+l>=1&&v.total>v.used);if(!slots.length)return showToast('Нет ячеек');if(!confirm('Подтвердите инструменты кузнеца, расстояние 5 фт. и расход ячейки '+slots[0][0]+' уровня.'))return;if(!consumeCharacterTurnAction(c,'action','Оживление защитника'))return;slots[0][1].used++;advanceSummonClock30(c,1);sc.hp.current=sc.hp.max;delete sc.deadAt33;c.steelRebuildReady3908=false;render();}
 function detonateCannon368(i){const c=getActiveChar(),sc=c?.summonedCreatures?.[i];if(!sc||! ['force','fire','protect'].includes(sc.companion31)||sc.hp?.current<=0||getClassLevelForMechanics(c,'artificer')<9)return;const n=rollDie(8)+rollDie(8)+rollDie(8);c.summonedCreatures.splice(i,1);showToast(`Взрыв: ${n} урона силовым полем; при успехе ${Math.floor(n/2)}.`);render();}
-function companionControls33(sc,i){const k=sc.companion31;if(!k)return '';const b=(fn,t)=>`<button class="surface border rounded p-2 text-xs" onclick="${fn}">${t}</button>`;return `<div class="flex flex-wrap gap-2">${['steel','hom','land','sea','sky','classic','wildfire','force','fire','protect'].includes(k)&&sc.hp?.current>0?b('commandCompanion33('+i+')',sc.command33?'Команда дана':'Команда'):''}${k==='steel'&&sc.hp?.current>0?b('repairCompanion33('+i+')','Ремонт '+Math.max(0,3-(sc.repairUsed33||0))+'/3'):''}${['steel','hom','force','fire','protect'].includes(k)&&sc.hp?.current>0?b('repairCompanion33('+i+',true)','Починка 2к6'):''}${k==='steel'&&sc.hp?.current===0?b('reviveSteel33('+i+')','Оживить'):''}${['force','fire','protect'].includes(k)&&sc.hp?.current>0&&getClassLevelForMechanics(getActiveChar(),'artificer')>=9?b('detonateCannon368('+i+')','Взорвать 3к8'):''}</div>`;}
+function companionControls33(sc,i){const k=sc.companion31;if(!k)return '';const b=(fn,t)=>`<button class="surface border rounded p-2 text-xs" onclick="${fn}">${t}</button>`;return `<div class="flex flex-wrap gap-2">${['steel','hom','land','sea','sky','classic','wildfire','force','fire','protect'].includes(k)&&sc.hp?.current>0?b('commandCompanion33('+i+')',sc.command33?'Команда дана':'Команда'):''}${k==='steel'&&sc.hp?.current>0?b('repairCompanion33('+i+')','Ремонт '+Math.max(0,3-(sc.repairUsed33||0))+'/3'):''}${['steel','hom','force','fire','protect'].includes(k)&&sc.hp?.current>0?b('repairCompanion33('+i+',true)','Починка 2к6 · 1 мин'):''}${k==='steel'&&sc.hp?.current===0?b('reviveSteel33('+i+')','Оживить'):''}${['force','fire','protect'].includes(k)&&sc.hp?.current>0&&getClassLevelForMechanics(getActiveChar(),'artificer')>=9?b('detonateCannon368('+i+')','Взорвать 3к8'):''}</div>`;}
+    function familiarToggle3907(sc){if(sc?.summonSpellId!=='find-familiar'||!(sc.hp?.current>0))return false;sc.dismissed3907=!sc.dismissed3907;return true;}
+    function toggleFamiliar3907(i){if(familiarToggle3907(getActiveChar()?.summonedCreatures?.[i]))render();}
+    function summonHp3902(sc,n,heal) {
+      if(!sc?.hp||sc.dismissed3907||!Number.isSafeInteger(n)||n<=0)return false;
+      if(heal&&sc.hp.current===0&&sc.summonSpellId==='find-familiar')return false;
+      if(heal&&sc.hp.current===0&&sc.companion31==='steel')return false;
+      if(!heal){const temp=Math.max(0,Number(sc.hp.temp)||0), absorbed=Math.min(temp,n);sc.hp.temp=temp-absorbed;n-=absorbed;}
+      sc.hp.current=Math.max(0,Math.min(sc.hp.max,sc.hp.current+(heal?1:-1)*n));return true;
+    }
+    function setSummonTemp3902(idx){const sc=getActiveChar()?.summonedCreatures?.[idx],raw=document.getElementById('summonHp-'+idx)?.value;if(!sc?.hp||raw==null||raw.trim()==='')return;const n=Number(raw);if(!Number.isSafeInteger(n)||n<0)return;sc.hp.temp=n;render();}
     function adjustSummonHp(idx, heal) {
       const sc=getActiveChar()?.summonedCreatures?.[idx]; if(!sc?.hp) return;
       const n=Number(document.getElementById('summonHp-'+idx)?.value); if(!Number.isFinite(n)||n<=0) return;
-      if(heal&&sc.hp.current===0&&sc.companion31==='steel')return showToast('Требуется оживление'); const old=sc.hp.current; sc.hp.current=Math.max(0,Math.min(sc.hp.max,sc.hp.current+(heal?1:-1)*Math.floor(n))); if(old>0&&sc.hp.current===0)sc.deadAt33=Number(getActiveChar().gameMinutes30)||0; render();
+      if(heal&&sc.hp.current===0&&sc.companion31==='steel')return showToast('Требуется оживление'); const old=sc.hp.current; if(!summonHp3902(sc,n,heal))return; if(old>0&&sc.hp.current===0){sc.deadAt33=Number(getActiveChar().gameMinutes30)||0;if(sc.companion31==='steel')getActiveChar().steelRebuildReady3908=false;} render();
     }
+    function companionSaves3905(sc,p){const out={},k=sc.companion31;for(const [a,v] of Object.entries(sc.abilities||{})){if(['land','sea','sky'].includes(k)||(k==='steel'&&['DEX','CON'].includes(a))||(k==='hom'&&a==='DEX'))out[a]=Math.floor((v-10)/2)+p;}return out;}
+    function summonSave3903(sc,k){
+      if(Number.isFinite(sc.saveBonuses3905?.[k]))return sc.saveBonuses3905[k];
+      const names={STR:'(?:Сил|Сила|Силы)',DEX:'(?:Лов|Ловкость|Ловкости)',CON:'(?:Тел|Телосложение|Телосложения)',INT:'(?:Инт|Интеллект|Интеллекта)',WIS:'(?:Муд|Мудрость|Мудрости)',CHA:'(?:Хар|Харизма|Харизмы)'};
+      if(!names[k])return null;
+      for(const row of sc.meta||[]){if(!/^спасброски\s*:/i.test(row))continue;const m=String(row).match(new RegExp(names[k]+'\\.?\\s*([+−-]\\d+)','i'));if(m)return Number(m[1].replace('−','-'));}
+      const v=sc.abilities?.[k];return v==null||!Number.isFinite(Number(v))?null:Math.floor((Number(v)-10)/2);
+    }
+    function rollSummonSave3903(idx,k){const sc=getActiveChar()?.summonedCreatures?.[idx];if(!sc||sc.dismissed3907||sc.hp?.current===0)return;const b=summonSave3903(sc,k);if(b!==null)showRollModal(sc.name+': спасбросок '+k,'1d20'+fmtMod(b),'normal',false);}
+    function summonExtraDamage3903(raw){const text=String(raw||'').replace(/<[^>]+>/g,' ');return [...text.matchAll(/\((\d+[кd]\d+(?:\s*[+−-]\s*\d+)?)\)\s*([а-яё]+(?:\s+[а-яё]+){0,3})\s+урона/gi)].map(m=>({formula:m[1].replace(/к/gi,'d').replace(/−/g,'-').replace(/\s/g,''),type:m[2]}));}
+    function rollSummonExtra3903(idx,g,i,j){const sc=getActiveChar()?.summonedCreatures?.[idx];if(!sc||sc.dismissed3907||sc.hp?.current===0||(sc.summonSpellId==='find-familiar'&&sc.companion31!=='chain'))return;const d=summonExtraDamage3903(sc[g]?.[i])[j];if(d)rollCreatureAction(sc.name+': дополнительный урон',null,d.formula,'',d.type);}
+    function companionNonDamage3906(sc,raw){return (sc.companion31==='steel'&&/^Ремонт\b|^Ремонт\s*\(/i.test(String(raw)))||(sc.companion31==='protect'&&/^Защитник\./i.test(String(raw)));}
+    function rollProtector3906(i){const c=getActiveChar(),sc=c?.summonedCreatures?.[i];if(sc?.companion31!=='protect'||sc.hp?.current<=0)return;const n=rollDie(8)+Math.max(1,computeDerived(c).mods.INT);showToast('Защитник: '+n+' временных ХП каждому выбранному существу в 10 фт.');}
     function rollSummonCardAction(idx, group, ai, damageOnly=false) {
-      const sc=getActiveChar()?.summonedCreatures?.[idx]; if(!sc || sc.hp?.current===0) return;
-      const a=extractCreatureActions({actions:[sc[group]?.[ai]]})[0]; if(!a) return;
+      const sc=getActiveChar()?.summonedCreatures?.[idx]; if(!sc || sc.dismissed3907 || sc.hp?.current===0) return;
+      const raw=sc[group]?.[ai]; const a=extractCreatureActions({actions:[raw]})[0]; if(!a||companionNonDamage3906(sc,raw)) return;
       if(sc.summonSpellId==='find-familiar' && sc.companion31!=='chain' && a.atkBonus!==null) return;
 
       rollCreatureAction(sc.name+': '+a.name,damageOnly?null:a.atkBonus,a.dmgFormula,a.attackType,a.dmgType);
     }
+    function chainNotes3908(c,sc){if(sc.companion31!=='chain')return [];const v=Object.values(c.selectedFeatures||{}).flat().join(' ').toLowerCase();const out=['Атака фамильяра: реакция вместо одной атаки хозяина.'];if(v.includes('голос цепного владыки'))out.push('Голос цепного владыки: связь и восприятие через фамильяра на одном плане, речь своим голосом.');if(v.includes('дар вечноживых'))out.push('Дар вечноживых: в пределах 100 фт. от фамильяра кубики лечения хозяина считаются максимальными.');if(v.includes('вложение в договор цепи'))out.push('Вложение в договор цепи: атака по команде бонусным действием, магические атаки, Сл спасброска хозяина, сопротивление урону реакцией хозяина, полёт или плавание 40 фт.');return out;}
+    function replaceDeadSteel3908(c){const list=c.summonedCreatures||[];const old=list.find(x=>x.companion31==='steel'&&x.hp?.current===0);if(!old)return false;const next=buildCompanion31(c,'steel');if(!next)return false;next.id=old.id;c.summonedCreatures=list.map(x=>x===old?next:x);return true;}
+    function rebuildSteel3908(){const c=getActiveChar();if(!c||!c.steelRebuildReady3908)return;if(!confirm('Подтвердите создание нового защитника инструментами кузнеца в конце продолжительного отдыха.'))return;if(replaceDeadSteel3908(c)){c.steelRebuildReady3908=false;render();}}
     function renderSummonCard(sc, idx) {
+      if(sc.summonSpellId==='find-familiar'&&sc.dismissed3907)return `<div class="card border rounded-xl p-3"><b>${esc(sc.name)}</b><div>В карманном измерении</div><button class="surface border rounded p-2" onclick="toggleFamiliar3907(${idx})">Вернуть фамильяра (действие)</button></div>`;
       const familiar=sc.summonSpellId==='find-familiar'&&sc.companion31!=='chain';
       const groups=[['actions','Действия'],['bonusActions','Бонусные действия'],['reactions','Реакции'],['legendary','Легендарные действия']];
       return `<div class="card border border-emerald-500/50 bg-emerald-950/20 rounded-2xl p-4 space-y-3">
       <div class="flex justify-between gap-2"><div><div class="text-[11px] font-bold uppercase text-emerald-400">Призванное существо · ${esc(sc.summonSource||'Призыв')}</div><h3 class="font-bold">${esc(sc.name)} <span class="text-xs text-muted">${esc(sc.size||'')} ${esc(sc.creatureType||'')} · ПО ${esc(sc.cr||'—')}</span></h3></div><button onclick="getActiveChar().summonedCreatures.splice(${idx},1);render()" class="text-red-400 text-xs">Убрать</button></div>
-      <div class="grid grid-cols-3 gap-2 text-center text-xs">${[['КД',sc.ac??'—'],['ХП',sc.hp?sc.hp.current+' / '+sc.hp.max:'—'],['Скорость',sc.speed||'—']].map(([k,v])=>`<div class="surface border rounded-xl p-2"><div class="text-muted">${k}</div><div class="font-bold">${esc(String(v))}</div></div>`).join('')}</div>
-      ${sc.hp?`<div class="flex gap-2"><input id="summonHp-${idx}" type="number" min="1" placeholder="ХП" class="w-20 surface border rounded-xl p-2"><button onclick="adjustSummonHp(${idx},false)" class="flex-1 bg-red-600 text-white rounded-xl text-xs font-bold">Урон</button><button onclick="adjustSummonHp(${idx},true)" class="flex-1 bg-emerald-600 text-white rounded-xl text-xs font-bold">Лечение</button></div>`:''}
+      <div class="grid grid-cols-3 gap-2 text-center text-xs">${[['КД',sc.ac??'—'],['ХП',sc.hp?sc.hp.current+' / '+sc.hp.max+(sc.hp.temp?' (+'+sc.hp.temp+' врем.)':''):'—'],['Скорость',sc.speed||'—']].map(([k,v])=>`<div class="surface border rounded-xl p-2"><div class="text-muted">${k}</div><div class="font-bold">${esc(String(v))}</div></div>`).join('')}</div>
+      ${sc.hp?`<div class="flex gap-2"><input id="summonHp-${idx}" type="number" min="1" placeholder="ХП" class="w-20 surface border rounded-xl p-2"><button onclick="adjustSummonHp(${idx},false)" class="flex-1 bg-red-600 text-white rounded-xl text-xs font-bold">Урон</button><button onclick="adjustSummonHp(${idx},true)" class="flex-1 bg-emerald-600 text-white rounded-xl text-xs font-bold">Лечение</button><button onclick="setSummonTemp3902(${idx})" class="surface border rounded-xl px-2 text-xs">Врем. ХП</button></div>`:''}
       <div class="grid grid-cols-6 gap-1 text-center text-xs">${['STR','DEX','CON','INT','WIS','CHA'].map((k,i)=>{const v=sc.abilities?.[k];return `<div class="surface border rounded-lg py-1"><div class="text-muted">${['СИЛ','ЛОВ','ТЕЛ','ИНТ','МУД','ХАР'][i]}</div><b>${v??'—'}</b><div class="accent-text">${v==null?'—':fmtMod(getMod(v))}</div></div>`}).join('')}</div>
-      ${companionControls33(sc,idx)}
+      <div class="flex flex-wrap gap-1">${['STR','DEX','CON','INT','WIS','CHA'].map((k,i)=>{const b=summonSave3903(sc,k);return b===null?'':`<button onclick="rollSummonSave3903(${idx},'${k}')" class="surface border rounded-lg px-2 py-1 text-xs" ${sc.hp?.current===0?'disabled':''}>Спас. ${['СИЛ','ЛОВ','ТЕЛ','ИНТ','МУД','ХАР'][i]} ${fmtMod(b)}</button>`}).join('')}</div>
+      ${sc.uncontrolled3904?'<div class="text-xs text-red-400">Концентрация потеряна: существо неподконтрольно, действия определяет Мастер.</div>':''}
+      ${sc.expiresGameMinute30!=null?`<div class="text-xs text-muted">Осталось ${Math.max(0,sc.expiresGameMinute30-(Number(getActiveChar()?.gameMinutes30)||0))} мин.</div>`:''}
+      ${sc.summonSpellId==='find-familiar'&&sc.hp?.current>0?`<button class="surface border rounded p-2" onclick="toggleFamiliar3907(${idx})">Временно отпустить (действие)</button>`:''}${sc.summonSpellId==='find-familiar'&&sc.hp?.current===0?'<div class="text-red-400">Исчез: требуется повторное сотворение заклинания.</div>':''}${companionControls33(sc,idx)}${chainNotes3908(getActiveChar(),sc).map(t=>`<div class="text-xs text-muted">${esc(t)}</div>`).join('')}${sc.companion31==='steel'&&sc.hp?.current===0&&getActiveChar()?.steelRebuildReady3908?'<button class="surface border rounded p-2" onclick="rebuildSteel3908()">Создать нового защитника после отдыха</button>':''}${sc.companion31==='protect'&&sc.hp?.current>0?`<button class="surface border rounded p-2 text-xs" onclick="rollProtector3906(${idx})">Защитник: бросок временных ХП</button>`:''}
       ${familiar?'<div class="text-xs text-muted">Фамильяр не может атаковать.</div>':''}
-      ${groups.map(([g,label])=>sc[g]?.length?`<div class="space-y-1"><div class="text-xs font-bold text-muted">${label}</div>${sc[g].map((raw,i)=>{const a=extractCreatureActions({actions:[raw]})[0];if(!a)return '';return `<div class="surface border rounded-xl p-2 text-xs"><b>${esc(a.name)}</b><div class="text-muted whitespace-pre-line">${esc(a.text)}</div>${!familiar&&sc.hp?.current!==0?`<div class="flex gap-2 mt-1">${a.atkBonus!==null?`<button onclick="rollSummonCardAction(${idx},'${g}',${i})" class="accent-bg rounded-lg px-2 py-1">Атака ${fmtMod(a.atkBonus)}</button>`:''}${a.dmgFormula?`<button onclick="rollSummonCardAction(${idx},'${g}',${i},true)" class="bg-red-600 text-white rounded-lg px-2 py-1">${esc(a.dmgFormula)}</button>`:''}</div>`:''}</div>`}).join('')}</div>`:'').join('')}
+      ${groups.map(([g,label])=>sc[g]?.length?`<div class="space-y-1"><div class="text-xs font-bold text-muted">${label}</div>${sc[g].map((raw,i)=>{const a=extractCreatureActions({actions:[raw]})[0];if(!a)return '';return `<div class="surface border rounded-xl p-2 text-xs"><b>${esc(a.name)}</b><div class="text-muted whitespace-pre-line">${esc(a.text)}</div>${!familiar&&sc.hp?.current!==0?`<div class="flex gap-2 mt-1">${a.atkBonus!==null?`<button onclick="rollSummonCardAction(${idx},'${g}',${i})" class="accent-bg rounded-lg px-2 py-1">Атака ${fmtMod(a.atkBonus)}</button>`:''}${a.dmgFormula&&!companionNonDamage3906(sc,raw)?`<button onclick="rollSummonCardAction(${idx},'${g}',${i},true)" class="bg-red-600 text-white rounded-lg px-2 py-1">${esc(a.dmgFormula)}</button>`:''}${summonExtraDamage3903(raw).slice(1).map((d,j)=>`<button onclick="rollSummonExtra3903(${idx},'${g}',${i},${j+1})" class="surface border rounded-lg px-2 py-1">${esc(d.formula+' '+d.type)}</button>`).join('')}</div>`:''}</div>`}).join('')}</div>`:'').join('')}
       ${sc.traits?.length?`<details><summary class="text-xs accent-text">Особенности</summary>${sc.traits.map(t=>`<div class="text-xs text-muted">${esc(t)}</div>`).join('')}</details>`:''}</div>`;
     }
 const ITEM_SUMMON_29 = {"835": ["Джинн"], "763": ["Гигантский удав"], "311": ["Водяной элементаль"], "213": ["Огненный элементаль"], "218": ["Воздушный элементаль"], "220": ["Земляной элементаль"], "99": ["Водяной элементаль", "Огненный элементаль", "Воздушный элементаль", "Земляной элементаль"], "455": ["Берсерк"], "298": ["Грифон", "Лев", "Ездовая лошадь", "Гигантский козёл", "Слон", "Кошмар", "Мастиф", "Ворон", "Гигантская сова", "Гигантская муха"], "162": ["Куница", "Гигантская крыса", "Барсук", "Кабан", "Пантера", "Гигантский барсук", "Лютый волк", "Гигантский лось", "Крыса", "Сова", "Мастиф", "Козёл", "Гигантский козёл", "Гигантский кабан", "Лев", "Бурый медведь", "Шакал", "Человекообразная обезьяна", "Бабуин", "Топороклюв", "Чёрный медведь", "Гигантская куница", "Гигантская гиена", "Тигр"], "423": [], "917": []};
@@ -12109,7 +12149,7 @@ const ITEM_SUMMON_29 = {"835": ["Джинн"], "763": ["Гигантский у�
 const ITEM_TIMING_30={835:{uses:1,reset:1440,duration:60},311:{uses:1,dawn:true,duration:60},213:{uses:1,dawn:true,duration:60},218:{uses:1,dawn:true,duration:60},220:{uses:1,dawn:true,duration:60},99:{duration:60},455:{uses:1,reset:10080,duration:60},162:{uses:3,dawn:true}};
 function itemTiming30(c,i,rid){const t=ITEM_TIMING_30[rid]||{},now=Number(c.gameMinutes30)||0; i.summonUses30=(i.summonUses30||[]).filter(v=>!t.reset||now-v<t.reset);return {t,now,used:i.summonUses30.length};}
 function advanceSummonTime30(minutes,dawn=false){const c=getActiveChar();if(!c)return;advanceSummonClock30(c,minutes,dawn);render();}
-function advanceSummonClock30(c,minutes,dawn=false){c.gameMinutes30=(Number(c.gameMinutes30)||0)+Math.max(0,Number(minutes)||0);for(const i of c.inventory||[]){const spec=itemSummonSpec29(i);if(!spec)continue;const {t}=itemTiming30(c,i,Number(spec.base.richId));if(dawn&&t.dawn)i.summonUses30=[];}const expired=(c.summonedCreatures||[]).filter(x=>x.expiresGameMinute30!=null&&x.expiresGameMinute30<=c.gameMinutes30);c.summonedCreatures=(c.summonedCreatures||[]).filter(x=>!expired.includes(x));if(expired.some(x=>x.concentrationLinked&&x.summonSpellId===c.activeConcentration))clearConcentrationEffects(c);}
+function advanceSummonClock30(c,minutes,dawn=false){c.gameMinutes30=(Number(c.gameMinutes30)||0)+Math.max(0,Number(minutes)||0);expireWildShape3909(c);expirePolymorph3912(c);for(const i of c.inventory||[]){const spec=itemSummonSpec29(i);if(!spec)continue;const {t}=itemTiming30(c,i,Number(spec.base.richId));if(dawn&&t.dawn)i.summonUses30=[];}const expired=(c.summonedCreatures||[]).filter(x=>x.expiresGameMinute30!=null&&x.expiresGameMinute30<=c.gameMinutes30);c.summonedCreatures=(c.summonedCreatures||[]).filter(x=>!expired.includes(x));if(expired.some(x=>x.concentrationLinked&&x.summonSpellId===c.activeConcentration))clearConcentrationEffects(c);}
 function itemSummonSpec29(inv){const base=getAllItems().find(x=>x.id===inv.itemId);return base && Object.hasOwn(ITEM_SUMMON_29,String(base.richId))?{base,names:ITEM_SUMMON_29[base.richId]}:null;}
 function renderItemSummons29(c){const rows=(c.inventory||[]).filter(i=>itemSummonSpec29(i)&&i.quantity>0);if(!rows.length)return '';return `<div class="card border rounded-2xl p-4 space-y-2"><h3 class="font-bold">Призывы из предметов</h3><div class="flex flex-wrap gap-2"><button onclick="advanceSummonTime30(1)">+1 мин</button><button onclick="advanceSummonTime30(60)">+1 час</button><button onclick="advanceSummonTime30(1440)">+24 часа</button><button onclick="openDawn3812()">Рассвет</button></div>${rows.map((i)=>`<div class="flex justify-between gap-2"><span>${esc(i.name)} ${(()=>{const a=itemTiming30(c,i,Number(itemSummonSpec29(i).base.richId));return a.t.uses?`(${Math.max(0,a.t.uses-a.used)}/${a.t.uses})`:""})()}</span><button class="accent-soft rounded-xl px-3 py-1" onclick="openItemSummon29(${(c.inventory||[]).indexOf(i)})">Призвать</button></div>`).join('')}</div>`;}
 function openItemSummon29(index){const c=getActiveChar(),i=c.inventory[index],spec=itemSummonSpec29(i);if(!spec)return;if(spec.base.attunement&&!(c.attunedItems||[]).includes(i.id))return showToast('Требуется настройка','error');const rid=Number(spec.base.richId);const norm=x=>String(x).toLowerCase().replace(/ё/g,'е').trim();const all=getAllBestiary();const list=all.filter(m=>spec.names.length?spec.names.some(n=>norm(n)===norm(m.name)):rid===917?norm(m.type).includes('нежить'):true);window._itemSummon29={id:i.id,list};openModal(`<div class="p-4 space-y-3"><h3 class="font-bold">${esc(i.name)}</h3><details><summary>Правила предмета (2014)</summary><div class="whitespace-pre-line text-xs">${esc((spec.base.richDesc||[spec.base.desc]).join('\n'))}</div></details><div class="text-xs">Выберите фактический результат по таблице предмета. Проверьте длительность, заряды, условия и перезарядку вручную.</div><select id="itemSummonChoice29" class="surface border w-full p-2">${list.map((m,j)=>`<option value="${j}">${esc(m.name)} · ПО ${esc(String(m.cr))}</option>`).join('')}</select><label>Количество <input id="itemSummonCount29" type="number" min="1" max="${rid===455?25:rid===298?2:rid===917?100:1}" value="1" class="surface border p-2 w-20"></label><button class="accent-bg rounded-xl p-2" onclick="createItemSummon29()">Добавить в бой</button><button onclick="closeModal()">Отмена</button></div>`);}
@@ -12176,9 +12216,11 @@ function createItemSummon29(){const c=getActiveChar(),ctx=window._itemSummon29,i
       syncCompanions32(char);
       syncMartialResources(char);
       syncRacialResources(char);
-      const isDying = char.hp.current === 0;
+      const isDying = !char.activeWildShape && char.hp.current === 0;
       const ds = char.deathSaves || { successes: 0, failures: 0 };
       return `
+        <div class="space-y-3">
+        <nav aria-label="Разделы боя" class="battle-nav40 flex flex-wrap gap-2">${[['health','Здоровье'],['weapons','Атаки'],['magic','Магия'],['resources','Ресурсы'],['summons','Призывы'],['conditions','Состояния']].map(([id,label])=>`<button onclick="document.getElementById('battle40-${id}')?.scrollIntoView({block:'start',behavior:'smooth'})" class="surface border rounded-xl px-3 py-2 text-xs font-semibold">${label}</button>`).join('')}</nav>
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
           <div class="lg:col-span-6 space-y-4">
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
@@ -12188,7 +12230,7 @@ function createItemSummon29(){const c=getActiveChar(),ctx=window._itemSummon29,i
               <button onclick="getActiveChar().inspiration=!getActiveChar().inspiration;render()" class="card border rounded-2xl p-3 text-center ${char.inspiration ? 'border-[var(--accent)] accent-soft' : ''}"><div class="text-xs text-muted">Вдохновение</div><div class="text-lg font-bold mt-1">${char.inspiration ? 'Есть ★' : 'Нет'}</div></button>
             </div>
 
-            <div class="card border rounded-2xl p-4 space-y-3 ${isDying ? 'border-red-500 bg-red-950/20' : ''}">
+            <div id="battle40-health" class="card border rounded-2xl p-4 space-y-3 ${isDying ? 'border-red-500 bg-red-950/20' : ''}">
               <div class="flex items-center justify-between">
                 <h3 class="font-bold text-base">${isDying ? (char.stabilized ? 'СТАБИЛИЗИРОВАН' : 'ПРИ СМЕРТИ (0 HP)') : 'Здоровье'}</h3>
                 <div class="flex items-center gap-2">
@@ -12197,8 +12239,8 @@ function createItemSummon29(){const c=getActiveChar(),ctx=window._itemSummon29,i
                 </div>
               </div>
               <div class="flex gap-2">
-                <input id="hpDeltaInput" type="number" value="5" min="1" class="w-24 surface border rounded-xl px-3 py-2 text-sm font-bold text-center" />
-                <button onclick="openDamageModal()" class="flex-1 bg-red-600 text-white py-2 rounded-xl text-sm font-semibold">Урон</button>
+                <input id="hpDeltaInput" type="number" placeholder="ХП" min="1" step="1" class="w-20 surface border rounded-xl px-3 py-2 text-sm font-bold text-center" />
+                <button onclick="applyCharHp('damage')" class="flex-1 bg-red-600 text-white py-2 rounded-xl text-sm font-semibold">Урон</button>
                 <button onclick="applyCharHp('heal')" class="flex-1 bg-emerald-600 text-white py-2 rounded-xl text-sm font-semibold">Лечение</button>
                 <button onclick="applyCharHp('temp')" class="elevated border px-3 py-2 rounded-xl text-xs font-semibold">+Врем.</button>
               </div>
@@ -12245,7 +12287,7 @@ function createItemSummon29(){const c=getActiveChar(),ctx=window._itemSummon29,i
                   <div class="flex flex-wrap items-center justify-between gap-2">
                     <div>
                       <div class="text-[11px] font-bold uppercase tracking-wider text-emerald-400">${ws.mode === 'polymorph' ? '✨ Активно Превращение' : '🐾 Активен Дикий облик'}</div>
-                      <h3 class="font-bold text-base">${esc(ws.name)} <span class="text-xs text-muted">(CR ${esc(ws.cr)} · ${esc(ws.size)} ${esc(ws.type)})</span></h3>
+                      ${ws.mode==='wildshape'?'<div class="text-xs text-muted">Расовые и классовые особенности сохраняются, если форма физически способна их использовать. Особые чувства и экипировка требуют решения Мастера.</div>':''}<h3 class="font-bold text-base">${esc(ws.name)} <span class="text-xs text-muted">(CR ${esc(ws.cr)} · ${esc(ws.size)} ${esc(ws.type)})</span></h3>
                     </div>
                     <button onclick="revertCreatureForm()" class="bg-red-600/20 text-red-300 border border-red-500/40 px-3 py-1.5 rounded-xl text-xs font-bold">↩ Снять облик</button>
                   </div>
@@ -12261,10 +12303,12 @@ function createItemSummon29(){const c=getActiveChar(),ctx=window._itemSummon29,i
                   </div>
                   <div class="grid grid-cols-6 gap-1 text-center text-[11px]">
                     ${abKeys.map(k => {
-                      const val = ws.abilities?.[k] ?? 10;
+                      const val = formScores3910(char,ws,computeDerived(char))[k] ?? 10;
                       return `<div class="surface border rounded-lg py-1"><div class="text-[9px] text-muted">${abNames[k]}</div><div class="font-bold">${val}</div><div class="accent-text font-semibold">${fmtMod(getMod(val))}</div></div>`;
                     }).join('')}
                   </div>
+                  ${abKeys.map(k=>`<button class="surface border rounded p-1 text-xs" onclick="rollFormSave3910('${k}')">Спас ${abNames[k]} ${fmtMod(formSave3910(char,ws,k,computeDerived(char)))}</button>`).join('')}
+                  <details class="surface border rounded-xl p-2"><summary class="text-xs font-bold cursor-pointer">Навыки формы</summary><div class="grid grid-cols-2 gap-1 mt-2">${SKILLS.map(sk=>`<button class="surface border rounded p-1 text-xs" onclick="rollFormSkill3911('${sk.id}')">${esc(sk.name)} ${fmtMod(formSkill3911(char,ws,sk,computeDerived(char)))}</button>`).join('')}</div></details>
                   ${acts.length ? `
                     <div class="space-y-1.5">
                       <div class="text-[11px] font-bold text-muted uppercase">Атаки и действия формы</div>
@@ -12289,7 +12333,7 @@ function createItemSummon29(){const c=getActiveChar(),ctx=window._itemSummon29,i
               `;
             })()}
             ${(d.armorWarnings || []).length ? `<div class="rounded-2xl border border-amber-500/40 bg-amber-500/10 p-3 space-y-1 text-xs text-amber-200">${d.armorWarnings.map(w => `<div>⚠ ${esc(w)}</div>`).join('')}</div>` : ''}
-            <div class="card border rounded-2xl p-4 space-y-3">
+            <div id="battle40-weapons" class="card border rounded-2xl p-4 space-y-3">
               ${(() => {
                 const allCat = getAllItems();
                 const isMonk = (char.classes || []).some(c => c.classId === 'monk');
@@ -12480,7 +12524,7 @@ function createItemSummon29(){const c=getActiveChar(),ctx=window._itemSummon29,i
                 <div class="card border rounded-2xl p-4 space-y-3">
                   <div class="flex flex-wrap items-center justify-between gap-2">
                     <div>
-                      <h3 class="font-bold text-base">${pact && !slotLevels.length ? 'Магия договора' : 'Магия и ячейки'}</h3>
+                      <h3 id="battle40-magic" class="font-bold text-base">${pact && !slotLevels.length ? 'Магия договора' : 'Магия и ячейки'}</h3>
                       <div class="text-[11px] text-muted">${summaryParts.join(' · ')}</div>
                     </div>
                     <button onclick="openCombatMagicModal()" class="accent-bg px-3.5 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5">✨ Магия (${cantripCount + readyLeveledCount})</button>
@@ -12519,7 +12563,7 @@ function createItemSummon29(){const c=getActiveChar(),ctx=window._itemSummon29,i
                 </div>
               `;
             })()}
-            ${renderRacialCombatMechanics(char)}
+            <div id="battle40-resources">${renderRacialCombatMechanics(char)}</div>
             <div class="card border rounded-2xl p-4 space-y-3">
               <h3 class="font-bold text-base">Классовые ресурсы</h3>
               <div class="space-y-2">${(char.classResources || []).map(r => `<div class="elevated border rounded-xl p-3 flex items-center justify-between gap-2"><div><div class="font-semibold text-sm">${esc(r.name)}</div><div class="text-[11px] text-muted">${r.resetOn === 'short' ? 'КОР. ОТДЫХ' : 'ДЛ. ОТДЫХ'} · ${r.current} / ${r.max}</div></div><div class="flex items-center gap-1.5"><button onclick="adjustResource('${r.id}', -1)" class="px-2.5 py-1 rounded-lg surface border text-xs font-bold">⚡ Тратить</button><button onclick="adjustResource('${r.id}', 1)" class="px-2.5 py-1 rounded-lg surface border text-xs font-bold">+</button></div></div>`).join('')}</div>
@@ -12529,12 +12573,12 @@ function createItemSummon29(){const c=getActiveChar(),ctx=window._itemSummon29,i
               const lim = getWildShapeLimits(char);
               const prep = char.preparedCreatures || [];
               const summs = char.summonedCreatures || [];
-              if (!lim.canWildShape && !prep.length && !summs.length) return '';
+              if (!lim.canWildShape && !prep.length && !summs.length) return '<div id="battle40-summons" class="text-xs text-muted">Нет активных призывов</div>';
               return `
                 <div class="card border rounded-2xl p-4 space-y-3">
                   <div class="flex flex-wrap items-center justify-between gap-2">
                     <div>
-                      <h3 class="font-bold text-base">🐾 Облик, Существа и Призыв</h3>
+                      <h3 id="battle40-summons" class="font-bold text-base">🐾 Облик, Существа и Призыв</h3>
                       ${lim.canWildShape ? `<div class="text-[11px] text-emerald-400">Дикий облик: ${lim.isArchdruid ? 'Безлимит (Архидруид)' : `${lim.usesLeft}/${lim.usesMax}`} · Лимит CR ≤ ${lim.maxCr === 0.25 ? '1/4' : lim.maxCr === 0.5 ? '1/2' : lim.maxCr}</div>` : ''}
                     </div>
                     <button onclick="openSummonBestiaryModal('${lim.canWildShape ? 'wildshape' : 'all'}')" class="accent-soft px-3 py-1.5 rounded-xl text-xs font-semibold">+ Из Бестиария</button>
@@ -12567,7 +12611,7 @@ function createItemSummon29(){const c=getActiveChar(),ctx=window._itemSummon29,i
                 </div>
               `;
             })()}
-            ${renderCombatObjects(char)}
+            <div id="battle40-conditions"></div>${renderCombatObjects(char)}
             ${(char.activeDebuffs || []).length ? `
               <div class="card border border-amber-500/40 rounded-2xl p-4 space-y-3 bg-amber-500/5">
                 <div class="flex items-center justify-between gap-2">
@@ -12631,13 +12675,15 @@ function createItemSummon29(){const c=getActiveChar(),ctx=window._itemSummon29,i
             })()}
 </div>
         </div>
+        </div>
       `;
     }
 
     function applyCharHp(mode) {
-      const c = getActiveChar(); const val = Math.max(1, Number(document.getElementById('hpDeltaInput')?.value || 0));
+      const c = getActiveChar(); const val = Number(document.getElementById('hpDeltaInput')?.value);
+      if (!c || !Number.isSafeInteger(val) || val <= 0) { showToast('Введите целое положительное количество ХП', 'error'); return; }
       if (mode === 'damage') {
-        openDamageModal();
+        openDamageModal(val);
         return;
       } else if (mode === 'heal') {
         const blockDb = (c.activeDebuffs || []).find(db => db.noHealing);
@@ -12645,6 +12691,7 @@ function createItemSummon29(){const c=getActiveChar(),ctx=window._itemSummon29,i
           showToast(`Лечение заблокировано эффектом «${blockDb.name}» до конца следующего хода!`, 'error');
           return;
         }
+        if(c.activeWildShape){const hp=c.activeWildShape.hp;hp.current=Math.min(hp.max,hp.current+val);render();return;}
         const effMax = computeDerived(c).effectiveMaxHp;
         c.hp.current = Math.min(effMax, Math.max(0, c.hp.current) + val);
         c.deathSaves = { successes: 0, failures: 0 };
@@ -12658,16 +12705,18 @@ function createItemSummon29(){const c=getActiveChar(),ctx=window._itemSummon29,i
     function computeTypedDamageAmount(char, rawDmg, dmgType, isNonMagical = false) {
       const val = Math.max(0, Number(rawDmg) || 0);
       if (!dmgType) return { finalDmg: val, multLabel: 'Тип не выбран', multFactor: 1 };
-      const def = getCharDefenses(char);
+      const def = char.activeWildShape ? formDefenses3910(char.activeWildShape) : getCharDefenses(char);
       const tLow = dmgType.toLowerCase();
       const matches = (entry) => {
         const eLow = (entry.val || '').toLowerCase();
+        if (char.activeWildShape && /(?:посеребр|серебрян|адамантин)/i.test(eLow)) return false; // conditional exceptions resolved at table
+        if (char.activeWildShape && /немагическ/i.test(eLow) && !isNonMagical && ['дробящий','колющий','рубящий'].includes(tLow)) return false;
         if (eLow === 'весь урон' || eLow === tLow || eLow.includes(tLow)) return true;
         if (isNonMagical && ['дробящий', 'колющий', 'рубящий'].includes(tLow) && eLow.includes('немагических')) return true;
         return false;
       };
       if (def.immunities.some(matches)) return { finalDmg: 0, multLabel: 'Иммунитет (×0)', multFactor: 0 };
-      const rageResists = Boolean(char.rageActive && ['дробящий','колющий','рубящий'].includes(tLow));
+      const rageResists = Boolean(char.activeWildShape?.mode !== 'polymorph' && char.rageActive && ['дробящий','колющий','рубящий'].includes(tLow));
       const hasResistance = def.resistances.some(matches) || rageResists;
       const hasVulnerability = def.vulnerabilities.some(matches);
       // 2014 PHB: resistance and vulnerability to the same damage cancel out.
@@ -12828,7 +12877,7 @@ function createItemSummon29(){const c=getActiveChar(),ctx=window._itemSummon29,i
         if (needConc) {
           concSec.classList.remove('hidden');
           const concDc = Math.max(10, Math.floor(calc.finalDmg / 2));
-          const conMod = d.savingThrows.CON?.mod || 0;
+          const conMod = (c.activeWildShape ? formSave3910(c,c.activeWildShape,"CON",d) : d.savingThrows.CON?.mod) || 0;
           const hasWC = (c.feats || []).includes('war-caster');
           const spObj = getAllSpells().find(x => x.id === c.activeConcentration);
           concSec.innerHTML = `
@@ -12877,7 +12926,7 @@ function createItemSummon29(){const c=getActiveChar(),ctx=window._itemSummon29,i
       const st = window._dmgModalState; if (!st) return;
       if (kind === 'type') {
         const rule = DAMAGE_TYPE_RULES_5E[st.dmgType]; if (!rule) return;
-        const mod = d.savingThrows[rule.saveAbility]?.mod || 0;
+        const mod = (c.activeWildShape ? formSave3910(c,c.activeWildShape,rule.saveAbility,d) : d.savingThrows[rule.saveAbility]?.mod) || 0;
         const dc = Math.max(1, Number(st.typeSaveDc || 13));
         const r = rollFormula(`1d20${fmtMod(mod)}`);
         const passed = r.total >= dc;
@@ -12891,7 +12940,7 @@ function createItemSummon29(){const c=getActiveChar(),ctx=window._itemSummon29,i
       } else {
         const calc = computeTypedDamageAmount(c, st.amount, st.dmgType, st.isNonMagical);
         const dc = Math.max(10, Math.floor(calc.finalDmg / 2));
-        const mod = d.savingThrows.CON?.mod || 0;
+        const mod = (c.activeWildShape ? formSave3910(c,c.activeWildShape,"CON",d) : d.savingThrows.CON?.mod) || 0;
         const hasWC = (c.feats || []).includes('war-caster');
         const f = `1d20${fmtMod(mod)}`;
         const r1 = rollFormula(f);
@@ -12910,6 +12959,7 @@ function createItemSummon29(){const c=getActiveChar(),ctx=window._itemSummon29,i
       }
     }
 
+    function absorbTemp3913(c,damage){const absorbed=Math.min(Math.max(0,Number(c.hp.temp)||0),Math.max(0,damage));c.hp.temp=Math.max(0,(Number(c.hp.temp)||0)-absorbed);return damage-absorbed;}
     function confirmDamageModal() {
       const c = getActiveChar();
       const st = window._dmgModalState;
@@ -12921,27 +12971,22 @@ function createItemSummon29(){const c=getActiveChar(),ctx=window._itemSummon29,i
       const wasAtZero = c.hp.current === 0;
       if (state.combat?.combatants?.length) addCombatLog(`Получено ${finalDmg} урона (${st.dmgType})`);
 
-      let rem = finalDmg;
+      let rem = absorbTemp3913(c, finalDmg);
       if (c.activeWildShape && rem > 0) {
         const ws = c.activeWildShape;
-        const formHp = ws.hp.current;
+        const formHp = Math.max(0, Number(ws.hp.current)||0);
         if (rem >= formHp) {
           rem -= formHp;
           const oldName = ws.name;
-          if (ws.mode === 'polymorph' && c.activeConcentration === 'polymorph') c.activeConcentration = null;
+          if (ws.mode === 'polymorph' && c.activeConcentration === 'polymorph') clearConcentrationEffects(c);
           c.activeWildShape = null;
-          showToast(`🐾 ХП формы «${oldName}» упали до 0 — возвращение в истинный облик!${rem > 0 ? ` Избыток урона: ${rem}` : ''}`, 'error');
+          showToast(`ХП формы «${oldName}» упали до 0. Избыток урона: ${rem}`, 'error');
         } else {
           ws.hp.current -= rem;
           rem = 0;
         }
       }
       if (rem > 0) {
-        if (c.hp.temp > 0) {
-          const abs = Math.min(c.hp.temp, rem);
-          c.hp.temp -= abs;
-          rem -= abs;
-        }
         c.hp.current = state.settings.negativeHpOnDeath ? c.hp.current - rem : Math.max(0, c.hp.current - rem);
         if (c.hp.current === 0) c.stabilized = false;
         if (wasAtZero && rem > 0) {
@@ -12950,7 +12995,7 @@ function createItemSummon29(){const c=getActiveChar(),ctx=window._itemSummon29,i
       }
 
       if(st.mind3811&&c.activeConcentration&&finalDmg>0&&c.hp.current>0&&!spendInfusion3811(c,st.mind3811))st.concOutcome='fail';
-      if (c.activeConcentration && finalDmg > 0 && (st.concOutcome === 'fail' || c.hp.current <= 0)) {
+      if (c.activeConcentration && finalDmg > 0 && (st.concOutcome === 'fail' || (!c.activeWildShape && c.hp.current <= 0))) {
         const spObj = getAllSpells().find(x => x.id === c.activeConcentration);
         clearConcentrationEffects(c);
         showToast(`Концентрация на «${spObj?.name || 'заклинании'}» потеряна!`, 'error');
@@ -13994,7 +14039,7 @@ function createItemSummon29(){const c=getActiveChar(),ctx=window._itemSummon29,i
       const pact = char.selectedFeatures?.['warlock-pact-3'];
       const blast = (char.spellsKnown || []).includes('eldritch-blast');
       const rules = [
-        ['Книга древних тайн',3,'Договор гримуара'], ['Мучительный взрыв',2,null,true], ['Дьявольское зрение',2], ['Маска многих лиц',2], ['Доспехи теней',2], ['Взгляд двух разумов',2], ['Потустороннее копьё',2,null,true], ['Отталкивающий взрыв',2,null,true], ['Звериная речь',2], ['Знак дурного предзнаменования',5], ['Шёпот могил',9], ['Голос цепного владыки',3,'Договор цепи'], ['Видения далёких миров',15], ['Мастер бесчисленных обликов',15], ['Похититель пяти судеб',2], ['Ужасный разум',7], ['Одно с тенями',5], ['Жаждущий клинок',5,'Договор клинка'], ['Проклятие миров',5], ['Скульптор плоти',7], ['Прыжок иных миров',9]
+        ['Книга древних тайн',3,'Договор гримуара'], ['Мучительный взрыв',2,null,true], ['Дьявольское зрение',2], ['Маска многих лиц',2], ['Доспехи теней',2], ['Взгляд двух разумов',2], ['Потустороннее копьё',2,null,true], ['Отталкивающий взрыв',2,null,true], ['Звериная речь',2], ['Знак дурного предзнаменования',5], ['Шёпот могил',9], ['Голос цепного владыки',3,'Договор цепи'], ['Дар вечноживых',3,'Договор цепи'], ['Вложение в договор цепи',3,'Договор цепи'], ['Видения далёких миров',15], ['Мастер бесчисленных обликов',15], ['Похититель пяти судеб',2], ['Ужасный разум',7], ['Одно с тенями',5], ['Жаждущий клинок',5,'Договор клинка'], ['Проклятие миров',5], ['Скульптор плоти',7], ['Прыжок иных миров',9]
       ];
       return rules.filter(([name,min,req,eb])=>level>=min && (!req||pact===req) && (!eb||blast)).map(r=>r[0]);
     }
@@ -14913,49 +14958,7 @@ function createItemSummon29(){const c=getActiveChar(),ctx=window._itemSummon29,i
                 ${(char.summonedCreatures || []).length ? `<button onclick="getActiveChar().summonedCreatures=[];render()" class="text-[11px] text-red-400 hover:underline">Убрать всех</button>` : ''}
               </div>
               <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-                ${(char.summonedCreatures || []).map((sc, idx) => {
-                  const acts = sc.summonSpellId === 'find-familiar' ? [] : extractCreatureActions(sc);
-                  return `
-                    <div class="elevated border rounded-xl p-3 space-y-2 text-xs">
-                      <div class="flex justify-between items-start">
-                        <div>
-                          <div class="font-bold text-sm">${esc(sc.name)}</div>
-                          <div class="text-muted">КД ${sc.ac} · Скор. ${esc(sc.speed || '30 фт.')} ${sc.summonSource ? `· ${esc(sc.summonSource)}` : ''}${sc.concentrationLinked ? ' · Концентрация' : ''}</div>${sc.summonSpellId === 'find-familiar' ? '<div class="text-[10px] text-sky-300">Фамильяр: не может атаковать (правило заклинания «Поиск фамильяра», PHB 2014).</div>' : ''}
-                        </div>
-                        <button onclick="getActiveChar().summonedCreatures.splice(${idx},1);render()" class="text-red-400">Убрать</button>
-                      </div>
-                      <div class="flex items-center justify-between surface border rounded-lg px-2.5 py-1.5">
-                        <span class="font-bold">ХП: ${sc.hp.current} / ${sc.hp.max}</span>
-                        <div class="flex gap-1">
-                          <button onclick="const s=getActiveChar().summonedCreatures[${idx}];s.hp.current=Math.max(0,s.hp.current-5);render()" class="px-1.5 h-6 rounded elevated border font-bold">-5</button>
-                          <button onclick="const s=getActiveChar().summonedCreatures[${idx}];s.hp.current=Math.max(0,s.hp.current-1);render()" class="w-6 h-6 rounded elevated border font-bold">-</button>
-                          <button onclick="const s=getActiveChar().summonedCreatures[${idx}];s.hp.current=Math.min(s.hp.max,s.hp.current+1);render()" class="w-6 h-6 rounded elevated border font-bold">+</button>
-                          <button onclick="const s=getActiveChar().summonedCreatures[${idx}];s.hp.current=Math.min(s.hp.max,s.hp.current+5);render()" class="px-1.5 h-6 rounded elevated border font-bold">+5</button>
-                        </div>
-                      </div>
-                      <div class="grid grid-cols-2 gap-2">
-                        <button onclick="openSummonedCombatEffect('damage',${idx},'${esc(acts[0]?.dmgFormula || '')}')" class="bg-red-600/15 border border-red-500/30 text-red-300 rounded-lg py-1.5 font-semibold">Вписать урон</button>
-                        <button onclick="openSummonedCombatEffect('healing',${idx},'')" class="bg-emerald-600/15 border border-emerald-500/30 text-emerald-300 rounded-lg py-1.5 font-semibold">Вписать лечение</button>
-                      </div>
-                      ${acts.length ? `
-                        <div class="space-y-1">
-                          ${acts.map(pa => `
-                            <div class="surface border rounded-lg p-1.5 flex flex-wrap items-center justify-between gap-1">
-                              <div class="min-w-0">
-                                <div class="font-semibold">${esc(pa.name)} <span class="text-[10px] text-muted">(${esc(pa.attackType)})</span></div>
-                                ${pa.dmgType ? `<div class="text-[10px] text-red-300">Урон: ${esc(pa.dmgType)}</div>` : ''}
-                              </div>
-                              <div class="flex gap-1 shrink-0">
-                                ${pa.atkBonus !== null ? `<button onclick="rollCreatureAction('${esc(sc.name + ': ' + pa.name)}', ${pa.atkBonus}, ${pa.dmgFormula ? `'${esc(pa.dmgFormula)}'` : 'null'}, '${esc(pa.attackType)}', '${esc(pa.dmgType)}')" class="accent-bg px-2 py-0.5 rounded-lg font-bold">🎲 ${fmtMod(pa.atkBonus)}</button>` : ''}
-                                ${pa.dmgFormula ? `<button onclick="rollCreatureAction('${esc(sc.name + ': ' + pa.name)}', null, '${esc(pa.dmgFormula)}', '${esc(pa.attackType)}', '${esc(pa.dmgType)}')" class="bg-red-600/80 text-white px-2 py-0.5 rounded-lg font-bold">💥 ${esc(pa.dmgFormula)}</button>` : ''}
-                              </div>
-                            </div>
-                          `).join('')}
-                        </div>
-                      ` : ''}
-                    </div>
-                  `;
-                }).join('') || '<div class="text-xs text-muted">Нет призванных существ.</div>'}
+                ${(char.summonedCreatures || []).map((sc, idx) => renderSummonCard(sc, idx)).join('') || '<div class="text-xs text-muted">Нет призванных существ.</div>'}
               </div>
             </div>
           </div>
@@ -15214,9 +15217,8 @@ function createItemSummon29(){const c=getActiveChar(),ctx=window._itemSummon29,i
         if (c.activeConcentration) {
           const previousId = c.activeConcentration;
           const previous = getAllSpells().find(x => x.id === previousId);
-          c.summonedCreatures = (c.summonedCreatures || []).filter(sc => !(sc.concentrationLinked && sc.summonSpellId === previousId));
-          state.combat.objects = (state.combat.objects || []).filter(o => !(o.ownerCharacterId === c.id && o.concentrationLinked && o.spellId === previousId));
-          showToast(`Концентрация на «${previous?.name || 'предыдущем заклинании'}» прекращена; связанные призванные существа убраны`, 'info');
+          clearConcentrationEffects(c,previousId);
+          showToast(`Концентрация на «${previous?.name || 'предыдущем заклинании'}» прекращена; эффекты призыва обновлены`, 'info');
         }
         c.activeConcentration = sp.id;
       }
@@ -15232,6 +15234,7 @@ function createItemSummon29(){const c=getActiveChar(),ctx=window._itemSummon29,i
         level: lvl,
         usePact: Boolean(usePact),
         atkTotal: atkRoll ? atkRoll.total : null,
+        attackNatural1: atkNatural1, attackCritical: Boolean(atkRoll && (atkRoll.naturalRolls || []).includes(20)),
         atkDetail: atkRoll ? atkRoll.details : null,
         dmgTotal: dmgRoll ? dmgRoll.total : null,
         dmgDetail: dmgRoll ? dmgRoll.details : null,
@@ -15281,7 +15284,7 @@ function createItemSummon29(){const c=getActiveChar(),ctx=window._itemSummon29,i
           ${sp.id==='toll-the-dead'?`<div class="text-xs">Если цель потеряла хотя бы 1 ХП, используйте к12 вместо к8. <button class="surface border rounded p-2" onclick="rerollCastDmg('${getTotalLevel(c)>=17?4:getTotalLevel(c)>=11?3:getTotalLevel(c)>=5?2:1}d12','некротический')">Бросить к12</button></div>`:''}
           ${['acid-splash','thunderclap','word-of-radiance','sword-burst','fireball','lightning-bolt','cone-of-cold'].includes(sp.id)?'<p class="text-xs text-muted">Один бросок урона для одновременно поражённых целей; спасброски и итоговый урон каждой цели определяются за столом.</p>':''}
           <div class="flex flex-wrap gap-2 justify-center pt-1">
-            ${scaledDmg ? `<button onclick="rerollCastDmg('${esc(scaledDmg)}','${esc(sp.damageType || 'эффект')}')" class="accent-bg px-4 py-2 rounded-xl text-xs font-bold">🎲 Перебросить ${esc(scaledDmg)}</button>` : ''}
+            ${scaledDmg && !atkRoll ? `<button onclick="rerollCastDmg('${esc(scaledDmg)}','${esc(sp.damageType || 'эффект')}')" class="accent-bg px-4 py-2 rounded-xl text-xs font-bold">🎲 Перебросить ${esc(scaledDmg)}</button>` : ''}
             ${getSpellSummonConfig(sp.id) ? `<button onclick="openSpellSummonPicker('${esc(sp.id)}')" class="bg-emerald-600 text-white px-4 py-2 rounded-xl text-xs font-bold">＋ Добавить призванное существо в бой</button>` : ''}
             ${['spiritual-weapon','flaming-sphere','animate-objects','mordenkainens-sword'].includes(sp.id) ? `<button onclick="openCombatObjectSetup('${esc(sp.id)}',${lvl})" class="bg-indigo-600 text-white px-4 py-2 rounded-xl text-xs font-bold">＋ Создать боевой объект</button>` : ''}
             <button onclick="closeModal();render()" class="elevated border px-4 py-2 rounded-xl text-xs font-semibold">Готово</button>
@@ -15313,6 +15316,10 @@ function createItemSummon29(){const c=getActiveChar(),ctx=window._itemSummon29,i
     }
     function resolveSpellAttack(spellId, spellName, damageFormula, damageType, critical = false, missed = false) {
       const c = getActiveChar();
+      const cast = c?.lastSpellCast;
+      if (!cast || cast.spellId !== spellId || cast.atkTotal == null || cast.hit !== undefined) return;
+      critical = Boolean(cast.attackCritical);
+      missed = Boolean(cast.attackNatural1 || (missed && !critical));
       if (missed) {
         if (c?.lastSpellCast) { c.lastSpellCast.hit = false; c.lastSpellCast.dmgTotal = null; }
         addCombatLog(`${spellName}: промах`);
@@ -15358,8 +15365,11 @@ function buildTceSpirit(id,l,f,atk,dc){
  return {name:'Дух '+n+' · '+f,ac:a,hp:{current:h,max:h},speed,size,creatureType:type,abilities:Object.fromEntries(['STR','DEX','CON','INT','WIS','CHA'].map((x,i)=>[x,stats[i]])),actions,bonusActions,traits,cr:'—',summonSpellId:id,summonSource:'Котёл Таши · '+l+' круг',concentrationLinked:true,spiritLevel:l};
 }
 function openTceSpiritPicker(id){const c=getActiveChar(),cast=c?.lastSpellCast;if(!cast||cast.spellId!==id||cast.summonCreated||c.activeConcentration!==id)return showToast('Нет доступного сотворения с концентрацией','error');const forms=TCE_SPIRITS[id][8];openModal(`<div class="p-4 space-y-3"><h3>Выберите форму духа · ${cast.level} круг</h3>${forms.map((f,i)=>`<button class="surface border rounded-xl p-3 w-full" onclick="createTceSpirit('${id}',${i})">${esc(f)}</button>`).join('')}</div>`);}
-function createTceSpirit(id,i){const c=getActiveChar(),cast=c?.lastSpellCast;if(!cast||cast.spellId!==id||cast.summonCreated||c.activeConcentration!==id)return;const d=computeDerived(c),sc=buildTceSpirit(id,cast.level,TCE_SPIRITS[id][8][i],d.spellAttack||0,d.spellDc||0);if(!sc)return;sc.id='spirit-'+Date.now();(c.summonedCreatures ||= []).push(sc);cast.summonCreated=true;closeModal();render();}
+function createTceSpirit(id,i){const c=getActiveChar(),cast=c?.lastSpellCast;if(!cast||cast.spellId!==id||cast.summonCreated||c.activeConcentration!==id)return;const d=computeDerived(c),sc=buildTceSpirit(id,cast.level,TCE_SPIRITS[id][8][i],d.spellAttack||0,d.spellDc||0);if(!sc)return;sc.id='spirit-'+Date.now();(c.summonedCreatures ||= []).push(stampSummon3904(c,sc));cast.summonCreated=true;closeModal();render();}
 
+    function summonMultiplier3901(id,level) {
+      return id!=='conjure-animals' ? (level>=8?3:level>=6?2:1) : (level>=9?4:level>=7?3:level>=5?2:1);
+    }
     function getSpellSummonConfig(spellId) {
       if(TCE_SPIRITS[spellId]) return {label:"Дух Таши"};
       const configs = {
@@ -15372,21 +15382,22 @@ function createTceSpirit(id,i){const c=getActiveChar(),cast=c?.lastSpellCast;if(
         'conjure-animals': { label:'Призыв животных', types:['зверь'], maxCr:2, note:'Выбор конкретных зверей и распределение количества/ПО согласуйте с Мастером; заклинание допускает несколько вариантов призыва.' },
         'conjure-woodland-beings': { label:'Призыв лесных существ', types:['фея'], maxCr:2, note:'Количество и предел ПО зависят от выбранного варианта заклинания.' },
         'conjure-minor-elementals': { label:'Призыв малых элементалей', types:['элементаль'], maxCr:2, note:'Количество и предел ПО зависят от выбранного варианта заклинания.' },
+        'conjure-elemental': {label:'Призыв элементаля',types:['элементаль'],maxCr:5,note:'При потере концентрации элементаль становится неподконтрольным.'},
         'conjure-fey': { label:'Призыв феи', types:['фея'], maxCr:6, note:'Выбирайте существо в пределах ПО, разрешённого уровнем ячейки и текстом заклинания.' },
         'conjure-celestial': { label:'Призыв небожителя', types:['небожитель'], maxCr:((getActiveChar()?.lastSpellCast?.level || 0) >= 9 ? 5 : 4), note:'На 9-м круге предел ПО увеличивается до 5.' }
       };
       const cfg = configs[String(spellId)]; if (!cfg) return null;
       const level = Number(getActiveChar()?.lastSpellCast?.level)||getAllSpells().find(x=>x.id===spellId)?.level||1;
       if (['conjure-animals','conjure-woodland-beings','conjure-minor-elementals'].includes(spellId)) {
-        const base=spellId==='conjure-animals'?3:4;
-        const mult=1+Math.max(0,Math.floor((level-base)/2));
+        const mult=summonMultiplier3901(spellId,level);
         cfg.options=[1,2,4,8].map((n,i)=>({count:n*mult,cr:2/Math.pow(2,i)}));
-      } else if(spellId==='conjure-fey') {cfg.maxCr=Math.max(6,level);cfg.types=['фея','зверь'];}
+      } else if(spellId==='conjure-elemental') {cfg.maxCr=Math.max(5,level);} else if(spellId==='conjure-fey') {cfg.maxCr=Math.max(6,level);cfg.types=['фея','зверь'];}
       return cfg;
     }
     function openSpellSummonPicker(spellId) {
       if(TCE_SPIRITS[spellId]) return openTceSpiritPicker(spellId);
       const cfg = getSpellSummonConfig(spellId); if (!cfg) return;
+      if(getActiveChar()?.lastSpellCast?.spellId!==spellId){showToast('Нет доступного сотворения этого заклинания','error');return;}
       if(getActiveChar()?.lastSpellCast?.summonCreated){showToast('Призыв уже создан для этого сотворения','error');return;}
       if(cfg.options){cfg.selected=0;cfg.maxCr=cfg.options[0].cr;}
       window._spellSummonContext = { spellId:String(spellId), config:cfg };
@@ -16311,7 +16322,7 @@ function createTceSpirit(id,i){const c=getActiveChar(),cast=c?.lastSpellCast;if(
       rechargeItemChargesOnRest(c, 'long'); resetInnate3710(c,'long');
       c.elixirs3610=[];
       c.storedReady3617=getArtificerLevel(c)>=11;
-      advanceSummonClock30(c,480); c.cannonUsed31=false; for(const sc of c.summonedCreatures||[]){if(sc.companion31==='steel')sc.repairUsed33=0;}
+      advanceSummonClock30(c,480); c.steelRebuildReady3908=(c.summonedCreatures||[]).some(x=>x.companion31==='steel'&&x.hp?.current===0); c.cannonUsed31=false; for(const sc of c.summonedCreatures||[]){if(sc.companion31==='steel')sc.repairUsed33=0;}
       // Long rest restores HP, removes one exhaustion level and regains up to
       // half of total Hit Dice (minimum one), distributed by class.
       c.hp.maxHpPenalty = 0;
@@ -16383,9 +16394,12 @@ function createTceSpirit(id,i){const c=getActiveChar(),cast=c?.lastSpellCast;if(
     // =========================================================================
     // 9.1. COMBAT OBJECTS: spiritual weapon, flaming sphere, animate objects
     // =========================================================================
+    function summonDuration3904(id){return /^(conjure-(animals|woodland-beings|minor-elementals|elemental|fey|celestial)|summon-(beast|fey|shadowspawn|undead|aberration|construct|elemental|celestial|fiend))$/.test(id||'')?60:null;}
+    function stampSummon3904(c,sc){const n=summonDuration3904(sc.summonSpellId);if(n!==null)sc.expiresGameMinute30=(Number(c.gameMinutes30)||0)+n;return sc;}
+    function endSummonConcentration3904(sc,id){if(!sc.concentrationLinked||sc.summonSpellId!==id)return true;if(['conjure-elemental','conjure-fey'].includes(id)){sc.concentrationLinked=false;sc.uncontrolled3904=true;return true;}return false;}
     function clearConcentrationEffects(char, spellId = char?.activeConcentration) {
       if (!char || !spellId) return;
-      char.summonedCreatures = (char.summonedCreatures || []).filter(sc => !(sc.concentrationLinked && sc.summonSpellId === spellId));
+      char.summonedCreatures = (char.summonedCreatures || []).filter(sc => endSummonConcentration3904(sc,spellId));
       state.combat.objects = (state.combat.objects || []).filter(o => !(o.ownerCharacterId === char.id && o.concentrationLinked && o.spellId === spellId));
       if(spellId === "polymorph" && char.activeWildShape?.mode === "polymorph") char.activeWildShape = null;
       char.activeConcentration = null;
@@ -16445,12 +16459,10 @@ function createTceSpirit(id,i){const c=getActiveChar(),cast=c?.lastSpellCast;if(
       const obj = (state.combat.objects || []).find(x => x.id === id); if (!obj) return;
       const c = state.characters.find(x => x.id === obj.ownerCharacterId); if (!c) return;
       const active = state.combat.combatants[state.combat.activeTurnIndex];
-      if (!active || active.characterId !== c.id) { showToast('Использовать объект можно в ход его заклинателя', 'error'); return; }
       if (!canCombatCharacterAct(c)) return;
       const tr = state.combat.turnResources;
       const isInitialWeaponStrike = obj.kind === 'weapon' && obj.firstAttackPending;
-      if (!isInitialWeaponStrike && !tr?.bonus) { showToast('Бонусное действие уже использовано', 'error'); return; }
-      if (!(isInitialWeaponStrike && obj.spellId==='mordenkainens-sword')) tr.bonus = false;
+      // Action economy is adjudicated at the table.
       if (obj.kind === 'weapon') {
         obj.firstAttackPending = false;
         render(); rollCreatureAction(obj.name,obj.attackBonus,obj.damageFormula,'Рукопашная атака заклинанием',obj.damageType); return;
@@ -16476,7 +16488,8 @@ function createTceSpirit(id,i){const c=getActiveChar(),cast=c?.lastSpellCast;if(
     }
     function openSummonedCombatEffect(effectKind, index, suggestedFormula = '') {
       const c = getActiveChar(); const creature = c?.summonedCreatures?.[index];
-      if (!creature) return;
+      if (!creature || creature.dismissed3907 || creature.hp?.current===0) return;
+      if(effectKind==='damage' && creature.summonSpellId==='find-familiar' && creature.companion31!=='chain') return;
       openCombatEffectModal(effectKind, creature.name || 'Призванное существо', suggestedFormula);
     }
     function openSpellObjectCombatEffect(effectKind, objectId) {
@@ -16584,11 +16597,7 @@ function createTceSpirit(id,i){const c=getActiveChar(),cast=c?.lastSpellCast;if(
                 <div class="card border border-[var(--accent)]/50 rounded-2xl p-3">
                   <div class="flex flex-wrap items-center justify-between gap-2">
                     <div><div class="text-[11px] uppercase font-bold accent-text">Ход персонажа</div><h2 class="font-bold text-lg">${esc(playerChar.name)}</h2></div>
-                    <div class="flex items-center gap-2 text-xs">
-                      <span class="elevated border rounded-lg px-2 py-1">Действие: ${cb.turnResources?.action ? 'доступно' : 'потрачено'}</span>
-                      <span class="elevated border rounded-lg px-2 py-1">Бонус: ${cb.turnResources?.bonus ? 'доступно' : 'потрачено'}</span>
-                      <span class="elevated border rounded-lg px-2 py-1">Реакция: ${cb.turnResources?.reaction ? 'доступна' : 'потрачена'}</span>
-                    </div>
+                    <button onclick="nextCombatTurn()" class="accent-bg px-4 py-2 rounded-xl text-sm font-bold">Конец хода</button>
                   </div>
                 </div>
                 <div class="card border rounded-2xl p-3">
@@ -16740,7 +16749,6 @@ function createTceSpirit(id,i){const c=getActiveChar(),cast=c?.lastSpellCast;if(
     function performOpportunityAttack() {
       const c = getCombatActiveCharacter();
       if (!c || !canCombatCharacterAct(c)) return;
-      if (!state.combat.turnResources?.reaction) { showToast('Реакция уже использована', 'error'); return; }
       const allCat = getAllItems();
       const invWeps = (c.inventory || []).filter(i => !i.hidden).map(i => { const it = allCat.find(x => x.id === i.itemId); return it ? { ...it, ...i } : i; }).filter(w => w.itemCategory === 'weapon' && w.damageFormula && !w.isAmmunition && !w.isRanged);
       const weapons = [...(c.weapons || []).filter(w => !w.isRanged), ...invWeps];
@@ -16765,7 +16773,7 @@ function createTceSpirit(id,i){const c=getActiveChar(),cast=c?.lastSpellCast;if(
       if (!tr) { showToast('Нет активного боевого хода', 'error'); return; }
       if (tr.action) tr.action = false;
       else if ((Number(tr.actionSurgeActions)||0) > 0) tr.actionSurgeActions = Math.max(0,Number(tr.actionSurgeActions)-1);
-      else { showToast('Основное действие уже использовано', 'error'); return; }
+      // Repeated actions are adjudicated at the table.
       tr.lastAction = { id: actionId, label, round: state.combat.round };
       addCombatLog(`Действие: ${label}`);
       if (actionId === 'dodge') tr.dodging = true;
@@ -16779,7 +16787,7 @@ function createTceSpirit(id,i){const c=getActiveChar(),cast=c?.lastSpellCast;if(
     function spendCombatReaction(label = 'Реакция') {
       const tr = state.combat.turnResources;
       if (!canCombatCharacterAct()) return;
-      if (!tr?.reaction) { showToast('Реакция уже использована', 'error'); return; }
+      if (!tr) return;
       tr.reaction = false;
       tr.lastReaction = { label, round: state.combat.round };
       addCombatLog(`Реакция: ${label}`);
@@ -16789,7 +16797,6 @@ function createTceSpirit(id,i){const c=getActiveChar(),cast=c?.lastSpellCast;if(
     function useCombatClassResource(charId, resId) {
       const c = state.characters.find(x => x.id === charId); const r = c?.classResources?.find(x => x.id === resId);
       if (!r || r.current <= 0) return;
-      if (!canCombatCharacterAct(c)) return;
       const actionType = r.actionType || 'none';
       if (['bonus','action','reaction'].includes(actionType) && !consumeCharacterTurnAction(c,actionType,r.name)) return;
       r.current -= 1;
@@ -17075,6 +17082,23 @@ function createTceSpirit(id,i){const c=getActiveChar(),cast=c?.lastSpellCast;if(
       try { localStorage.setItem('dnd5e_bestiary_saved_v1', JSON.stringify(state.savedBestiaryIds)); } catch (e) {}
       render();
     }
+    function formScores3910(c,f,d){const a={...f.abilities};if(f.mode==='wildshape')for(const k of ['INT','WIS','CHA'])a[k]=d.effectiveAbilities[k];return a;}
+    function formSave3910(c,f,k,d){const a=formScores3910(c,f,d),base=getMod(a[k]),original=summonSave3903(f,k);if(f.mode!=='wildshape')return original??base;const own=d.savingThrows[k];const retained=base+(own?.prof?d.pb:0);const explicit=original!==getMod(f.abilities?.[k]??10);return explicit?Math.max(retained,original):retained;}
+    function formSkill3911(c,f,sk,d){
+      const base=getMod(formScores3910(c,f,d)[sk.ability]??10),own=d.skills?.[sk.id]||{};
+      const names=[sk.name,...(sk.id==='Perception'?['Восприятие']:sk.id==='Investigation'?['Расследование']:sk.id==='Animal Handling'?['Обращение с животными']:[])];
+      let explicit=null;
+      for(const row of f.meta||[]){const text=String(row).replace(/<[^>]*>/g,'');if(!/^Навыки\s*:/i.test(text))continue;for(const name of names){const m=text.match(new RegExp('(?:^|[:,;]\\s*)'+name+'\\s*([+−-]\\d+)','i'));if(m)explicit=Number(m[1].replace('−','-'));}}
+      if(f.mode!=='wildshape')return explicit??base;
+      const retained=base+(own.exp?2*d.pb:own.prof?d.pb:own.jack?Math.floor(d.pb/2):0);
+      return explicit===null?retained:Math.max(retained,explicit);
+    }
+    function rollFormSkill3911(id){const c=getActiveChar(),f=c?.activeWildShape,sk=SKILLS.find(x=>x.id===id);if(f&&sk)showRollModal(f.name+': '+sk.name,'1d20'+fmtMod(formSkill3911(c,f,sk,computeDerived(c))),'normal',false);}
+    function formDefenses3910(f){const out={resistances:[],immunities:[],vulnerabilities:[],conditionImmunities:[]};for(const raw of f.meta||[]){const m=String(raw).replace(/<[^>]*>/g,'').match(/^(Сопротивление урону|Иммунитет к урону|Уязвимость к урону|Иммунитет к состояниям)\s*:?\s*(.+)$/i);if(!m)continue;const key=/состояни/i.test(m[1])?'conditionImmunities':/сопротив/i.test(m[1])?'resistances':/уязв/i.test(m[1])?'vulnerabilities':'immunities';out[key].push({val:m[2],src:f.name});}return out;}
+    function rollFormSave3910(k){const c=getActiveChar(),f=c?.activeWildShape;if(f)showRollModal(f.name+': спасбросок '+k,'1d20'+fmtMod(formSave3910(c,f,k,computeDerived(c))),'normal',false);}
+    function wildShapeExpiry3909(c,lim){return (Number(c.gameMinutes30)||0)+60*Math.floor(lim.druidLevel/2);}
+    function expireWildShape3909(c){const f=c.activeWildShape;if(f?.mode==='wildshape' && f.expiresGameMinute3909!=null && f.expiresGameMinute3909<=Number(c.gameMinutes30||0)){c.activeWildShape=null;return true;}return false;}
+    function expirePolymorph3912(c){const f=c.activeWildShape;if(f?.mode!=="polymorph" || f.expiresGameMinute3909==null || f.expiresGameMinute3909>Number(c.gameMinutes30||0))return false;if(c.activeConcentration==="polymorph")clearConcentrationEffects(c);else c.activeWildShape=null;return true;}
     function getWildShapeLimits(char) {
       if (!char) return { isDruid: false, druidLevel: 0, isMoon: false, isArchdruid: false, canWildShape: false, maxCr: 0, allowSwim: false, allowFly: false, allowElemental: false, usesLeft: 0, usesMax: 0 };
       const drEntry = (char.classes || []).find(cl => cl.classId === 'druid');
@@ -17246,7 +17270,8 @@ function createTceSpirit(id,i){const c=getActiveChar(),cast=c?.lastSpellCast;if(
       const ws = c?.activeWildShape;
       if (!ws) return;
       const inputEl = document.getElementById('wsHpDeltaInput') || document.getElementById('wsMagicHpDeltaInput');
-      const val = Math.max(1, Number(inputEl?.value || 5));
+      const val = Number(inputEl?.value || 5);
+      if(!Number.isSafeInteger(val)||val<=0)return;
       if (mode === 'damage') {
         openDamageModal(val);
         return;
@@ -17300,12 +17325,14 @@ function createTceSpirit(id,i){const c=getActiveChar(),cast=c?.lastSpellCast;if(
           showToast(`Превращение: нужен Зверь с CR ≤ ${totLvl}`, 'error');
           return;
         }
+        if(c.activeConcentration && c.activeConcentration !== 'polymorph') clearConcentrationEffects(c);
         c.activeConcentration = 'polymorph';
       }
       c.activeWildShape = {
         id: String(m.id),
         name: m.name,
         mode,
+        expiresGameMinute3909: mode === "wildshape" ? wildShapeExpiry3909(c,getWildShapeLimits(c)) : (Number(c.gameMinutes30)||0)+60,
         type: m.type,
         size: m.size,
         cr: m.cr,
@@ -17336,7 +17363,7 @@ function createTceSpirit(id,i){const c=getActiveChar(),cast=c?.lastSpellCast;if(
     }
     function openMoonDruidHealModal() {
       const c = getActiveChar();
-      if (!c || !c.activeWildShape) return;
+      if (!c || c.activeWildShape?.mode!=="wildshape" || !getWildShapeLimits(c).isMoon) return;
       const availSlots = [1,2,3,4,5,6,7,8,9].filter(l => (c.spellSlots?.[l]?.total || 0) - (c.spellSlots?.[l]?.used || 0) > 0);
       if (!availSlots.length) { showToast('Нет доступных ячеек заклинаний для лечения!', 'error'); return; }
       openModal(`
@@ -17365,7 +17392,8 @@ function createTceSpirit(id,i){const c=getActiveChar(),cast=c?.lastSpellCast;if(
     }
     function moonDruidWildShapeHeal(slotLevel) {
       const c = getActiveChar();
-      if (!c || !c.activeWildShape) return;
+      if (!c || c.activeWildShape?.mode!=="wildshape" || !getWildShapeLimits(c).isMoon || !Number.isInteger(slotLevel)||slotLevel<1||slotLevel>9) return;
+      const form=c.activeWildShape;
       const sl = c.spellSlots?.[slotLevel];
       if (!sl || (sl.total - (sl.used || 0)) <= 0) return;
       sl.used = (sl.used || 0) + 1;
@@ -17375,7 +17403,8 @@ function createTceSpirit(id,i){const c=getActiveChar(),cast=c?.lastSpellCast;if(
       const valEl = document.getElementById('moonHealAnimVal');
       if (wrap) wrap.classList.remove('hidden');
       animateRollValue(valEl, r.total, slotLevel, slotLevel * 8, 2000, () => {
-        c.activeWildShape.hp.current = Math.min(c.activeWildShape.hp.max, c.activeWildShape.hp.current + r.total);
+        if(c.activeWildShape!==form)return;
+        form.hp.current = Math.min(form.hp.max, form.hp.current + r.total);
         showToast(`🌙 Форма «${c.activeWildShape.name}» восстановила ${r.total} ХП (${r.details})`, 'success');
         closeModal();
         render();
@@ -17386,7 +17415,7 @@ function createTceSpirit(id,i){const c=getActiveChar(),cast=c?.lastSpellCast;if(
       const m = findBestiaryById(id);
       if (!c || !m) return;
       const ctx=window._spellSummonContext;
-      if(ctx){const cfg=ctx.config;const cr=Number(m.crNum??parseCRValue(m.cr));
+      if(ctx){if(c.lastSpellCast?.spellId!==ctx.spellId){showToast('Сотворение изменилось','error');return;}const cfg=ctx.config;const cr=Number(m.crNum??parseCRValue(m.cr));
         if(!cfg.types.some(t=>String(m.type||'').toLowerCase().includes(t))||!Number.isFinite(cr)||cr>cfg.maxCr){showToast('Существо не соответствует заклинанию','error');return;}
         if(c.lastSpellCast?.summonCreated){showToast('Призыв уже создан','error');return;}
         if(getAllSpells().find(sp=>sp.id===ctx.spellId)?.concentration && c.activeConcentration!==ctx.spellId){showToast('Концентрация не активна','error');return;}
@@ -17394,8 +17423,9 @@ function createTceSpirit(id,i){const c=getActiveChar(),cast=c?.lastSpellCast;if(
         if(c.lastSpellCast)c.lastSpellCast.summonCreated=true;
       }
       c.summonedCreatures = c.summonedCreatures || [];
+      if(ctx?.spellId==='find-familiar')c.summonedCreatures=c.summonedCreatures.filter(x=>x.summonSpellId!=='find-familiar');
       for (let i = 0; i < count; i++) {
-        c.summonedCreatures.push({
+        c.summonedCreatures.push(stampSummon3904(c,{
           id: 'sc-' + Date.now() + '-' + i + '-' + Math.random().toString(36).slice(2, 5),
           bestiaryId: String(m.id),
           name: count > 1 ? `${m.name} #${i + 1}` : m.name,
@@ -17419,7 +17449,7 @@ function createTceSpirit(id,i){const c=getActiveChar(),cast=c?.lastSpellCast;if(
           concentrationLinked: Boolean(linkConc || (window._spellSummonContext && getAllSpells().find(sp => sp.id === window._spellSummonContext.spellId)?.concentration)),
           summonSpellId: window._spellSummonContext?.spellId || null,
           summonSource: window._spellSummonContext?.config?.label || (linkConc ? 'Заклинание с концентрацией' : 'Ручной призыв')
-        });
+        }));
       }
       const summonLabel = window._spellSummonContext?.config?.label;
       if (summonLabel) window._spellSummonContext = null;
@@ -18866,6 +18896,35 @@ GRANT SELECT, INSERT, UPDATE, DELETE ON public.mychar_states TO authenticated;`;
         showToast('Выделите и скопируйте SQL вручную', 'info');
       }
     }
+
+
+    const mobileMenuEntries = [['heroes','users','Герои'],['builder','wand-2','Конструктор'],['sheet','scroll-text','Лист'],['combat','swords','Бой'],['compendium','book-open','Компендиум'],['dice','box','Кости'],['settings','settings','Настройки'],['auth','user','Вход в аккаунт'],['json','download','Экспорт JSON'],['pdf','printer','Скачать PDF']];
+    function closeMobileMenu(restore=true) {
+      document.getElementById('mobileMenuLayer').hidden=true;
+      document.body.classList.remove('mobile-menu-open');
+      const toggle=document.getElementById('mobileMenuToggle'); toggle.setAttribute('aria-expanded','false');
+      if(restore && matchMedia('(max-width: 767px)').matches) toggle.focus();
+    }
+    function openMobileMenu() {
+      const layer=document.getElementById('mobileMenuLayer'), rows=document.getElementById('mobileMenuRows');
+      const char=getActiveChar();
+      rows.innerHTML=mobileMenuEntries.map(([id,icon,label])=>`<button data-mobile-action="${id}" class="mobile-menu-row ${state.activeRoute===id?'accent-soft':''} ${id==='json'?'mt-4 border-t':''}" ${(['json','pdf'].includes(id)&&!char)?'disabled':''}><i data-lucide="${icon}"></i><span>${id==='auth'&&authState.user?'Аккаунт':label}</span><i data-lucide="chevron-right"></i></button>`).join('');
+      layer.hidden=false; document.body.classList.add('mobile-menu-open');
+      document.getElementById('mobileMenuToggle').setAttribute('aria-expanded','true');
+      if(window.lucide) lucide.createIcons(); document.getElementById('mobileMenuClose').focus();
+    }
+    document.getElementById('mobileMenuToggle').addEventListener('click',openMobileMenu);
+    document.getElementById('mobileMenuClose').addEventListener('click',()=>closeMobileMenu());
+    document.getElementById('mobileMenuLayer').addEventListener('click',e=>{
+      if(e.target.id==='mobileMenuLayer') return closeMobileMenu();
+      const btn=e.target.closest('[data-mobile-action]'); if(!btn||btn.disabled)return;
+      const id=btn.dataset.mobileAction; closeMobileMenu();
+      if(id==='auth') return openAuthModal();
+      if(id==='json'||id==='pdf'){const c=getActiveChar();if(!c)return;return id==='json'?exportCharacterJson(c.id):openPrintBundleModal();}
+      document.querySelector('#mainNav [data-nav="'+id+'"]').click();
+    });
+    document.addEventListener('keydown',e=>{if(document.getElementById('mobileMenuLayer').hidden)return;if(e.key==='Escape'){e.preventDefault();closeMobileMenu();}else if(e.key==='Tab'){const b=[...document.querySelectorAll('#mobileMenuPanel button:not(:disabled)')];if(e.shiftKey&&document.activeElement===b[0]){e.preventDefault();b.at(-1).focus();}else if(!e.shiftKey&&document.activeElement===b.at(-1)){e.preventDefault();b[0].focus();}}});
+    matchMedia('(max-width: 767px)').addEventListener('change',e=>{if(!e.matches)closeMobileMenu(false);});
 
     render();
     initRichClassesPayload();

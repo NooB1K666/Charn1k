@@ -1,0 +1,1 @@
+const fs=require('fs'),assert=require('assert/strict'),s=fs.readFileSync('index.html','utf8');eval(s.slice(s.indexOf('    function absorbTemp3913'),s.indexOf('    function confirmDamageModal'))+`let c={hp:{temp:8}};assert.equal(absorbTemp3913(c,5),0);assert.equal(c.hp.temp,3);assert.equal(absorbTemp3913(c,10),7);assert.equal(c.hp.temp,0);assert.equal(absorbTemp3913(c,4),4);`);

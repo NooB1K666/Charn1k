@@ -124,3 +124,23 @@ Phase 38.5a: charge accounting corrections.
 Phase 38 revision 10: infusion bonus corrections.
 
 Phase 38.15: replica charge controls and regression.
+
+Phase 39.2a: temporary HP controls for summons.
+
+Phase 39.3: spell summon duration and uncontrolled elemental/fey handling.
+
+Phase 39.4a: companion HP, saving throws and resource corrections.
+
+Phase 39.4b: companion temporary HP persistence and protector roll.
+
+Phase 39 revision 14: shared summon cards and regression checks.
+
+Phase 40.1: combat navigation and HP input improvements.
+
+Phase 40.4: tabletop class resource handling.
+
+Phase 40 revision 5: simplified combat guards and mobile navigation.
+
+Phase 40 revision 6: legacy tracker action/reaction regression; 64 automated test files passed. Browser verification pending.
+
+Mobile drawer: navigation, account, JSON and PDF below 768px.
