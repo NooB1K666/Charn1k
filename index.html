@@ -8310,7 +8310,20 @@
       });
     }
 
-    function getItemGrantedSpellIds(item) {
+    function replicaSpell3814(c,item) {
+      const x=(c?.activeInfusions||[]).find(x=>infusionSameTarget3615(x,item));
+      const specs={'replicate-wand-detection':{id:'detect-magic',max:3,recharge:'1d3'},'replicate-hat-disguise':{id:'disguise-self',attune:true},'replicate-ring-jumping':{id:'jump',attune:true},'replicate-boots-levitation':{id:'levitate',attune:true},'replicate-eyes-charming':{id:'charm-person',attune:true,max:3,dc:13},'replicate-medallion-thoughts':{id:'detect-thoughts',attune:true,max:3,dc:13,recharge:'1d3'}};
+      const spec=specs[x?.infusionId];return spec?{...spec,x}:null;
+    }
+    function replicaAvailable3814(c,item,r){return !!(item.equipped&&Number(item.quantity??1)>0&&(!r.attune||(c.attunedItems||[]).includes(item.id)));}
+    function replicaBalance3815(r){const n=r.x.replicaCharges3814??r.max;return Number.isFinite(n)?Math.max(0,Math.min(r.max,Math.trunc(n))):0;}
+    function replicaAdjust3815(r,delta){if(!r?.max||!Number.isInteger(delta))return false;const n=replicaBalance3815(r)+delta;if(n<0||n>r.max)return false;r.x.replicaCharges3814=n;return true;}
+    function replicaDebit3814(r){return !r.max||replicaAdjust3815(r,-1);}
+    function adjustReplica3815(id,delta){const c=getActiveChar(),item=c?.inventory?.find(i=>String(i.id)===String(id));if(item&&replicaAdjust3815(replicaSpell3814(c,item),delta))render();}
+    function renderReplica3815(c,item){const r=replicaSpell3814(c,item);if(!r?.max)return '';const n=replicaBalance3815(r);return `<div class="w-full ml-1 mt-1 flex gap-2 items-center text-xs">Заряды инфузии: ${n}/${r.max} <button class="surface border rounded px-2" onclick="adjustReplica3815('${item.id}',-1)" ${n===0?'disabled':''}>−1</button><button class="surface border rounded px-2" onclick="adjustReplica3815('${item.id}',1)" ${n===r.max?'disabled':''}>+1</button><span>Рассвет</span></div>`;}
+    function getItemGrantedSpellIds(item, char) {
+      const replica=char&&replicaSpell3814(char,item);
+      if(replica)return replicaAvailable3814(char,item,replica)?[replica.id]:[];
       const ids = new Set();
       const catalogItem = item?.itemId && typeof getAllItems === 'function' ? getAllItems().find(x => String(x.id) === String(item.itemId)) : null;
       const sourceItem = catalogItem ? { ...catalogItem, ...item, richDesc: item.richDesc || catalogItem.richDesc, desc: item.desc || catalogItem.desc, embeddedSpells: item.embeddedSpells || catalogItem.embeddedSpells } : (item || {});
@@ -8368,14 +8381,14 @@
         // Item spells are active only while the item is equipped and, when required, attuned.
         if (!item.equipped || (item.attunement && !isItemAttunementActive(char, item))) return;
         const source = String(item.spellSource || item.configuredSpellSource || '').toLowerCase();
-        const configured = getItemGrantedSpellIds(item);
+        const configured = getItemGrantedSpellIds(item,char);
         if (configured.length) configured.forEach(add);
       });
       return ids;
     }
     function getActiveItemGrantedSpellIds(char) {
       return [...new Set((char?.inventory || []).filter(item => item.equipped && (!item.attunement || isItemAttunementActive(char, item)))
-        .flatMap(item => getItemGrantedSpellIds(item)))];
+        .flatMap(item => getItemGrantedSpellIds(item,char)))];
     }
     function isInnateOrItemSpell(char, spellId) { return getInnateSpellIds(char).has(String(spellId)); }
     function toggleSpellFreeCast(spellId) {
@@ -8439,7 +8452,7 @@
     function renderLand3709(c){if(!(c.classes||[]).some(x=>x.classId==='druid'&&x.level>=2&&/круг земли|circle of land/i.test(x.subclass||'')))return '';const options={arctic:'Арктика',coast:'Побережье',desert:'Пустыня',forest:'Лес',grassland:'Луга',mountain:'Горы',swamp:'Болото',underdark:'Подземье'};return `<div class="card border rounded-xl p-3"><label>Круг земли: местность <select onchange="getActiveChar().landTerrain3709=this.value;render()"><option value="">Выберите местность</option>${Object.entries(options).map(([id,name])=>`<option value="${id}" ${c.landTerrain3709===id?'selected':''}>${name}</option>`).join('')}</select></label></div>`;}
     function racialMagic3714(c){if(c.customRace)return {};const r=c.raceId,sub=String(c.subraceName||'').toLowerCase(),level=(c.classes||[]).reduce((a,x)=>a+Number(x.level||1),0)||1;let rows=[];if((r==='tiefling'||r==='race-8')&&(!sub||/асмод|asmodeus|стандарт|phb/.test(sub)))rows=[['thaumaturgy',1,0,'CHA'],['hellish-rebuke',3,1,'CHA',2],['darkness',5,1,'CHA']];if(r==='aasimar'||r==='race-9')rows=[['light',1,0,'CHA']];if(r==='elf-drow'||(r==='race-1'&&/дроу|drow/.test(sub)))rows=[['dancing-lights',1,0,'CHA'],['faerie-fire',3,1,'CHA'],['darkness',5,1,'CHA']];if((r==='gnome'||r==='race-5')&&/лесн|forest/.test(sub))rows=[['minor-illusion',1,0,'INT']];if(r==='genasi'||r==='race-14'){if(/воздух|air/.test(sub))rows=[['levitate',1,1,'CON']];if(/земл|earth/.test(sub))rows=[['pass-without-trace',1,1,'CON']];if(/огон|огнен|fire/.test(sub))rows=[['produce-flame',1,0,'CON'],['burning-hands',3,1,'CON']];if(/вод|water/.test(sub))rows=[['shape-water',1,0,'CON'],['create-or-destroy-water',3,1,'CON']];}if(r==='race-28'||r==='firbolg')rows=[['detect-magic',1,1,'WIS',1,'short'],['disguise-self',1,1,'WIS',1,'short']];if(r==='race-31'||r==='yuan-ti')rows=[['poison-spray',1,0,'CHA'],['animal-friendship',1,0,'CHA'],['suggestion',3,1,'CHA']];if(r==='race-15'||r==='gith'){if(/гитьянки|githyanki/.test(sub))rows=[['mage-hand',1,0,'INT'],['jump',3,1,'INT'],['misty-step',5,1,'INT']];if(/гитцерай|githzerai/.test(sub))rows=[['mage-hand',1,0,'WIS'],['shield',3,1,'WIS'],['detect-thoughts',5,1,'WIS']];}if((r==='race-0'||r==='dwarf-hill'||r==='dwarf-mountain')&&/дуэргар|duergar/.test(sub))rows=[['enlarge-reduce',3,1,'INT'],['invisibility',5,1,'INT']];return Object.fromEntries(rows.filter(x=>level>=x[1]).map(([id,l,max,ability,castLevel,reset])=>[id,{max,ability,castLevel,reset:reset||'long'}]));}
     function innateSources3711(c,id){const has=a=>(a||[]).some(x=>String(typeof x==='object'?x?.id||x?.spellId:x)===String(id));const out=[];if(has(c.innateSpellIds))out.push({key:'innate',name:'Врождённая магия'});if(has(c.classInnateSpellIds))out.push({key:'class-innate',name:'Классовая врождённая магия'});for(const cl of c.classes||[])if(has(cl.innateSpells)||has(cl.grantedInnateSpells))out.push({key:'class-'+cl.classId,name:'Врождённая магия: '+cl.classId});if(racialMagic3714(c)[id])out.push({key:'race',name:'Расовая магия'});return out;}
-    function castSources3711(c,id){const out=innateSources3711(c,id);if(c.spellSources3703?.[id]||subclassPrepared3707(c)[id]||(!out.length&&!getActiveItemGrantedSpellIds(c).includes(id))||((c.spellsKnown||[]).includes(id)&&!isInnateOrItemSpell(c,id)))out.push({key:'slot',name:'Классовая магия'});for(const item of c.inventory||[])if(item.equipped&&(!item.attunement||isItemAttunementActive(c,item))&&getItemGrantedSpellIds(item).includes(id))out.push({key:'item:'+item.id,name:item.name});return out;}
+    function castSources3711(c,id){const out=innateSources3711(c,id);if(c.spellSources3703?.[id]||subclassPrepared3707(c)[id]||(!out.length&&!getActiveItemGrantedSpellIds(c).includes(id))||((c.spellsKnown||[]).includes(id)&&!isInnateOrItemSpell(c,id)))out.push({key:'slot',name:'Классовая магия'});for(const item of c.inventory||[])if(item.equipped&&(!item.attunement||isItemAttunementActive(c,item))&&getItemGrantedSpellIds(item,c).includes(id))out.push({key:'item:'+item.id,name:item.name});return out;}
     function poolKey3711(c,id,key){const sources=innateSources3711(c,id);return key==='race'?'race:'+id:sources[0]?.key===key?id:key+':'+id;}
     function innatePool3710(c,id){const existing=c.innatePools3710?.[id];if(existing)return existing;const racial=id.startsWith('race:')&&racialMagic3714(c)[id.slice(5)];if(!racial)return null;c.innatePools3710 ||= {};return c.innatePools3710[id]={max:racial.max,used:0,reset:racial.reset||'long'};}
     function spendInnate3710(c,id){const r=innatePool3710(c,id);if(!r||r.max===0)return true;if(r.used>=r.max)return false;r.used++;return true;}
@@ -9181,6 +9194,10 @@
         }
       });
 
+      for(const x of char.activeInfusions||[]) if(x.infusionId==='resistant-armor'&&infusionActive3811(char,x)&&infusionTypes3811().includes(x.resistance3811)) addUniq(res,x.resistance3811,'Устойчивый доспех');
+      const itemDefense = passiveItems3803(char);
+      itemDefense.resistances.forEach(x=>addUniq(res,x.val,x.src));
+      itemDefense.immunities.forEach(x=>addUniq(imm,x.val,x.src));
       const def = char.defenses || {};
       (def.resistances || []).forEach(v => addUniq(res, v, 'Вручную', true));
       (def.immunities || []).forEach(v => addUniq(imm, v, 'Вручную', true));
@@ -9319,11 +9336,51 @@
     }
 
 function setExhaustion34(lvl){const c=getActiveChar();c.exhaustion=lvl;c.hp.current=Math.min(c.hp.current,computeDerived(c).effectiveMaxHp);render();}
+    function passiveItems3803(char, catalog = getAllItems()) {
+      const out = {scores:{...char.abilities}, ac:[], save:0, check:0, resistances:[], immunities:[], bracers:[]};
+      const seen = new Set();
+      for (const inv of char.inventory || []) {
+        const base = catalog.find(x=>x.id===inv.itemId) || {};
+        const item = {...base,...inv};
+        if (!inv.equipped || ['bag','belt'].includes(inv.slotLoc) || Number(inv.quantity ?? 1)<=0 || ((base.attunement || inv.attunement) && !(char.attunedItems||[]).includes(inv.id))) continue;
+        const rid = Number(base.richId || inv.richId || String(inv.itemId||'').match(/^item-rich-(\d+)$/)?.[1]);
+        const legacy = {'cloak-of-protection':139,'ring-of-protection':779,'bracers-of-defense':253,'gauntlets-of-ogre-power':152,'headband-of-intellect':141,'amulet-of-health':193,'stone-of-good-luck':98};
+        const replica = (char.activeInfusions||[]).find(x=>String(x.targetItemId)===String(inv.id));
+        const replicaIds={'replicate-cloak-protection':139,'replicate-ring-protection':779,'replicate-bracers-defense':253,'replicate-gauntlets-ogre':152,'replicate-headband-intellect':141,'replicate-amulet-health':193,'replicate-belt-hill-giant':-21};
+        const replicaId=replicaIds[replica?.infusionId];
+        if(replicaId && !(char.attunedItems||[]).includes(inv.id)) continue;
+        const id = replicaId || rid || legacy[inv.itemId];
+        if (!id || seen.has(id)) continue;
+        seen.add(id);
+        const name = item.name || base.name || 'Предмет';
+        if ([139,779].includes(id)) {out.ac.push({label:name,value:1});out.save++;}
+        if (id===253) out.bracers.push({label:name,value:2});
+        if (id===98) {out.save++;out.check++;}
+        const stat = {141:'INT',152:'STR',193:'CON'}[id];
+        if (stat) out.scores[stat]=Math.max(Number(out.scores[stat])||10,19);
+        if(id===-21) out.scores.STR=Math.max(Number(out.scores.STR)||10,21);
+        if (id===748) out.resistances.push({val:'Холод',src:name});
+        if (id===248) out.immunities.push({val:'Яд',src:name});
+      }
+      return out;
+    }
+
+    function itemHp3804(char, effectiveCon, level) {
+      const appliedLevels = Math.max(0, level - (char.hpPendingLevels || []).length);
+      return (getMod(effectiveCon) - getMod(char.abilities.CON)) * appliedLevels;
+    }
+    function maxHp3804(char, effectiveCon, level) {
+      const bonus = itemHp3804(char, effectiveCon, level);
+      const maximum = Math.max(1, (char.hp?.max || 1) + bonus - (char.hp?.maxHpPenalty || 0));
+      return char.exhaustion >= 4 ? Math.max(1, Math.floor(maximum / 2)) : maximum;
+    }
 function computeDerived(char) {
       const level = getTotalLevel(char);
       const pb = getPB(level);
       const mods = {};
-      ABILITIES.forEach(a => { mods[a.key] = getMod(char.abilities[a.key]); });
+      const passiveItems = passiveItems3803(char);
+      const effectiveAbilities = passiveItems.scores;
+      ABILITIES.forEach(a => { mods[a.key] = getMod(effectiveAbilities[a.key]); });
 
       const primCls = getPrimaryClass(char);
       const race = getRace(char);
@@ -9335,8 +9392,8 @@ function computeDerived(char) {
         const catIt = allCatItems.find(x => x.id === inv.itemId);
         const merged = catIt ? { ...catIt, ...inv, armorType: inv.armorType || catIt.armorType, baseAc: inv.baseAc ?? catIt.baseAc, strReq: inv.strReq ?? catIt.strReq, stealthDisadv: inv.stealthDisadv ?? catIt.stealthDisadv, plus: inv.plus ?? catIt.plus } : { ...inv };
         const infused = (char.activeInfusions || []).filter(x => infusionSameTarget3615(x,inv));
-        merged.infusionAcBonus = infused.reduce((n, x) => { const f = getInfusionById(x.infusionId); return n + (f?.kind === 'ac' ? (Number(x.bonusOverride) || (x.source === 'artificer' && getArtificerLevel(char) >= 10 && f.bonus ? 2 : (f?.bonus || 0))) : 0); }, 0);
-        merged.infusionWeaponBonus = infused.reduce((n, x) => { const f = getInfusionById(x.infusionId); return n + (f?.kind === 'weapon' ? (Number(x.bonusOverride) || (x.source === 'artificer' && getArtificerLevel(char) >= 10 && f.bonus ? 2 : (f?.bonus || 0))) : 0); }, 0);
+        merged.infusionAcBonus = infused.reduce((n, x) => { const f = getInfusionById(x.infusionId); return n + (f?.kind === 'ac' ? infusionBonus3810(char,x,f) : 0); }, 0);
+        merged.infusionWeaponBonus = infused.reduce((n, x) => { const f = getInfusionById(x.infusionId); return n + (f?.kind === 'weapon' ? infusionBonus3810(char,x,f) : 0); }, 0);
         return merged;
       };
 
@@ -9435,10 +9492,11 @@ function computeDerived(char) {
       }
       if (race.naturalAcBonus) { ac += race.naturalAcBonus; acNote += ` + ${race.naturalAcBonus} (${race.name})`; acBreakdown.push({ label: race.name, value: `+${race.naturalAcBonus}` }); }
 
+      for (const b of [...passiveItems.ac,...(!equippedArmor && !hasShield ? passiveItems.bracers : [])]) { ac += b.value; acBreakdown.push({label:b.label,value:`+${b.value}`}); }
       const savingThrows = {};
       ABILITIES.forEach(a => {
         const isProf = (char.proficiencies?.savingThrows || primCls.savingThrows || []).includes(a.key);
-        savingThrows[a.key] = { mod: mods[a.key] + (isProf ? pb : 0) + soulBonus3610(char), prof: isProf };
+        savingThrows[a.key] = { mod: mods[a.key] + (isProf ? pb : 0) + soulBonus3610(char) + passiveItems.save, prof: isProf };
       });
 
       const skills = {};
@@ -9446,7 +9504,7 @@ function computeDerived(char) {
       SKILLS.forEach(sk => {
         const prof = (char.proficiencies?.skills || []).includes(sk.id);
         const exp = (char.proficiencies?.expertise || []).includes(sk.id);
-        let bonus = mods[sk.ability];
+        let bonus = mods[sk.ability] + passiveItems.check;
         if (exp) bonus += pb * 2;
         else if (prof) bonus += pb;
         else if (isJack) bonus += Math.floor(pb / 2);
@@ -9467,8 +9525,8 @@ function computeDerived(char) {
       const spellLimits = computeSpellLimits(char, mods);
       const focusInfusion = (char.activeInfusions || []).find(x => getInfusionById(x.infusionId)?.kind === 'spellAttack' &&
         (char.inventory || []).some(inv => infusionSameTarget3615(x,inv) &&
-          (inv.equipped || (inv.slotLoc !== 'bag' && inv.slotLoc !== 'belt'))));
-      const focusInfusionBonus = focusInfusion ? (Number(focusInfusion.bonusOverride) || (focusInfusion.source === 'artificer' && getArtificerLevel(char) >= 10 ? 2 : 1)) : 0;
+          (inv.equipped && !['bag','belt'].includes(inv.slotLoc))));
+      const focusInfusionBonus = focusInfusion ? infusionBonus3810(char,focusInfusion) : 0;
       const spellAttack = spellAbility ? pb + mods[spellAbility] + (char.manualSpellAttackMod || 0) + focusInfusionBonus : null;
 
       const totalWeight = (char.inventory || []).reduce((s, i) => s + (Number(i.weight || 0) * Number(i.quantity || 1)), 0);
@@ -9476,7 +9534,7 @@ function computeDerived(char) {
       const sizeFactor = /крошеч|tiny/.test(sizeName) ? 0.5 : /огром|huge/.test(sizeName) ? 4 : /громад|gargantuan/.test(sizeName) ? 8 : /больш|large/.test(sizeName) ? 2 : 1;
       const powerfulBuild = /^(багбир|голиаф|кентавр|орк|фирболг|локсодон|bugbear|goliath|centaur|orc|firbolg|loxodon)$/i.test(String(race.name || '')) || (race.traits || []).some(t => /^(могучее|мощное|конское) телосложение|^powerful build/i.test(String(t)));
       const bearAspect = (char.classes || []).some(x => x.classId === 'barbarian' && x.level >= 6) && /^медведь/i.test(char.selectedFeatures?.['barb-totem-6'] || '');
-      const carryingCapacity = (char.abilities.STR || 10) * 15 * sizeFactor * (powerfulBuild ? 2 : 1) * (bearAspect ? 2 : 1);
+      const carryingCapacity = (effectiveAbilities.STR || 10) * 15 * sizeFactor * (powerfulBuild ? 2 : 1) * (bearAspect ? 2 : 1);
       const overEncumbered = state.settings.trackEncumbrance && totalWeight > carryingCapacity;
 
       const subObj = getActiveSubraceObj(race, char.subraceName);
@@ -9485,7 +9543,7 @@ function computeDerived(char) {
       if ((char.feats || []).includes('mobile')) speed += 10;
       if ((char.feats || []).includes('squat-nimbleness')) speed += 5;
       const isDwarf = (race?.name || '').toLowerCase().includes('дварф');
-      if (equippedArmor && equippedArmor.strReq && (char.abilities.STR || 10) < equippedArmor.strReq && !isDwarf && !arcaneArmorModel) {
+      if (equippedArmor && equippedArmor.strReq && (effectiveAbilities.STR || 10) < equippedArmor.strReq && !isDwarf && !arcaneArmorModel) {
         speed = Math.max(0, speed - 10);
         armorWarnings.push(`${equippedArmor.name}: Сила ниже ${equippedArmor.strReq} — скорость снижена на 10 фт.`);
       }
@@ -9495,13 +9553,12 @@ function computeDerived(char) {
       else if (char.exhaustion >= 2) speed = Math.floor(speed / 2);
       if (overEncumbered && speed > 5) speed = 5;
 
-      const initBonus = mods.DEX + (char.customInitBonus || 0) + ((char.feats || []).includes('alert') ? 5 : 0) + (race.addPbToInit ? pb : isJack ? Math.floor(pb / 2) : 0);
+      const initBonus = mods.DEX + passiveItems.check + (char.customInitBonus || 0) + ((char.feats || []).includes('alert') ? 5 : 0) + (race.addPbToInit ? pb : isJack ? Math.floor(pb / 2) : 0);
       const sysDisadv = getSystemDisadvantageSources(char);
 
-      const baseMaxHp = Math.max(1, (char.hp?.max || 1) - (char.hp?.maxHpPenalty || 0));
-      const effectiveMaxHp = char.exhaustion >= 4 ? Math.max(1, Math.floor(baseMaxHp / 2)) : baseMaxHp;
+      const effectiveMaxHp = maxHp3804(char, effectiveAbilities.CON, level);
       return {
-        level, pb, mods, ac, acNote, acBreakdown, effectiveMaxHp, savingThrows, skills,
+        level, pb, mods, effectiveAbilities, itemCheckBonus: passiveItems.check, ac, acNote, acBreakdown, effectiveMaxHp, savingThrows, skills,
         passivePerception, passiveInsight, passiveInvestigation,
         spellAbility, spellDc, spellAttack, spellLimits, cantripsLimit: spellLimits.cantripsLimit, spellPrepLimit: spellLimits.spellPrepLimit,
         totalWeight: Math.round(totalWeight * 10) / 10, carryingCapacity, overEncumbered,
@@ -9769,6 +9826,9 @@ function computeDerived(char) {
     // 5. MAIN RENDERER & ROUTING
     // =========================================================================
     function render() {
+      for (const c of state.characters || []) {
+        if (c.hp && c.abilities) c.hp.current = Math.min(c.hp.current, maxHp3804(c, passiveItems3803(c).scores.CON, getTotalLevel(c)));
+      }
       applyThemeAndScale();
       saveState();
       document.querySelectorAll('.nav-btn').forEach(btn => {
@@ -10954,6 +11014,7 @@ function computeDerived(char) {
               <button onclick="openPrintBundleModal()" class="elevated border px-3 py-1.5 rounded-xl text-xs font-medium flex items-center gap-1.5"><i data-lucide="printer" class="w-3.5 h-3.5 text-amber-400"></i> Скачать PDF</button>
             </div>
             <div class="flex items-center gap-2">
+              <button onclick="openDawn3812()" class="elevated border px-3 py-1.5 rounded-xl text-xs font-semibold">☀ Рассвет</button>
               <button onclick="openRestModal()" class="elevated border px-3.5 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5"><i data-lucide="moon" class="w-3.5 h-3.5 text-indigo-400"></i> Отдых</button>
               <button onclick="openLevelUpModal()" class="accent-bg px-3.5 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5"><i data-lucide="arrow-up-circle" class="w-3.5 h-3.5"></i> Повысить ур.</button>
             </div>
@@ -10970,11 +11031,11 @@ function computeDerived(char) {
             <div class="flex items-center justify-between"><h3 class="font-bold text-sm uppercase text-muted">Характеристики</h3><button onclick="openStatsEditorModal()" class="text-xs accent-text font-semibold hover:underline">Редактор статов и спасбросков</button></div>
             <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-2 gap-3">
               ${ABILITIES.map(a => {
-                const score = char.abilities[a.key]; const mod = d.mods[a.key]; const save = d.savingThrows[a.key];
+                const score = d.effectiveAbilities[a.key]; const mod = d.mods[a.key]; const save = d.savingThrows[a.key];
                 return `
                   <div class="card border rounded-2xl p-3.5 space-y-2.5">
                     <div class="flex items-center justify-between"><span class="text-xs font-bold uppercase text-muted">${a.name}</span><span class="text-xs font-bold">${score}</span></div>
-                    <button onclick="showRollModal('Проверка: ${a.name}', '1d20${fmtMod(mod)}', '${d.nonProfArmorPenalty && (a.key === 'STR' || a.key === 'DEX') ? 'disadvantage' : 'normal'}', true)" class="w-full py-2 rounded-xl elevated hover:border-[var(--accent)] border border-transparent text-center"><div class="text-2xl font-black accent-text">${fmtMod(mod)}${d.nonProfArmorPenalty && (a.key === 'STR' || a.key === 'DEX') ? ' <span class="text-xs text-red-400" title="Помеха: нет владения бронёй/щитом">П-</span>' : ''}</div><div class="text-[10px] text-muted">Бросок</div></button>
+                    <button onclick="showRollModal('Проверка: ${a.name}', '1d20${fmtMod(mod + d.itemCheckBonus)}', '${d.nonProfArmorPenalty && (a.key === 'STR' || a.key === 'DEX') ? 'disadvantage' : 'normal'}', true)" class="w-full py-2 rounded-xl elevated hover:border-[var(--accent)] border border-transparent text-center"><div class="text-2xl font-black accent-text">${fmtMod(mod)}${d.nonProfArmorPenalty && (a.key === 'STR' || a.key === 'DEX') ? ' <span class="text-xs text-red-400" title="Помеха: нет владения бронёй/щитом">П-</span>' : ''}</div><div class="text-[10px] text-muted">Бросок</div></button>
                     <button onclick="showRollModal('Спасбросок: ${a.name}', '1d20${fmtMod(save.mod)}', '${d.nonProfArmorPenalty && (a.key === 'STR' || a.key === 'DEX') ? 'disadvantage' : 'normal'}', true)" class="w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg surface border text-xs"><span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full ${save.prof ? 'bg-[var(--accent)]' : 'bg-gray-500/40'}"></span>Спасбросок</span><span class="font-bold">${fmtMod(save.mod)}${d.nonProfArmorPenalty && (a.key === 'STR' || a.key === 'DEX') ? ' <span class="text-red-400 text-[10px]">П-</span>' : ''}</span></button>
                   </div>
                 `;
@@ -11069,7 +11130,7 @@ function computeDerived(char) {
     function armorModel3612(c){return getClassLevelForMechanics(c,'artificer')>=3&&/бронник|armorer/i.test(c.classes?.find(x=>x.classId==='artificer')?.subclass||'')?(c.armorModel3612==='infiltrator'?'infiltrator':'guardian'):null;}
     function armorWeapon3612(model,pb,mod,extra=false){return {attack:pb+mod,damage:(model==='guardian'?'1d8':extra?'2d6':'1d6')+(mod>=0?'+':'')+mod};}
     function setArmor3612(model){const c=getActiveChar();if(!armorModel3612(c)||!['guardian','infiltrator'].includes(model))return;c.armorModel3612=model;render();}
-    function attackArmor3612(stat,extra){const c=getActiveChar(),m=armorModel3612(c);if(!m)return;const d=computeDerived(c),part=armorComponents3616(c).find(x=>x.itemCategory==='weapon'),inf=(c.activeInfusions||[]).find(x=>part&&infusionSameTarget3615(x,part)&&x.infusionId==='enhanced-weapon'),bonus=inf?(Number(inf.bonusOverride)||(inf.source==='artificer'&&getArtificerLevel(c)>=10?2:1)):0,w=armorWeapon3612(m,d.pb,d.mods[stat]+bonus,extra);openAttackResolutionModal(m==='guardian'?'Громовые рукавицы':'Метатель молний','1d20'+(w.attack>=0?'+':'')+w.attack,w.damage,'normal',true,m==='guardian'?'звук':'электричество');}
+    function attackArmor3612(stat,extra){const c=getActiveChar(),m=armorModel3612(c);if(!m)return;const d=computeDerived(c),part=armorComponents3616(c).find(x=>x.itemCategory==='weapon'),inf=(c.activeInfusions||[]).find(x=>part&&infusionSameTarget3615(x,part)&&x.infusionId==='enhanced-weapon'),bonus=inf?infusionBonus3810(c,inf):0,w=armorWeapon3612(m,d.pb,d.mods[stat]+bonus,extra);openAttackResolutionModal(m==='guardian'?'Громовые рукавицы':'Метатель молний','1d20'+(w.attack>=0?'+':'')+w.attack,w.damage,'normal',true,m==='guardian'?'звук':'электричество');}
     function renderArmor3612(c){const m=armorModel3612(c);if(!m)return '';const g=m==='guardian',l=getClassLevelForMechanics(c,'artificer');return `<div class="surface border rounded p-2 text-xs"><b>Модель магического доспеха</b><div>Меняется после короткого или продолжительного отдыха с инструментами кузнеца.</div><button onclick="setArmor3612('guardian')">Страж ${g?'✓':''}</button> · <button onclick="setArmor3612('infiltrator')">Лазутчик ${!g?'✓':''}</button><div>${g?'Громовые рукавицы: 1к8 звуком; помеха атакам по другим целям до начала вашего следующего хода.':'Метатель молний: 90/300 фт., 1к6 электричеством; дополнительно 1к6 один раз в свой ход. Скорость +5 фт.; преимущество Скрытности (отменяет помеху доспеха).'}</div><div><button onclick="attackArmor3612('INT',false)">Атака (ИНТ)</button> · <button onclick="attackArmor3612('${g?'STR':'DEX'}',false)">Атака (${g?'СИЛ':'ЛОВ'})</button>${g?'':` · <button onclick="attackArmor3612('INT',true)">Атака ИНТ +1к6</button> · <button onclick="attackArmor3612('DEX',true)">Атака ЛОВ +1к6</button>`}</div>${l>=15?`<div>Идеальная броня: ${g?'реакция: цель Огромная или меньше в 30 фт., спасбросок Силы против Сл заклинаний; при провале притянуть до 25 фт., затем возможна атака ближнего боя. Применений: БМ за продолжительный отдых (ресурс ниже).':'При попадании цель мерцает до начала вашего следующего хода; помеха атакам против вас, следующая атака по цели с преимуществом и +1к6 электричеством при попадании.'}</div>`:''}${l>=9?'<div>Модификации: +2 активные инфузии исключительно на части магического доспеха (нагрудник, ботинки, шлем, оружие). Нагрудник соответствует самому доспеху; остальные части доступны в списке целей инфузий.</div>':''}</div>`;}
     function renderArt369(c){return (c.classResources||[]).filter(r=>['jolt369','field369','elixir369','perfect3614'].includes(r.id)&&(!['field369','perfect3614'].includes(r.id)||armorModel3612(c)==='guardian')).map(r=>`<div class="surface border rounded-lg p-2 text-xs"><b>${esc(r.name)} · ${r.current}/${r.max}</b><div class="flex gap-2">${(r.id==='jolt369'?[['damage','Урон'],['heal','Лечение']]:[['use',r.id==='perfect3614'?'Применить реакцию':r.id==='field369'?'Страж: временные хиты':'Создать случайный эликсир']]).map(([m,t])=>`<button class="surface border rounded p-2" onclick="useArt369('${r.id}','${m}')" ${r.current<1?'disabled':''}>${t}</button>`).join('')}</div></div>`).join('');}
     function syncMartialResources(char) {
@@ -12050,10 +12111,67 @@ function itemTiming30(c,i,rid){const t=ITEM_TIMING_30[rid]||{},now=Number(c.game
 function advanceSummonTime30(minutes,dawn=false){const c=getActiveChar();if(!c)return;advanceSummonClock30(c,minutes,dawn);render();}
 function advanceSummonClock30(c,minutes,dawn=false){c.gameMinutes30=(Number(c.gameMinutes30)||0)+Math.max(0,Number(minutes)||0);for(const i of c.inventory||[]){const spec=itemSummonSpec29(i);if(!spec)continue;const {t}=itemTiming30(c,i,Number(spec.base.richId));if(dawn&&t.dawn)i.summonUses30=[];}const expired=(c.summonedCreatures||[]).filter(x=>x.expiresGameMinute30!=null&&x.expiresGameMinute30<=c.gameMinutes30);c.summonedCreatures=(c.summonedCreatures||[]).filter(x=>!expired.includes(x));if(expired.some(x=>x.concentrationLinked&&x.summonSpellId===c.activeConcentration))clearConcentrationEffects(c);}
 function itemSummonSpec29(inv){const base=getAllItems().find(x=>x.id===inv.itemId);return base && Object.hasOwn(ITEM_SUMMON_29,String(base.richId))?{base,names:ITEM_SUMMON_29[base.richId]}:null;}
-function renderItemSummons29(c){const rows=(c.inventory||[]).filter(i=>itemSummonSpec29(i)&&i.quantity>0);if(!rows.length)return '';return `<div class="card border rounded-2xl p-4 space-y-2"><h3 class="font-bold">Призывы из предметов</h3><div class="flex flex-wrap gap-2"><button onclick="advanceSummonTime30(1)">+1 мин</button><button onclick="advanceSummonTime30(60)">+1 час</button><button onclick="advanceSummonTime30(1440)">+24 часа</button><button onclick="advanceSummonTime30(0,true)">Рассвет</button></div>${rows.map((i)=>`<div class="flex justify-between gap-2"><span>${esc(i.name)} ${(()=>{const a=itemTiming30(c,i,Number(itemSummonSpec29(i).base.richId));return a.t.uses?`(${Math.max(0,a.t.uses-a.used)}/${a.t.uses})`:""})()}</span><button class="accent-soft rounded-xl px-3 py-1" onclick="openItemSummon29(${(c.inventory||[]).indexOf(i)})">Призвать</button></div>`).join('')}</div>`;}
+function renderItemSummons29(c){const rows=(c.inventory||[]).filter(i=>itemSummonSpec29(i)&&i.quantity>0);if(!rows.length)return '';return `<div class="card border rounded-2xl p-4 space-y-2"><h3 class="font-bold">Призывы из предметов</h3><div class="flex flex-wrap gap-2"><button onclick="advanceSummonTime30(1)">+1 мин</button><button onclick="advanceSummonTime30(60)">+1 час</button><button onclick="advanceSummonTime30(1440)">+24 часа</button><button onclick="openDawn3812()">Рассвет</button></div>${rows.map((i)=>`<div class="flex justify-between gap-2"><span>${esc(i.name)} ${(()=>{const a=itemTiming30(c,i,Number(itemSummonSpec29(i).base.richId));return a.t.uses?`(${Math.max(0,a.t.uses-a.used)}/${a.t.uses})`:""})()}</span><button class="accent-soft rounded-xl px-3 py-1" onclick="openItemSummon29(${(c.inventory||[]).indexOf(i)})">Призвать</button></div>`).join('')}</div>`;}
 function openItemSummon29(index){const c=getActiveChar(),i=c.inventory[index],spec=itemSummonSpec29(i);if(!spec)return;if(spec.base.attunement&&!(c.attunedItems||[]).includes(i.id))return showToast('Требуется настройка','error');const rid=Number(spec.base.richId);const norm=x=>String(x).toLowerCase().replace(/ё/g,'е').trim();const all=getAllBestiary();const list=all.filter(m=>spec.names.length?spec.names.some(n=>norm(n)===norm(m.name)):rid===917?norm(m.type).includes('нежить'):true);window._itemSummon29={id:i.id,list};openModal(`<div class="p-4 space-y-3"><h3 class="font-bold">${esc(i.name)}</h3><details><summary>Правила предмета (2014)</summary><div class="whitespace-pre-line text-xs">${esc((spec.base.richDesc||[spec.base.desc]).join('\n'))}</div></details><div class="text-xs">Выберите фактический результат по таблице предмета. Проверьте длительность, заряды, условия и перезарядку вручную.</div><select id="itemSummonChoice29" class="surface border w-full p-2">${list.map((m,j)=>`<option value="${j}">${esc(m.name)} · ПО ${esc(String(m.cr))}</option>`).join('')}</select><label>Количество <input id="itemSummonCount29" type="number" min="1" max="${rid===455?25:rid===298?2:rid===917?100:1}" value="1" class="surface border p-2 w-20"></label><button class="accent-bg rounded-xl p-2" onclick="createItemSummon29()">Добавить в бой</button><button onclick="closeModal()">Отмена</button></div>`);}
 function createItemSummon29(){const c=getActiveChar(),ctx=window._itemSummon29,i=c.inventory.find(x=>x.id===ctx?.id),spec=i&&itemSummonSpec29(i),m=ctx?.list[Number(document.getElementById('itemSummonChoice29')?.value)];if(!spec||!m||i.quantity<1||spec.base.attunement&&!(c.attunedItems||[]).includes(i.id))return;const rid=Number(spec.base.richId),max=rid===455?25:rid===298?2:rid===917?100:1,n=Math.max(1,Math.min(max,Math.floor(Number(document.getElementById('itemSummonCount29')?.value)||1)));if(rid===298&&n>1&&m.name.toLowerCase()!=='лев')return showToast('Две статуэтки допустимы только для золотых львов','error');const timing=itemTiming30(c,i,rid);if(timing.t.uses&&timing.used>=timing.t.uses)return showToast("Ресурс призыва исчерпан","error");const conc=[311,213,218,220,99].includes(rid),key='item-summon:'+i.id;if(conc){if(c.activeConcentration&&!confirm('Завершить текущую концентрацию?'))return;clearConcentrationEffects(c);c.activeConcentration=key;}if(timing.t.uses)i.summonUses30.push(timing.now);c.summonedCreatures=c.summonedCreatures||[];for(let j=0;j<n;j++){c.summonedCreatures.push({expiresGameMinute30:timing.t.duration?timing.now+timing.t.duration:null,id:'sc-item-'+Date.now()+'-'+j+'-'+Math.random(),bestiaryId:String(m.id),name:m.name,ac:m.ac,hp:{current:m.hp,max:m.hp},speed:m.speed,actions:m.actions||[],bonusActions:m.bonusActions||[],reactions:m.reactions||[],traits:m.traits||[],abilities:m.abilities,size:m.size,creatureType:m.type,cr:m.cr,summonSource:i.name,sourceItemId:i.id,concentrationLinked:conc,summonSpellId:conc?key:null});}if(rid===99){i.quantity--;if(i.quantity===0)c.inventory=c.inventory.filter(x=>x.id!==i.id);}window._itemSummon29=null;closeModal();render();}
 
+    function healingPotion3805(item, catalog) {
+      const name=String(catalog?.name||item.name||'').toLowerCase().replace(/ё/g,'е');
+      if(item.itemId==='healing-potion') return '2d4+2';
+      if(!/зелье.*(?:лечения|исцеления)|potion of (?:greater |superior |supreme )?healing/.test(name))return null;
+      if(/высш|supreme/.test(name))return '10d4+20';
+      if(/превосход|superior/.test(name))return '8d4+8';
+      if(/больш|greater/.test(name))return '4d4+4';
+      return 'choose'; // catalog entry covers all four rarities
+    }
+    function drinkPotion3805(c,item,formula,amount,max,external=false){
+      const bounds={'2d4+2':[4,10],'4d4+4':[8,20],'8d4+8':[16,40],'10d4+20':[30,60]}[formula];
+      if(!bounds||!Number.isInteger(amount)||amount<bounds[0]||amount>bounds[1]||!Number.isInteger(item.quantity)||item.quantity<1||!(c.inventory||[]).includes(item))return false;
+      item.quantity--; if(!item.quantity){c.inventory=c.inventory.filter(x=>x!==item);c.attunedItems=(c.attunedItems||[]).filter(x=>x!==item.id);}
+      if(!external&&!(c.activeDebuffs||[]).some(x=>x.noHealing)){c.hp.current=Math.min(max,Math.max(0,c.hp.current)+amount);if(c.hp.current>0){c.deathSaves={successes:0,failures:0};c.stabilized=false;}}
+      return true;
+    }
+    function activeItem3806(c,i,catalog){
+      const name=String(catalog?.name||i.name||'').toLowerCase().replace(/ё/g,'е');
+      if(!i.equipped||i.hidden||!(i.quantity>0)||((catalog?.attunement||i.attunement)&&!(c.attunedItems||[]).includes(i.id)))return null;
+      if(/ring of the ram|кольцо тарана/.test(name))return {kind:'ram',max:3};
+      if(/ring of regeneration|кольцо регенерации/.test(name))return {kind:'regen'};
+      return null;
+    }
+    function useActiveItem3806(c,i,spec,mode,n,roll){
+      if(!spec||!(c.inventory||[]).includes(i))return null;
+      if(spec.kind==='regen'){
+        if(mode!=='heal'||c.hp.current<1||!Number.isInteger(n)||n<1||n>6)return null;
+        const blocked=(c.activeDebuffs||[]).some(x=>x.noHealing),before=c.hp.current;
+        if(!blocked)c.hp.current=Math.min(computeDerived(c).effectiveMaxHp,before+n);
+        return `Восстановлено ${c.hp.current-before} ХП (10 минут)`;
+      }
+      if(spec.kind!=='ram'||!['attack','object'].includes(mode)||!Number.isInteger(n)||n<1||n>3||!debitItemCast3713(i,spec,n))return null;
+      i.chargesLastUsedAt=new Date().toISOString();
+      if(mode==='object')return `Проверка Силы кольца: ${roll('1d20+'+5*n).total} (бонус +${5*n})`;
+      const a=roll('1d20+7');return `Атака кольца: ${a.total} (+7). При попадании ${2*n}d10 силового поля, толчок ${5*n} футов. При критическом попадании ${4*n}d10. Натуральный 1 — промах, 20 — крит.`;
+    }
+    function infusionActive3811(c,x) {
+      const item=(c.inventory||[]).find(i=>infusionSameTarget3615(x,i));
+      if(!item?.equipped || Number(item.quantity??1)<=0) return false;
+      return x.infusionId==='mind-sharpener'||(c.attunedItems||[]).includes(item.id);
+    }
+    function infusionCharges3811(x){const max=x.infusionId==='spell-refueling-ring'?1:4;return Math.max(0,Math.min(max,Math.floor(Number(x.charges3811??max)||0)));}
+    function spendInfusion3811(c,x){if(!(c.activeInfusions||[]).includes(x)||!infusionActive3811(c,x)||!infusionCharges3811(x))return false;x.charges3811=infusionCharges3811(x)-1;return true;}
+    function recoverInfusion3811(c,x,level){if(level==='pact'){const ps=getCharPactSlots(c);if(x.infusionId!=='spell-refueling-ring'||!ps||ps.level>3||!ps.used||!spendInfusion3811(c,x))return false;c.pactSlots.used=ps.used-1;return true;}const slot=c.spellSlots?.[level];if(x.infusionId!=='spell-refueling-ring'||!Number.isInteger(level)||level<1||level>3||!(slot?.used>0)||!spendInfusion3811(c,x))return false;slot.used--;return true;}
+    function renderInfusionActions3811(c){const rows=(c.activeInfusions||[]).map((x,j)=>({x,j})).filter(({x})=>['mind-sharpener','radiant-weapon','repulsion-shield','spell-refueling-ring','resistant-armor'].includes(x.infusionId));return rows.length?`<div class="card border rounded-2xl p-4 space-y-2"><h3 class="font-bold">Эффекты инфузий</h3>${rows.map(({x,j})=>`<div class="surface border rounded-xl p-2"><b>${esc(getInfusionById(x.infusionId)?.name||x.infusionId)}</b> · ${esc(x.targetName||'')} ${infusionActive3811(c,x)?'':'(требуется экипировка / настройка)'} ${x.infusionId==='resistant-armor'?`<select class="surface border" onchange="setInfusionResistance3811(${j},this.value)"><option value="">Выберите сопротивление</option>${infusionTypes3811().map(t=>`<option ${x.resistance3811===t?'selected':''}>${t}</option>`).join('')}</select>`:`<span>${infusionCharges3811(x)}/${x.infusionId==='spell-refueling-ring'?1:4}</span>  ${infusionActive3811(c,x)&&x.infusionId!=='mind-sharpener'?`<button class="accent-soft p-1" onclick="useInfusion3811(${j})">Использовать</button>`:''}`}</div>`).join('')}</div>`:'';}
+    function infusionTypes3811(){return ['Кислота','Холод','Огонь','Силовое поле','Электричество','Некротическая энергия','Яд','Психическая энергия','Излучение','Звук'];}
+    function setInfusionResistance3811(j,t){const x=getActiveChar().activeInfusions[j];if(x?.infusionId==='resistant-armor'&&infusionTypes3811().includes(t)){x.resistance3811=t;render();}}
+    function rechargeInfusion3811(j){const c=getActiveChar(),x=c.activeInfusions[j];if(!x||!['mind-sharpener','radiant-weapon','repulsion-shield','spell-refueling-ring'].includes(x.infusionId))return;const max=x.infusionId==='spell-refueling-ring'?1:4;const n=max===1?1:rollFormula('1d4').total;x.charges3811=Math.min(max,infusionCharges3811(x)+n);render();}
+    function useInfusion3811(j){const c=getActiveChar(),x=c.activeInfusions[j];if(!x||!infusionActive3811(c,x))return;if(x.infusionId==='spell-refueling-ring'){openModal(`<div class="p-4 space-y-2"><b>Восстановить ячейку</b>${[1,2,3].filter(l=>c.spellSlots?.[l]?.used>0).map(l=>`<button class="accent-soft p-2" onclick="confirmInfusionSlot3811(${j},${l})">${l} круг</button>`).join('')||'Нет потраченных обычных ячеек'}${getCharPactSlots(c)?.used>0&&getCharPactSlots(c).level<=3?`<button class="accent-soft p-2" onclick="confirmInfusionSlot3811(${j},'pact')">Магия договора (${getCharPactSlots(c).level} круг)</button>`:''}</div>`);return;}if(!['radiant-weapon','repulsion-shield'].includes(x.infusionId)||!spendInfusion3811(c,x))return showToast('Нет зарядов','error');const msg=x.infusionId==='radiant-weapon'?'Реакция после попадания по вам: спасбросок Телосложения против СЛ заклинаний создателя; при провале ослепление до конца следующего хода атакующего.':'Реакция после попадания рукопашной атакой: оттолкнуть атакующего на 15 футов.';addCombatLog(msg);render();openModal(`<div class="p-4">${esc(msg)}</div>`);}
+    function confirmInfusionSlot3811(j,l){const c=getActiveChar();if(recoverInfusion3811(c,c.activeInfusions[j],l)){closeModal();render();}else showToast('Ячейка или заряд недоступны','error');}
+    function saveMind3811(){const c=getActiveChar(),st=window._dmgModalState;if(!st||st.concOutcome!=='fail'||!c.activeConcentration)return;const x=(c.activeInfusions||[]).find(x=>x.infusionId==='mind-sharpener'&&infusionActive3811(c,x)&&infusionCharges3811(x)>0);if(!x)return;st.mind3811=x;st.concOutcome='pass';st.concRollText='Заостритель разума: успех (заряд при применении урона)';onDamageModalInputChanged();}
+    function renderActiveItems3806(c){const rows=(c.inventory||[]).map((i,j)=>({i,j,s:activeItem3806(c,i,getAllItems().find(x=>x.id===i.itemId))})).filter(x=>x.s);return rows.length?`<div class="card border rounded-2xl p-4 space-y-2"><h3 class="font-bold">Активные предметы</h3>${rows.map(({i,j,s})=>`<div class="flex justify-between gap-2"><span>${esc(i.name)} ${s.kind==='ram'?`(${i.chargesCurrent??3}/3)` : ''}</span><button class="accent-soft rounded-xl px-3 py-1" onclick="openActiveItem3806(${j})">Использовать</button></div>`).join('')}</div>`:'';}
+    function openActiveItem3806(j){const c=getActiveChar(),i=c.inventory[j],s=i&&activeItem3806(c,i,getAllItems().find(x=>x.id===i.itemId));if(!s)return;window._activeItem3806={c,i};openModal(`<div class="p-4 space-y-3"><h3 class="font-bold">${esc(i.name)}</h3>${s.kind==='ram'?`<label>Заряды <select id="activeCount3806" class="surface border p-2"><option>1</option><option>2</option><option>3</option></select></label><p>Атака +7; урон и толчок определяются за столом.</p><button class="accent-bg p-2" onclick="confirmActiveItem3806('attack')">Атака</button> <button class="surface border p-2" onclick="confirmActiveItem3806('object')">Сломать предмет</button>`:`<p>Используйте после каждых 10 минут игрового времени, если у вас есть хотя бы 1 ХП.</p><button class="accent-bg p-2" onclick="confirmActiveItem3806('heal')">Бросить 1к6 лечения</button>`}</div>`);}
+    function confirmActiveItem3806(mode){const ctx=window._activeItem3806,c=getActiveChar();if(!ctx||ctx.c!==c)return;const i=ctx.i,s=activeItem3806(c,i,getAllItems().find(x=>x.id===i.itemId));if(!s)return;const n=mode==='heal'?rollFormula('1d6').total:Number(document.getElementById('activeCount3806')?.value),result=useActiveItem3806(c,i,s,mode,n,rollFormula);if(!result)return showToast('Предмет недоступен или недостаточно зарядов / ХП','error');window._activeItem3806=null;addCombatLog(i.name+': '+result);closeModal();render();openModal(`<div class="p-4 space-y-2"><h3 class="font-bold">${esc(i.name)}</h3><p>${esc(result)}</p>${mode==='attack'?`<button class="accent-bg p-2" onclick="showToast('Урон: '+rollFormula('${2*n}d10').total,'info')">Урон</button> <button class="surface border p-2" onclick="showToast('Критический урон: '+rollFormula('${4*n}d10').total,'info')">Крит</button>`:''}</div>`);}
+    function renderHealingItems3805(c){const rows=(c.inventory||[]).map((i,j)=>({i,j,f:healingPotion3805(i,getAllItems().find(x=>x.id===i.itemId))})).filter(x=>x.f&&x.i.quantity>0);return rows.length?`<div class="card border rounded-2xl p-4 space-y-2"><h3 class="font-bold">Зелья лечения</h3>${rows.map(({i,j})=>`<div class="flex justify-between gap-2"><span>${esc(i.name)} × ${i.quantity}</span><button class="accent-soft rounded-xl px-3 py-1" onclick="openHealingItem3805(${j})">Использовать</button></div>`).join('')}</div>`:'';}
+    function openHealingItem3805(j){const c=getActiveChar(),i=c.inventory[j],f=i&&healingPotion3805(i,getAllItems().find(x=>x.id===i.itemId));if(!f||i.quantity<1)return;window._potion3805={c,i,f};openModal(`<div class="p-4 space-y-3"><h3 class="font-bold">${esc(i.name)}</h3><p class="text-xs">Использование зелья расходует один предмет. Действие контролируется за столом.</p><select id="potionFormula3805" class="surface border p-2 w-full">${(f==='choose'?['2d4+2','4d4+4','8d4+8','10d4+20']:[f]).map(x=>`<option>${x}</option>`).join('')}</select><label><input type="checkbox" id="potionExternal3805"> Лечение другого персонажа</label><input id="potionManual3805" type="number" class="surface border p-2 w-full" placeholder="Результат реальных кубиков"><button class="accent-bg p-2" onclick="confirmHealingItem3805(false)">Бросить и использовать</button> <button class="surface border p-2" onclick="confirmHealingItem3805(true)">Применить ручной результат</button></div>`);}
+    function confirmHealingItem3805(manual){const ctx=window._potion3805,c=getActiveChar();if(!ctx||ctx.c!==c)return;const f=document.getElementById('potionFormula3805')?.value;if(ctx.f!=='choose'&&ctx.f!==f)return;const external=!!document.getElementById('potionExternal3805')?.checked,amount=manual?Number(document.getElementById('potionManual3805')?.value):rollFormula(f).total,blocked=!external&&(c.activeDebuffs||[]).some(x=>x.noHealing);if(!drinkPotion3805(c,ctx.i,f,amount,computeDerived(c).effectiveMaxHp,external))return showToast('Проверьте результат броска и наличие зелья','error');window._potion3805=null;closeModal();addCombatLog(ctx.i.name+': '+(blocked?'лечение заблокировано':amount+' ХП'+(external?' (другая цель)':'')));render();}
     function renderSheetCombat(char, d) {
       syncCompanions32(char);
       syncMartialResources(char);
@@ -12251,7 +12369,7 @@ function createItemSummon29(){const c=getActiveChar(),ctx=window._itemSummon29,i
                   const isProf = isWeaponProficient(char, w, d.proficiencies);
                   const attOk = isItemAttunementActive(char, w);
                   const activeWeaponInfusion = (char.activeInfusions || []).find(x => infusionSameTarget3615(x,w) && getInfusionById(x.infusionId)?.kind === 'weapon');
-                  const infusionWeaponBonus = activeWeaponInfusion ? (Number(activeWeaponInfusion.bonusOverride) || (activeWeaponInfusion.source === 'artificer' && getArtificerLevel(char) >= 10 ? 2 : (getInfusionById(activeWeaponInfusion.infusionId)?.bonus || 0))) : 0;
+                  const infusionWeaponBonus = activeWeaponInfusion ? infusionBonus3810(char,activeWeaponInfusion) : 0;
                   const magicPlus = (attOk ? (w.plus || 0) : 0) + infusionWeaponBonus;
                   const cFeats = char.feats || [];
                   const fStyles = [...Object.values(char.selectedFeatures || {})];
@@ -12406,7 +12524,7 @@ function createItemSummon29(){const c=getActiveChar(),ctx=window._itemSummon29,i
               <h3 class="font-bold text-base">Классовые ресурсы</h3>
               <div class="space-y-2">${(char.classResources || []).map(r => `<div class="elevated border rounded-xl p-3 flex items-center justify-between gap-2"><div><div class="font-semibold text-sm">${esc(r.name)}</div><div class="text-[11px] text-muted">${r.resetOn === 'short' ? 'КОР. ОТДЫХ' : 'ДЛ. ОТДЫХ'} · ${r.current} / ${r.max}</div></div><div class="flex items-center gap-1.5"><button onclick="adjustResource('${r.id}', -1)" class="px-2.5 py-1 rounded-lg surface border text-xs font-bold">⚡ Тратить</button><button onclick="adjustResource('${r.id}', 1)" class="px-2.5 py-1 rounded-lg surface border text-xs font-bold">+</button></div></div>`).join('')}</div>
             </div>
-            <div class="lg:col-span-12">${renderCompanions31(char)}${renderItemSummons29(char)}${renderUniqueMartialMechanics(char)}${renderFighterMechanics(char)}${renderMechanics365(char)}${renderNatureClassMechanics(char)}${renderExpertClassMechanics(char)}${renderSorcererMechanics(char)}${renderArcaneArtificerMechanics(char)}</div>
+            <div class="lg:col-span-12">${renderCompanions31(char)}${renderHealingItems3805(char)}${renderActiveItems3806(char)}${renderInfusionActions3811(char)}${renderItemSummons29(char)}${renderUniqueMartialMechanics(char)}${renderFighterMechanics(char)}${renderMechanics365(char)}${renderNatureClassMechanics(char)}${renderExpertClassMechanics(char)}${renderSorcererMechanics(char)}${renderArcaneArtificerMechanics(char)}</div>
             ${(() => {
               const lim = getWildShapeLimits(char);
               const prep = char.preparedCreatures || [];
@@ -12722,6 +12840,7 @@ function createItemSummon29(){const c=getActiveChar(),ctx=window._itemSummon29,i
               <button onclick="rollDamageModalSave('conc')" class="accent-bg px-3 py-1.5 rounded-lg font-bold">🎲 Бросить в приложении</button>
               <button onclick="setDamageModalSaveOutcome('conc','pass')" class="px-3 py-1.5 rounded-lg font-bold border ${st.concOutcome === 'pass' ? 'bg-emerald-600 text-white border-transparent' : 'surface text-emerald-300'}">✅ Пройден за столом</button>
               <button onclick="setDamageModalSaveOutcome('conc','fail')" class="px-3 py-1.5 rounded-lg font-bold border ${st.concOutcome === 'fail' ? 'bg-red-600 text-white border-transparent' : 'surface text-red-300'}">❌ Провал</button>
+              ${st.concOutcome==='fail'&&(c.activeInfusions||[]).some(x=>x.infusionId==='mind-sharpener'&&infusionActive3811(c,x)&&infusionCharges3811(x)>0)?`<button class="accent-soft p-2" onclick="saveMind3811()">Заостритель разума</button>`:''}
               <span id="dmgConcSaveAnimVal" class="font-black text-base text-purple-300 ml-1"></span>
             </div>
             ${st.concRollText ? `<div class="text-[11px] font-semibold ${st.concOutcome === 'pass' ? 'text-emerald-400' : 'text-red-400'}">${esc(st.concRollText)}</div>` : ''}
@@ -12738,7 +12857,7 @@ function createItemSummon29(){const c=getActiveChar(),ctx=window._itemSummon29,i
 
     function syncConcentration3717(st,c,damage) {
       const key = JSON.stringify([c.id,c.activeConcentration,damage]);
-      if(st.concKey !== key){st.concKey=key;st.concOutcome=null;st.concRollText="";}
+      if(st.concKey !== key){st.concKey=key;st.mind3811=null;st.concOutcome=null;st.concRollText="";}
     }
     function setDamageModalSaveOutcome(kind, outcome) {
       const st = window._dmgModalState; if (!st) return;
@@ -12746,7 +12865,7 @@ function createItemSummon29(){const c=getActiveChar(),ctx=window._itemSummon29,i
         st.typeSaveOutcome = outcome;
         st.typeSaveRollText = outcome === 'pass' ? 'Выбрано вручную: Спасбросок пройден' : 'Выбрано вручную: Провал спасброска (дебафф будет применён)';
       } else {
-        st.concOutcome = outcome;
+        st.mind3811=null;st.concOutcome = outcome;
         st.concRollText = outcome === 'pass' ? 'Выбрано вручную: Концентрация удержана' : 'Выбрано вручную: Концентрация потеряна';
       }
       onDamageModalInputChanged();
@@ -12784,7 +12903,7 @@ function createItemSummon29(){const c=getActiveChar(),ctx=window._itemSummon29,i
         const bounds = getFormulaBounds(f);
         animateRollValue(valEl, best.total, bounds.min, bounds.max, 2000, () => {
           if(window._dmgModalState !== st || st.concKey !== key || st.concOutcome) return;
-          st.concOutcome = passed ? 'pass' : 'fail';
+          st.mind3811=null;st.concOutcome = passed ? 'pass' : 'fail';
           st.concRollText = `Бросок ${best.total} (${best.details}${r2 ? `; 2-й: ${r2.total}` : ''}) против СЛ ${dc}: ${passed ? 'Концентрация удержана!' : 'Провал — концентрация спадёт!'}`;
           onDamageModalInputChanged();
         });
@@ -12830,6 +12949,7 @@ function createItemSummon29(){const c=getActiveChar(),ctx=window._itemSummon29,i
         }
       }
 
+      if(st.mind3811&&c.activeConcentration&&finalDmg>0&&c.hp.current>0&&!spendInfusion3811(c,st.mind3811))st.concOutcome='fail';
       if (c.activeConcentration && finalDmg > 0 && (st.concOutcome === 'fail' || c.hp.current <= 0)) {
         const spObj = getAllSpells().find(x => x.id === c.activeConcentration);
         clearConcentrationEffects(c);
@@ -13108,7 +13228,7 @@ function createItemSummon29(){const c=getActiveChar(),ctx=window._itemSummon29,i
     function openEditMaxHpModal() {
       const c = getActiveChar();
       const ctx = getLevelHpContext(c);
-      const effMax = Math.max(1, (c.hp.max || 1) - (c.hp.maxHpPenalty || 0));
+      const effMax = computeDerived(c).effectiveMaxHp;
       const extraNote = ctx.extraPerLevel ? ` + ${ctx.extraPerLevel} (раса/черты)` : '';
       openModal(`
         <div class="p-4 border-b border-[var(--border-color)] flex items-center justify-between"><h3 class="font-bold text-lg">Изменение ХП: Повышение уровня (D&amp;D 5e 2014)</h3><button onclick="closeModal()"><i data-lucide="x" class="w-5 h-5"></i></button></div>
@@ -13132,7 +13252,7 @@ function createItemSummon29(){const c=getActiveChar(),ctx=window._itemSummon29,i
             <div class="font-bold text-sm">3. Ручная корректировка максимума (baseMax)</div>
             <div class="flex gap-2">
               <input id="editMaxHpVal" type="number" value="${c.hp.max}" min="1" class="flex-1 surface border rounded-xl px-3 py-1.5 text-sm font-bold text-center" />
-              <button onclick="const c=getActiveChar();const nextMax=Math.max(1,Number(document.getElementById('editMaxHpVal').value));if(nextMax!==c.hp.max&&(c.hpPendingLevels||[]).length>0){c.hpPendingLevels.shift();}c.hp.max=nextMax;c.hp.current=Math.min(c.hp.current,Math.max(1,c.hp.max-(c.hp.maxHpPenalty||0)));showToast('Максимум ХП обновлён','success');if((c.hpPendingLevels||[]).length===0){closeModal();render();}else{openEditMaxHpModal();render();}" class="accent-bg px-4 py-1.5 rounded-xl font-semibold">Применить</button>
+              <button onclick="const c=getActiveChar();const nextMax=Math.max(1,Number(document.getElementById('editMaxHpVal').value));if(nextMax!==c.hp.max&&(c.hpPendingLevels||[]).length>0){c.hpPendingLevels.shift();}c.hp.max=nextMax;c.hp.current=Math.min(c.hp.current,computeDerived(c).effectiveMaxHp);showToast('Максимум ХП обновлён','success');if((c.hpPendingLevels||[]).length===0){closeModal();render();}else{openEditMaxHpModal();render();}" class="accent-bg px-4 py-1.5 rounded-xl font-semibold">Применить</button>
             </div>
           </div>
           <div class="elevated border rounded-xl p-3 space-y-2">
@@ -13615,7 +13735,7 @@ function createItemSummon29(){const c=getActiveChar(),ctx=window._itemSummon29,i
       { id:'resistant-armor', name:'Устойчивый доспех', minLevel:6, target:'Доспех', kind:'resistance', bonus:0, desc:'Носитель получает сопротивление одному выбранному виду урона.' },
       { id:'radiant-weapon', name:'Сияющее оружие', minLevel:6, target:'Простое или воинское оружие', kind:'weapon', bonus:1, desc:'Оружие получает +1 к атаке и урону; обладает излучающим свечением и может ослеплять реакцией.' },
       { id:'repulsion-shield', name:'Щит отталкивания', minLevel:6, target:'Щит', kind:'ac', bonus:1, desc:'Щит получает +1 к КД; реакцией можно оттолкнуть атакующего после попадания.' },
-      { id:'spell-refueling-ring', name:'Кольцо восстановления заклинаний', minLevel:6, target:'Кольцо', kind:'utility', bonus:0, desc:'Раз в день после продолжительного отдыха позволяет восстановить одну потраченную ячейку заклинания не выше 3-го круга.' }
+      { id:'spell-refueling-ring', name:'Кольцо восстановления заклинаний', minLevel:6, target:'Кольцо', kind:'utility', bonus:0, desc:'Один раз до следующего рассвета позволяет восстановить одну потраченную ячейку заклинания не выше 3-го круга.' }
     ];
 
     function getArtificerLevel(char) {
@@ -13644,12 +13764,19 @@ function createItemSummon29(){const c=getActiveChar(),ctx=window._itemSummon29,i
       for(const next of c.pendingArtificerInfusions||[]) {
         const inf=getInfusionById(next.infusionId);
         const item=getInfusionEligibleInventory(c,inf).find(i=>String(i.id)===String(next.targetItemId));
-        if(!item || !(c.artificerInfusionsKnown||[]).includes(next.infusionId) || inf.minLevel>level || active.some(x=>infusionSameTarget3615(x,item))) continue;
+        if(!inf || !item || !(c.artificerInfusionsKnown||[]).includes(next.infusionId) || inf.minLevel>level || active.some(x=>infusionSameTarget3615(x,item))) continue;
         const candidate=active.filter(x=>!(x.source==='artificer' && x.infusionId===next.infusionId));
         if(!infusionCapacity3616(c,[...candidate,{...next,source:'artificer'}])) continue;
         active=[...candidate,{...next,source:'artificer',appliedAt:Date.now()}];
       }
       c.activeInfusions=active; c.pendingArtificerInfusions=[];
+    }
+    function infusionBonus3810(c,x,f=getInfusionById(x.infusionId)) {
+      if(!f?.bonus) return 0;
+      const scales=['enhanced-defense','enhanced-weapon','enhanced-arcane-focus'].includes(x.infusionId);
+      if(!scales) return f.bonus;
+      if(x.source==='artificer') return getArtificerLevel(c)>=10?2:1;
+      return Number(x.bonusOverride)===2?2:1;
     }
     function getInfusionById(id) {
       return ARTIFICER_INFUSIONS_2014.find(x => x.id === id) || null;
@@ -13676,6 +13803,8 @@ function createItemSummon29(){const c=getActiveChar(),ctx=window._itemSummon29,i
       if (/кольцо|ring/.test(target)) return /кольцо|ring/.test(name + ' ' + sub);
       if (/обув|сапог|boots|footwear/.test(target)) return /сапог|ботин|обув|boots/.test(name + ' ' + sub);
       if (/плащ|cloak/.test(target)) return /плащ|cloak/.test(name + ' ' + sub);
+      if (/жезл|посох|палочка/.test(target)) return /жезл|посох|палочк|wand|staff|rod/.test(name+' '+sub);
+      if (/драгоценный камень|кристалл/.test(target)) return /камень|кристалл|самоцвет|gem|crystal/.test(name+' '+sub);
       if (/инструмент|tool/.test(target)) return /инструмент|tool/.test(sub + ' ' + name);
       if (/предмет|объект|object/.test(target)) return !item.isConsumable && !['magic'].includes(cat);
       return cat !== 'magic' && !item.isConsumable;
@@ -13739,7 +13868,9 @@ function createItemSummon29(){const c=getActiveChar(),ctx=window._itemSummon29,i
       if (!infusionTargetMatches(inf, item)) return showToast('Этот предмет не подходит или уже является магическим.', 'error');
       const active = c.activeInfusions || [], pending = c.pendingArtificerInfusions || [];
       if (active.some(x => (x.targetItemId && String(x.targetItemId) === String(item.id)) || (!x.targetItemId && String(x.targetName || '').toLowerCase() === String(item.name || '').toLowerCase())) || pending.some(x => (x.targetItemId && String(x.targetItemId) === String(item.id)) || (!x.targetItemId && String(x.targetName || '').toLowerCase() === String(item.name || '').toLowerCase()))) return showToast('На одном предмете может быть только одна инфузия.', 'error');
-      if (!infusionCapacity3616(c,[...active,...pending,{source:'artificer',targetItemId:item.id}])) return showToast(`Лимит активных инфузий: ${limits.active}.`, 'error');
+      if (pending.some(x=>x.infusionId===id)) return showToast('Эта инфузия уже подготовлена.', 'error');
+      const projected=active.filter(x=>!(x.source==='artificer' && [id,...pending.map(y=>y.infusionId)].includes(x.infusionId)));
+      if (!infusionCapacity3616(c,[...projected,...pending,{source:'artificer',targetItemId:item.id}])) return showToast(`Лимит активных инфузий: ${limits.active}.`, 'error');
       c.pendingArtificerInfusions = [...pending, { infusionId:id, targetItemId:item.id, targetName:item.name, source:'artificer', queuedAt:Date.now() }];
       showToast('Инфузия подготовлена: применится после завершения продолжительного отдыха.', 'success');
       render();
@@ -13760,7 +13891,7 @@ function createItemSummon29(){const c=getActiveChar(),ctx=window._itemSummon29,i
       if (!inf || !item) return showToast('Выберите предмет персонажа из подходящего списка.', 'error');
       if (!infusionTargetMatches(inf, item)) return showToast('Инфузию нельзя нанести на этот предмет: он магический или не подходит по типу.', 'error');
       c.activeInfusions = c.activeInfusions || [];
-      if (c.activeInfusions.some(x => (x.targetItemId && String(x.targetItemId) === String(item.id)) || (!x.targetItemId && String(x.targetName || '').toLowerCase() === String(item.name || '').toLowerCase()))) return showToast('На одном предмете может быть только одна инфузия.', 'error');
+      if ([...c.activeInfusions,...(c.pendingArtificerInfusions||[])].some(x => (x.targetItemId && String(x.targetItemId) === String(item.id)) || (!x.targetItemId && String(x.targetName || '').toLowerCase() === String(item.name || '').toLowerCase()))) return showToast('На одном предмете может быть только одна инфузия.', 'error');
       c.activeInfusions.push({ infusionId:id, targetItemId:item.id, targetName:item.name, source:'granted', note, bonusOverride:Number(document.getElementById('grantedInfusionBonus')?.value || 0), appliedAt:Date.now() });
       render();
     }
@@ -14663,7 +14794,7 @@ function createItemSummon29(){const c=getActiveChar(),ctx=window._itemSummon29,i
               const autoPrep = subclassPrepared3707(char)[sp.id];
               const isPrep = Boolean(autoPrep) || (char.spellsPrepared || []).includes(sp.id) || getActiveItemGrantedSpellIds(char).includes(sp.id);
               const isInnate = isInnateOrItemSpell(char, sp.id);
-              const itemSource = (char.inventory || []).find(item => item.equipped && (!item.attunement || isItemAttunementActive(char, item)) && getItemGrantedSpellIds(item).includes(sp.id));
+              const itemSource = (char.inventory || []).find(item => item.equipped && (!item.attunement || isItemAttunementActive(char, item)) && getItemGrantedSpellIds(item,char).includes(sp.id));
               const isFav = (char.spellsFavorite || []).includes(sp.id);
               return `<div class="elevated border rounded-xl p-3 flex flex-col sm:flex-row sm:items-start justify-between gap-2.5">
                 <div class="min-w-0 flex-1">
@@ -14988,6 +15119,23 @@ function createItemSummon29(){const c=getActiveChar(),ctx=window._itemSummon29,i
       else {r.outcome=action==='miss'?'Промах':action==='crit'?'Крит':'Попадание';r.damage=action==='miss'?0:rollFormula(action==='crit'?doubleDamageDiceFormula(b.formula):b.formula).total;}
       cast.dmgTotal=b.results.reduce((n,x)=>n+(x.damage||0),0);render();renderBeams3721();
     }
+    function itemCastOptions3808(base,sp,spec,current){
+      const id=Number(base?.richId), name=String(sp.nameEn||sp.id||'').toLowerCase().replace(/_/g,'-').replace(/ /g,'-');
+      const match=k=>name===k||name.endsWith('-'+k);
+      let costs=null,dc=null;
+      if((id===769&&match('fireball'))||(id===767&&match('lightning-bolt'))||(id===739&&match('magic-missile'))){
+        costs=Array.from({length:Math.min(spec.max,10-sp.level)},(_,i)=>({level:sp.level+i,cost:i+1})); if(id!==739)dc=15;
+      }else if(id===737&&match('web')){costs=[{level:2,cost:1}];dc=15;}
+      else if(id===795&&match('cure-wounds'))costs=Array.from({length:4},(_,i)=>({level:i+1,cost:i+1}));
+      else {const table={795:{'lesser-restoration':2,'mass-cure-wounds':5},820:{'ice-storm':4,'cone-of-cold':5,'wall-of-ice':4,'fog-cloud':1},821:{'wall-of-fire':4,'burning-hands':1,'fireball':3}};const entry=Object.entries(table[id]||{}).find(([k])=>match(k));if(entry)costs=[{level:sp.level,cost:entry[1]}];}
+      return costs?{options:costs.filter(x=>x.cost<=current),dc}:null;
+    }
+    function warnLastCharge3808(item,spec){
+      if(item.chargesCurrent!==0)return;
+      const base=getAllItems().find(x=>String(x.id)===String(item.itemId));
+      const text=[item.desc,item.richDesc,base?.desc,base?.richDesc].flat().filter(Boolean).join(' ');
+      if(/последн(?:ий|его|ем) заряд[^.!?]{0,100}бросьте\s*(?:1)?[кd]20/i.test(text))showToast('Последний заряд: бросьте к20 по описанию предмета. При необходимости удалите или измените предмет вручную.','warning');
+    }
     function openCastModal(spellId, castLevel = null, usePact = false, freeCast = false, sourceClass = null, arcanumCircle = null, castSource = null, materialConfirmed = false, itemCost = null) {
       const c = getActiveChar(); let d = computeDerived(c);
       if (c.rageActive) { showToast('Во время Ярости нельзя накладывать заклинания или поддерживать концентрацию', 'error'); return; }
@@ -15017,7 +15165,7 @@ function createItemSummon29(){const c=getActiveChar(),ctx=window._itemSummon29,i
         if(!r||r.current<1||c.arcanum3706?.[arcanumCircle]!==sp.id||!arcanumOptions3706(c,arcanumCircle).some(x=>x.id===sp.id)){showToast('Арканум недоступен','error');return;}
         r.current--; d=spellStats3702(d,{ability:'CHA'});
       } else if(castSource==='race')d=spellStats3702(d,{ability:racialMagic3714(c)[sp.id].ability});else if(!innateFree||castSource==='ritual')d=spellStats3702(d,selected);
-      const lvl = castLevel || (castSource==='race'?racialMagic3714(c)[sp.id]?.castLevel:0) || sp.level;
+      let lvl = castLevel || (castSource==='race'?racialMagic3714(c)[sp.id]?.castLevel:0) || sp.level;
       const pact = getCharPactSlots(c);
       const canPact = Boolean(pact && pact.avail > 0 && pact.level >= sp.level);
       if (lvl > 0 && castLevel === null && !innateFree) {
@@ -15039,14 +15187,27 @@ function createItemSummon29(){const c=getActiveChar(),ctx=window._itemSummon29,i
       if(arcanumCircle===null && castSource.startsWith('item:')){
         const item=(c.inventory||[]).find(x=>String(x.id)===castSource.slice(5));
         if(!item)return;
-        const spec=getItemChargeSpec(item);
+        const replica=replicaSpell3814(c,item);
+        if(replica){if(!replicaAvailable3814(c,item,replica)||replica.id!==sp.id||!replicaDebit3814(replica)){showToast('Предмет недоступен или заряды исчерпаны','error');return;} if(replica.dc)d={...d,spellDc:replica.dc};}
+        const spec=replica?null:getItemChargeSpec(item);
         if(spec){
+          const base=getAllItems().find(x=>String(x.id)===String(item.itemId));
+          const known=itemCastOptions3808(base,sp,spec,currentItemCharges3807(item,spec));
+          if(known){
+            if(itemCost===null){
+              if(!known.options.length){showToast('Недостаточно зарядов предмета','error');return;}
+              openModal(`<div class="p-5 space-y-3"><h3>${esc(item.name)}: ${esc(sp.name)}</h3>${known.options.map(o=>`<button class="surface border rounded-xl p-3" onclick="openCastModal('${sp.id}',${o.level},false,false,null,null,'${castSource}',true,${o.cost})">${o.level} круг · ${o.cost} заряд(а/ов)</button>`).join('')}</div>`);return;
+            }
+            if(!known.options.some(o=>o.level===lvl&&o.cost===itemCost)){showToast('Недоступная стоимость или круг','error');return;}
+            if(known.dc!==null)d={...d,spellDc:known.dc};
+          }
           if(itemCost===null){
             const raw=prompt('Стоимость заклинания в зарядах согласно описанию предмета (0 — бесплатно)',String(sp.level||1));
             if(raw===null||raw.trim()==='')return;
             itemCost=Number(raw);
           }
           if(!debitItemCast3713(item,spec,itemCost)){showToast('Недостаточно зарядов или неверная стоимость','error');return;}
+          if(itemCost>0)warnLastCharge3808(item,spec);
         }
       }
       if (sp.concentration) {
@@ -15455,7 +15616,7 @@ function createTceSpirit(id,i){const c=getActiveChar(),cast=c?.lastSpellCast;if(
             <button onclick="state.bagSubTab='shop';render()" class="px-4 py-2 rounded-xl text-sm font-semibold border ${state.bagSubTab === 'shop' ? 'accent-bg border-transparent' : 'surface text-muted'}">Магазин (${allCatalog.length})</button>
           </div>
           <div class="card border rounded-2xl p-4 space-y-3">
-            <div class="flex items-center justify-between"><h3 class="font-bold text-sm">Кошелёк · Вес: <span class="${d.overEncumbered ? 'text-red-400' : ''}">${d.totalWeight} / ${d.carryingCapacity} фнт</span> · Настройка: ${(char.attunedItems || []).length}/3</h3><button onclick="exchangeCoins()" class="text-xs accent-text font-semibold">Обмен (курс 10)</button></div>
+            <div class="flex items-center justify-between"><h3 class="font-bold text-sm">Кошелёк · Вес: <span class="${d.overEncumbered ? 'text-red-400' : ''}">${d.totalWeight} / ${d.carryingCapacity} фнт</span> · Настройка: ${(char.attunedItems || []).length}/${getAttunementLimit(char)}</h3><button onclick="exchangeCoins()" class="text-xs accent-text font-semibold">Обмен (курс 10)</button></div>
             <div class="grid grid-cols-5 gap-2 text-center">${[{ k: 'pp', l: 'ПМ' }, { k: 'gp', l: 'ЗМ' }, { k: 'ep', l: 'ЭМ' }, { k: 'sp', l: 'СМ' }, { k: 'cp', l: 'ММ' }].map(coin => `<div class="elevated border rounded-xl p-2"><div class="text-xs font-bold accent-text">${coin.l}</div><input type="number" min="0" value="${cur[coin.k] || 0}" onchange="getActiveChar().currency['${coin.k}']=Math.max(0,Number(this.value));render()" class="w-full bg-transparent text-center font-bold text-sm mt-0.5 focus:outline-none" /></div>`).join('')}</div>
           </div>
 
@@ -15481,13 +15642,13 @@ function createTceSpirit(id,i){const c=getActiveChar(),cast=c?.lastSpellCast;if(
                       <span class="text-xs text-muted shrink-0">×${item.quantity}</span>
                     </div>
                     <div class="flex items-center gap-1.5 shrink-0">
-                      ${item.attunement ? `<button onclick="toggleAttuneItem('${item.id}')" class="px-2 py-0.5 rounded text-[11px] border ${(char.attunedItems || []).includes(item.id) ? 'bg-purple-600 text-white border-transparent' : 'surface text-muted'}">Настр.</button>` : ''}
+                      ${(item.attunement || infusionNeedsAttune3812(char,item) || (char.attunedItems||[]).includes(item.id)) ? `<button onclick="toggleAttuneItem('${item.id}')" class="px-2 py-0.5 rounded text-[11px] border ${(char.attunedItems || []).includes(item.id) ? 'bg-purple-600 text-white border-transparent' : 'surface text-muted'}">Настр.</button>` : ''}
                       <button onclick="openSellItemModal('${item.id}')" class="px-2 py-0.5 rounded text-[11px] elevated border">Продать</button>
                       <button onclick="itemHideToggle('${item.id}')" class="px-2 py-0.5 rounded text-[11px] surface border text-muted">Скрыть</button>
                       <button onclick="removeInventoryItem('${item.id}')" class="p-1 text-red-400"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
                     </div>
                   </div>
-                  ${(() => { const chargeSpec = getItemChargeSpec(fullIt); if (!chargeSpec) return ''; const current = Number.isFinite(Number(item.chargesCurrent)) ? Number(item.chargesCurrent) : chargeSpec.max; return `<div class="w-full ml-1 mt-1 flex flex-wrap items-center gap-2 text-xs"><span class="text-muted">Заряды: <strong class="text-main">${current}/${chargeSpec.max}</strong></span><button onclick="spendItemCharge('${item.id}',1)" class="surface border rounded-lg px-2 py-1" ${current<1?'disabled':''}>Потратить 1</button><button onclick="adjustItemCharges('${item.id}',1)" class="surface border rounded-lg px-2 py-1" ${current>=chargeSpec.max?'disabled':''}>+1</button><button onclick="adjustItemCharges('${item.id}',-1)" class="surface border rounded-lg px-2 py-1" ${current<=0?'disabled':''}>−1</button>${chargeSpec.dawn?`<button onclick="rechargeItemAtDawn('${item.id}')" class="surface border rounded-lg px-2 py-1">Восстановить на рассвете</button>`:''}<span class="text-muted">${chargeSpec.dawn?'Восстановление: рассвет':chargeSpec.shortRest?'Восстановление: короткий отдых':chargeSpec.longRest?'Восстановление: продолжительный отдых':'Восстановление вручную по описанию'}</span></div>`; })()}
+                  ${(() => { const replica = replicaSpell3814(char,item); if(replica) return renderReplica3815(char,item); const chargeSpec = getItemChargeSpec(fullIt); if (!chargeSpec) return ''; const current = currentItemCharges3807(item,chargeSpec); return `<div class="w-full ml-1 mt-1 flex flex-wrap items-center gap-2 text-xs"><span class="text-muted">Заряды: <strong class="text-main">${current}/${chargeSpec.max}</strong></span><button onclick="spendItemCharge('${item.id}',1)" class="surface border rounded-lg px-2 py-1" ${current<1?'disabled':''}>Потратить 1</button><button onclick="adjustItemCharges('${item.id}',1)" class="surface border rounded-lg px-2 py-1" ${current>=chargeSpec.max?'disabled':''}>+1</button><button onclick="adjustItemCharges('${item.id}',-1)" class="surface border rounded-lg px-2 py-1" ${current<=0?'disabled':''}>−1</button>${chargeSpec.dawn?`<button onclick="rechargeItemAtDawn('${item.id}')" class="surface border rounded-lg px-2 py-1">Восстановить отдельно</button><button onclick="rechargeItemAtDawn('${item.id}',true)" class="surface border rounded-lg px-2 py-1">Реальные кубики</button>`:''}<span class="text-muted">${chargeSpec.dawn?'Восстановление: рассвет':chargeSpec.shortRest?'Восстановление: короткий отдых':chargeSpec.longRest?'Восстановление: продолжительный отдых':'Восстановление вручную по описанию'}</span></div>`; })()}
                   ${/инструмент\s+бардов/i.test(fullIt.name||'') ? `<div class="w-full ml-1 mt-2 text-xs flex items-center gap-2"><label class="text-muted">Вид инструмента бардов</label><select class="surface border rounded-lg px-2 py-1" onchange="setBardInstrumentVariant('${item.id}',this.value)"><option value="">Выберите инструмент</option>${Object.keys(BARD_INSTRUMENT_SPELLS).map(v=>`<option value="${esc(v)}" ${item.bardInstrumentType===v?'selected':''}>${esc(v)}</option>`).join('')}</select><span class="text-muted">Заклинания появятся в разделе «Магия» после настройки предмета.</span></div>` : ''}
                   `;
                 }).join('')}
@@ -15771,49 +15932,91 @@ function createTceSpirit(id,i){const c=getActiveChar(),cast=c?.lastSpellCast;if(
       const catalog = item?.itemId ? getAllItems().find(x => String(x.id) === String(item.itemId)) : null;
       const text = [item?.desc, item?.richDesc, item?.description, catalog?.desc, catalog?.richDesc, catalog?.description]
         .filter(Boolean).join(' ').replace(/\s+/g, ' ');
-      const match = text.match(/(?:имеет|содержит|у него|у этого предмета|этот предмет имеет|предмет имеет)\s+(\d+)\s+заряд/i)
-        || text.match(/(\d+)\s+заряд(?:а|ов)?/i);
+      const match = text.match(/(?:имеет|содержит|у него|у (?:этого|этой) [^.!?]{1,60}?|у посоха|у кольца|у палочки)\s*(?:есть\s+)?(\d+)\s+заряд/i);
       if (!match) return null;
       const max = Math.max(1, Math.min(100, Number(match[1]) || 0));
       const rechargeContext = text.match(/(?:восстанавлива|возвраща|пополня|получа)[^.!?]{0,130}/i)?.[0]
         || text.match(/(?:после|по окончании|на рассвете|с рассветом|ежедневно|каждый день)[^.!?]{0,130}/i)?.[0] || '';
-      const dawn = /(?:ежедневно|каждый день|на рассвете|с рассветом)/i.test(text) && /(?:восстанавлива|возвраща|пополня|заряд)/i.test(text);
+      const dawn = /(?:на рассвете|с рассветом)/i.test(text) && /(?:восстанавлива|возвраща|пополня)/i.test(text);
       const shortRest = /коротк(?:ого|ом) отдыха/i.test(text) && /(?:восстанавлива|возвраща|пополня)/i.test(text);
       const longRest = /продолжительн(?:ого|ом) отдыха/i.test(text) && /(?:восстанавлива|возвраща|пополня)/i.test(text);
       const rechargeMatch = text.match(/(?:восстанавлива|возвраща|пополня|получа)[^.!?]{0,100}?(\d+\s*[кd]\s*\d+\s*(?:[+-]\s*\d+)?)/i)
         || text.match(/(?:коротк(?:ого|ом) отдыха|продолжительн(?:ого|ом) отдыха|на рассвете|с рассветом)[^.!?]{0,100}?(\d+\s*[кd]\s*\d+\s*(?:[+-]\s*\d+)?)/i);
       const recharge = parseRechargeFormula(rechargeMatch?.[1] || rechargeContext);
       const fixedMatch = text.match(/(?:восстанавлива|возвраща|пополня|получа)[^.!?]{0,100}?(\d+)\s+заряд/i);
-      const fullRecharge = /все потраченные заряды|все израсходованные заряды|все заряды/i.test(text);
+      const fullRecharge = /(?:восстанавлива|возвраща|пополня)[^.!?]{0,80}все (?:потраченные |израсходованные )?заряды/i.test(text);
       return { max, dawn, shortRest, longRest, recharge, rechargeFormula:recharge?.formula || null, rechargeFixed:fixedMatch ? Number(fixedMatch[1]) : null, fullRecharge };
+    }
+    function currentItemCharges3807(item,spec) {
+      const n=item.chargesCurrent==null?spec.max:Number(item.chargesCurrent);
+      return Number.isFinite(n)?Math.max(0,Math.min(spec.max,Math.floor(n))):spec.max;
     }
     function spendItemCharge(invId, amount = 1) {
       const c = getActiveChar(); const item = (c.inventory || []).find(x => x.id === invId); if (!item) return;
       const spec = getItemChargeSpec(item); if (!spec) return;
-      const current = Number.isFinite(Number(item.chargesCurrent)) ? Number(item.chargesCurrent) : spec.max;
-      const spend = Math.max(1, Math.floor(Number(amount) || 1));
+      const current = currentItemCharges3807(item,spec);
+      const spend = Number(amount); if (!Number.isInteger(spend)||spend<1) return;
       if (current < spend) { showToast('Недостаточно зарядов предмета', 'error'); return; }
       item.chargesMax = spec.max; item.chargesCurrent = current - spend;
       item.chargesLastUsedAt = new Date().toISOString();
+      warnLastCharge3808(item,spec);
       showToast(`${item.name}: потрачено ${spend} заряд(а/ов). Осталось ${item.chargesCurrent}/${spec.max}.`, 'info'); render();
     }
     function adjustItemCharges(invId, delta) {
       const c = getActiveChar(); const item = (c.inventory || []).find(x => x.id === invId); if (!item) return;
       const spec = getItemChargeSpec(item); if (!spec) return;
-      const current = Number.isFinite(Number(item.chargesCurrent)) ? Number(item.chargesCurrent) : spec.max;
-      item.chargesMax = spec.max; item.chargesCurrent = Math.max(0, Math.min(spec.max, current + Number(delta || 0)));
+      const current = currentItemCharges3807(item,spec);
+      item.chargesMax = spec.max; item.chargesCurrent = Math.max(0, Math.min(spec.max, current + (Number.isInteger(Number(delta))?Number(delta):0)));
       render();
     }
-    function rechargeItemAtDawn(invId) {
-      const c = getActiveChar(); const item = (c.inventory || []).find(x => x.id === invId); if (!item) return;
-      const spec = getItemChargeSpec(item); if (!spec?.dawn) return;
-      let amount = spec.max;
-      if (spec.recharge) amount = rollRechargeFormula(spec);
-      else if (spec.rechargeFixed) amount = spec.rechargeFixed;
-      else if (!spec.fullRecharge) { showToast('Количество восстанавливаемых зарядов не удалось определить. Используйте ручную корректировку.', 'warning'); return; }
-      const current = Number.isFinite(Number(item.chargesCurrent)) ? Number(item.chargesCurrent) : spec.max;
-      item.chargesMax = spec.max; item.chargesCurrent = Math.min(spec.max, current + amount);
-      showToast(`${item.name}: восстановлено ${item.chargesCurrent-current} заряд(а/ов) на рассвете`, 'success'); render();
+    function rechargeAmount3809(item,spec,manual=null) {
+      const current=currentItemCharges3807(item,spec);
+      const r=spec.recharge;
+      const min=r?Math.max(0,r.count+r.modifier):spec.rechargeFixed??(spec.fullRecharge?spec.max:null);
+      const max=r?Math.max(0,r.count*r.die+r.modifier):min;
+      if(min===null)return null;
+      const amount=manual===null?(r?rollRechargeFormula(spec):min):manual;
+      if(!Number.isInteger(amount)||amount<min||amount>max)return null;
+      return Math.min(spec.max,current+amount);
+    }
+    function applyDawn3812(c, manual=false, ask=()=>null) {
+      const report=[];
+      for(const item of c.inventory||[]) {
+        if(Number(item.quantity??1)<=0)continue;
+        if(replicaSpell3814(c,item))continue;
+        const spec=getItemChargeSpec(item);if(!spec?.dawn)continue;
+        const current=currentItemCharges3807(item,spec);if(current>=spec.max)continue;
+        const raw=manual&&spec.recharge?ask(item.name,spec.recharge.formula):null;
+        if(manual&&spec.recharge&&(raw===null||String(raw).trim()==='')){report.push(item.name+': пропущено');continue;}
+        const next=rechargeAmount3809(item,spec,raw===null?null:Number(raw));
+        if(next===null){report.push(item.name+': восстановить вручную');continue;}
+        item.chargesMax=spec.max;item.chargesCurrent=next;report.push(item.name+': +'+(next-current));
+      }
+      for(const x of c.activeInfusions||[]) {
+        if(!['mind-sharpener','radiant-weapon','repulsion-shield','spell-refueling-ring'].includes(x.infusionId))continue;
+        const max=x.infusionId==='spell-refueling-ring'?1:4,current=infusionCharges3811(x);if(current>=max)continue;
+        const name=getInfusionById(x.infusionId)?.name||x.infusionId;
+        const raw=manual&&max===4?ask(name,'1d4'):null;
+        if(manual&&max===4&&(raw===null||String(raw).trim()==='')){report.push(name+': пропущено');continue;}
+        const n=max===1?1:manual?Number(raw):rollFormula('1d4').total;
+        if(!Number.isInteger(n)||n<1||n>max){report.push(name+': недопустимый бросок');continue;}
+        x.charges3811=Math.min(max,current+n);report.push(name+': +'+(x.charges3811-current));
+      }
+      for(const item of c.inventory||[]){const r=replicaSpell3814(c,item);if(!r?.max)continue;if(Number(item.quantity??1)<=0)continue;const before=replicaBalance3815(r);if(before>=r.max)continue;const raw=r.recharge?(manual?ask(item.name,r.recharge):rollFormula(r.recharge).total):r.max;if(raw===null||String(raw).trim()==='')continue;const n=Number(raw);if(!Number.isInteger(n)||n<1||n>r.max)continue;r.x.replicaCharges3814=Math.min(r.max,before+n);report.push(item.name+': +'+(r.x.replicaCharges3814-before));}
+      advanceSummonClock30(c,0,true);return report;
+    }
+    function openDawn3812(){openModal(`<div class="p-4 space-y-3"><h3 class="font-bold">Рассвет</h3><p>Запускайте только когда мастер объявил рассвет. Отдых и течение времени не запускают его автоматически.</p><button class="accent-bg rounded-xl p-2" onclick="confirmDawn3812(false)">Восстановить (цифровые кубики)</button> <button class="surface border rounded-xl p-2" onclick="confirmDawn3812(true)">Реальные кубики</button> <button onclick="closeModal()">Отмена</button></div>`);}
+    function confirmDawn3812(manual){const c=getActiveChar();if(!c)return;const report=applyDawn3812(c,manual,(name,formula)=>prompt(name+' — результат '+formula));closeModal();render();openModal(`<div class="p-4 space-y-2"><h3 class="font-bold">Рассвет: результаты</h3>${report.map(x=>`<div>${esc(x)}</div>`).join('')||'Нет зарядов для восстановления.'}<p>Применения призывов, восстанавливаемые на рассвете, сброшены.</p><button onclick="closeModal()">Закрыть</button></div>`);}
+    function rechargeItemAtDawn(invId,manual=false) {
+      const c=getActiveChar(),item=(c.inventory||[]).find(x=>x.id===invId);if(!item)return;
+      const spec=getItemChargeSpec(item);if(!spec?.dawn)return;
+      const current=currentItemCharges3807(item,spec);if(current===spec.max)return;
+      let amount=null;
+      if(manual){const raw=prompt('Введите результат восстановления зарядов по описанию предмета (до ограничения максимумом):');if(raw===null||!raw.trim())return;amount=Number(raw);}
+      const next=rechargeAmount3809(item,spec,amount);
+      if(next===null){showToast('Неизвестная формула или недопустимый результат. Используйте ручную корректировку.','warning');return;}
+      item.chargesMax=spec.max;item.chargesCurrent=next;
+      showToast(`${item.name}: восстановлено ${next-current} заряд(а/ов) на рассвете`,'success');render();
     }
     function rechargeItemChargesOnRest(char, restType) {
       (char?.inventory || []).forEach(item => {
@@ -15824,42 +16027,45 @@ function createTceSpirit(id,i){const c=getActiveChar(),cast=c?.lastSpellCast;if(
         else if (spec.rechargeFixed) amount = spec.rechargeFixed;
         else if (spec.fullRecharge) amount = spec.max;
         else return; // Do not guess an unstated recharge quantity.
-        const current = Number.isFinite(Number(item.chargesCurrent)) ? Number(item.chargesCurrent) : spec.max;
+        const current = currentItemCharges3807(item,spec);
         item.chargesMax = spec.max; item.chargesCurrent = Math.min(spec.max, current + amount);
       });
     }
     function getAttunementLimit(char) {
       const artificerLevel = getClassLevelForMechanics(char, 'artificer');
-      return artificerLevel >= 18 ? 6 : 3;
+      return artificerLevel >= 18 ? 6 : artificerLevel >= 14 ? 5 : artificerLevel >= 10 ? 4 : 3;
     }
     function getAttunementRequirement(item) {
       const catalog = item?.itemId ? getAllItems().find(x => String(x.id) === String(item.itemId)) : null;
-      return [item?.desc, item?.richDesc, item?.description, catalog?.desc, catalog?.richDesc, catalog?.description].filter(Boolean).join(' ').toLowerCase();
+      const header = [item?.par, catalog?.par, item?.attunementRequirement, catalog?.attunementRequirement].filter(Boolean).join(' ');
+      return (header.match(/требуется настройка([^)]*)/i)?.[1] || item?.attunementRequirement || catalog?.attunementRequirement || '').trim().toLowerCase();
     }
     function checkAttunementCompatibility(char, item) {
+      if (getClassLevelForMechanics(char, 'artificer') >= 14) return null;
       const text = getAttunementRequirement(item);
-      const classTerms = [
-        ['волшебник','wizard'],['жрец','cleric'],['друид','druid'],['паладин','paladin'],['бард','bard'],['колдун','warlock'],['чародей','sorcerer'],['плут','rogue'],['воин','fighter'],['варвар','barbarian'],['монах','monk'],['изобретатель','artificer']
-      ];
-      const reqClass = classTerms.find(([ru]) => text.includes(ru) && /настройк|только|требует|требуется/i.test(text));
-      if (reqClass && !getClassLevelForMechanics(char, reqClass[1])) return `Предмет требует настройки персонажем класса «${reqClass[0]}».`;
-      const raceTerms = [['эльф','elf'],['дварф','dwarf'],['гном','gnome'],['полурослик','halfling'],['человек','human'],['тифлинг','tiefling'],['драконорождён','dragonborn'],['полуорк','half-orc'],['полуэльф','half-elf']];
-      const reqRace = raceTerms.find(([ru]) => text.includes(ru) && /настройк|только|требует|требуется/i.test(text));
-      if (reqRace) {
-        const race = String(getRace(char)?.name || '').toLowerCase();
-        if (!race.includes(reqRace[0])) return `Предмет требует настройки персонажем расы «${reqRace[0]}».`;
-      }
+      const classes = [['волшебником','wizard'],['жрецом','cleric'],['друидом','druid'],['паладином','paladin'],['бардом','bard'],['колдуном','warlock'],['чародеем','sorcerer'],['плутом','rogue'],['воином','fighter'],['варваром','barbarian'],['монахом','monk'],['изобретателем','artificer'],['следопытом','ranger']];
+      const races = [['дварфом','дварф'],['эльфом','эльф'],['кованым','кован'],['гномом','гном']];
+      const race = String(getRace(char)?.name || '').toLowerCase();
+      // Complex prerequisites remain a tabletop decision; never infer from effect text.
+      if (/мировоззрен|наследник|метк|гильди|феей|гуманоид|псионич/.test(text)) return null;
+      const required = classes.filter(([word]) => text.includes(word));
+      if (required.length && !required.some(([,id]) => getClassLevelForMechanics(char,id))) return 'Требуется один из классов: '+required.map(([word])=>word).join(', ')+'.';
+      const requiredRaces = races.filter(([word])=>text.includes(word));
+      if (requiredRaces.length && !requiredRaces.some(([,word])=>race.includes(word))) return 'Требуется соответствующая раса: '+requiredRaces.map(([word])=>word).join(', ')+'.';
       return null;
     }
+    function infusionNeedsAttune3812(c,item){return (c.activeInfusions||[]).some(x=>infusionSameTarget3615(x,item)&&['enhanced-arcane-focus','repeating-shot','radiant-weapon','repulsion-shield','resistant-armor','spell-refueling-ring','armor-of-magical-strength','boots-of-the-winding-path','helm-of-awareness','replicate-cloak-protection','replicate-ring-protection','replicate-bracers-defense','replicate-gauntlets-ogre','replicate-headband-intellect','replicate-amulet-health','replicate-belt-hill-giant','replicate-hat-disguise','replicate-ring-jumping','replicate-boots-levitation','replicate-eyes-charming','replicate-medallion-thoughts'].includes(x.infusionId));}
     function toggleAttuneItem(invId) {
       const c = getActiveChar(); if (!c) return;
       c.attunedItems = c.attunedItems || [];
       if (c.attunedItems.includes(invId)) { c.attunedItems = c.attunedItems.filter(x => x !== invId); render(); return; }
       const item = (c.inventory || []).find(x => String(x.id) === String(invId));
       if (!item) return;
-      if (!item.attunement) { showToast('Этот предмет не требует настройки.', 'info'); return; }
+      if (!item.attunement && !infusionNeedsAttune3812(c,item)) { showToast('Этот предмет не требует настройки.', 'info'); return; }
       const incompatibility = checkAttunementCompatibility(c, item);
       if (incompatibility) { showToast(incompatibility, 'error'); return; }
+      const duplicate = (c.inventory || []).some(x => x.id !== item.id && c.attunedItems.includes(x.id) && (item.itemId && x.itemId ? item.itemId === x.itemId : String(x.name).trim().toLowerCase() === String(item.name).trim().toLowerCase()));
+      if (duplicate) { showToast('Нельзя настроиться на два экземпляра одного магического предмета.', 'error'); return; }
       const limit = getAttunementLimit(c);
       if (c.attunedItems.length >= limit) { showToast(`Достигнут предел настройки: ${limit} предмета(ов).`, 'error'); return; }
       c.attunedItems.push(invId); render();
@@ -15890,6 +16096,8 @@ function createTceSpirit(id,i){const c=getActiveChar(),cast=c?.lastSpellCast;if(
         isHeavy: Boolean(it.isHeavy),
         plus: it.plus || 0,
         attunement: Boolean(it.attunement),
+        par: it.par || "",
+        attunementRequirement: it.attunementRequirement || "",
         desc: it.desc || it.description || it.richDesc || '',
         isConsumable: Boolean(it.isConsumable),
         rarity: it.rarity || 'common',

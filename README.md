@@ -118,3 +118,9 @@ Phase 36.17: хранящий заклинания предмет.
 
 ### Phase 36.18
 Native Charn1k snapshot embedded in LSS export; restored on import with new character ID, preserving inventory IDs and resources. Fixed duplicate first character on bulk import. Tightened stored spell target filter. LSS third-party compatibility and full browser workflow not verified.
+
+Phase 38.5a: charge accounting corrections.
+
+Phase 38 revision 10: infusion bonus corrections.
+
+Phase 38.15: replica charge controls and regression.

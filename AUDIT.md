@@ -120,3 +120,46 @@ Cantrip tier formulas, total character level, conditional Toll the Dead dice, sh
 Regression: 29 test files passed. Clamp stale item charge balance before debit; reject invalid charge maxima and fractional balances. Unknown cantrips retain catalog formula rather than guessed scaling. Six new assertions. Browser, live cloud sync and full catalog verification remain pending.
 
 Phase 37.24: fixed undefined char in combat magic ritual button and empty-state navigation; added modal rendering regression.
+
+## Phase 38.1
+Infusion transfer capacity, pending conflicts, focus target validation.
+
+## 38.2
+Attunement limits 3/4/5/6; explicit catalog class alternatives, artificer 14 exemption, duplicate guard, dynamic counter. Complex prerequisites and tabletop timing remain manual. 32 test files passed.
+
+### 38.3
+Passive item effects for selected catalog IDs: AC, saves, checks, ability floors, cold resistance and poison immunity. Derived only; base stats unchanged. CON maximum HP adjustment and remaining catalog effects not implemented. Browser untested.
+
+### 38.4a — Constitution item HP
+Derived maximum HP includes item Constitution modifier delta per completed level, before penalties and exhaustion. Base HP unchanged; current HP clamped on render, no automatic healing. Active item abilities not yet implemented.
+
+## 38.4b
+Healing potion combat controls, manual/digital rolls, external target, consumption, blocked healing. Generic catalog potion requires strength selection. Browser not tested.
+
+Phase 38.4c: Ring of the Ram and Ring of Regeneration, equipped/attuned gating, charge debit, manual tabletop timing. 36 test files passed. Browser not tested.
+
+### Phase 38.5a
+Charge capacity parsing, explicit dawn timing, normalized current charges and integer adjustments. 37 test files passed. Unknown capacity remains manual; browser not tested.
+
+## 38.5b
+Explicit charge/circle options for seven catalog items (IDs 739, 767, 769, 737, 795, 820, 821); fixed DC 15 for applicable wands. Last-charge warning for explicit d20 rules; manual consequences. Other items remain manual. 38 test files passed; browser not tested.
+
+Phase 38.5c: manual dawn recharge roll, validated against formula, capped at maximum. Browser not tested.
+
+### 38.6a
+Unified infusion bonuses; only enhanced defense, weapon and focus scale at artificer 10. Focus must be equipped. 40 test files passed; browser not tested.
+
+### 38.6b
+Active infusion charges, concentration rescue, resistance selection and ordinary slot recovery. Dawn is manual; attunement for infused items may require inventory configuration. Pact slots and browser testing pending.
+
+## Phase 38.6c
+Global explicit dawn event, independent of rest and elapsed time; manual or digital recharge for recognized item formulas and active infusions, resets dawn summon uses. Infused item attunement controls added for listed infusion types. Browser testing pending; unknown formulas manual.
+
+### 38.13
+Seven replicated passive items use existing derived calculations with attunement; spell-refueling ring supports pact slots through level 3. Other replicas remain manual. Browser untested.
+
+### 38.14
+Six replica spell sources; attunement and infusion-local charges, dawn recharge. Browser untested; target restrictions manual.
+
+### 38.15 regression
+Replica inventory charge counter and manual adjustment; shared debit balance normalization; dawn skips duplicate ordinary charge pool and zero-quantity replicas. 45 test files passed. Full catalog and interactive browser verification pending.
