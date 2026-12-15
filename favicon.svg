@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Чарник">
+  <path fill="#181221" stroke="#E8B451" stroke-width="4" stroke-linejoin="round" d="M32 3.5 58 18.5V45.5L32 60.5 6 45.5V18.5Z"/>
+  <path fill="#593B27" d="M32 6 56 19.8 48 23.4 32 14.5 16 23.4 8 19.8ZM8 44.3l8-3.7 16 9 16-9 8 3.7-24 13.9Z"/>
+  <path fill="none" stroke="#B77B38" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M8 19.8 16 23.4 32 14.5 48 23.4 56 19.8M8 44.3l8-3.7 16 9 16-9 8 3.7M32 6v8.5m0 35.1v8.6"/>
+  <path transform="translate(6.4 6.5) scale(.8)" fill="#FFD47C" d="M20 20h8v9c0 2.4 1.4 3.6 4 3.6 1.5 0 2.9-.3 4-1V20h8v25h-8v-6.5c-1.6.7-3.5 1-5.8 1C23.4 39.5 20 36 20 29.7Z"/>
+</svg>

@@ -144,3 +144,53 @@ Phase 40 revision 5: simplified combat guards and mobile navigation.
 Phase 40 revision 6: legacy tracker action/reaction regression; 64 automated test files passed. Browser verification pending.
 
 Mobile drawer: navigation, account, JSON and PDF below 768px.
+
+Phase 41.1: local backup and recovery.
+
+Phase 42.2: armor eligibility regression fix.
+
+Phase 42 revision 3: LSS prepared spell separation.
+
+Phase 42.4: PDF derived stats and pact slots corrected.
+
+Revision 5: class movement bonuses and zero-quantity weapon AC fix.
+
+Phase 42 revision 6: derived rules audit; see AUDIT.md.
+
+### Phase 42 · revision 7
+Continued 2014 rules audit: multiclass proficiencies, sorcery-created slots, Champion and monk bonuses, paladin aura, death saves, damage/concentration, dragonborn ancestry and Divine Smite. 72 automated test files pass. See AUDIT.md for scope and outstanding verification. This is a development checkpoint, not a final release for user acceptance testing.
+
+### Phase 42 · revision 8
+Unified wizard recovery, Pact Magic conversion to sorcery points, cast-specific summon/object statistics, raw ability checks and initiative, attunement corrections. 74 automated test files, including full-script VM smoke and resource-flow tests. Development checkpoint; browser and final acceptance pending. See AUDIT.md.
+
+### Phase 42 revision 9 (control build)
+Core rules and spell source validation, class resource rollback and rest, Favored Foe progression, one-pass item-spell rendering. 76 Node test files passed, including 300 class/level and 3990 representative multiclass slot cases. See AUDIT.md for scope and open limitations. No manual user testing required for this control build.
+
+### Phase 42 revision 10 (control build)
+Feat/ASI submission safeguards, Constitution and Tough HP accounting, active Defense style and alternative natural AC, unified Moon druid healing with Pact Magic. 77 Node test files pass. See AUDIT.md for scope, legacy feat and repeatable-selection limitations. Not a final release.
+
+### Phase 42 revision 11
+Repeatable Elemental Adept, feat choice validation and grant tracking, bear totem resistance, air genasi and two passive magic item corrections. 79 Node test files passed. See AUDIT.md for limitations.
+
+### Phase 42, revision 12 — summons and LSS projection
+Shared summon eligibility, PHB familiar forms and undead creation limits; stale picker and item summon guards; separate replica charge handling. LSS outer JSON now preserves aggregate hit-dice pools and links uniquely named inventory to the catalog, without guessing ambiguous names. 81 Node regression test files passed. See AUDIT.md for remaining manual mechanics and interoperability limitations. This is an audit checkpoint, not a final release.
+
+### Phase 42 revision 13
+Rest hit-die commit, final HP after infusions, valid attunement counts, zero-quantity charge/infusion guards, expanded character print markup and large-inventory passive lookup. 83 Node test files passed. See AUDIT.md for scope and remaining limitations; this is a development checkpoint, not a certified final release.
+
+### Phase 42 revision 14
+Death-save commit and exhaustion, subclass unlock gates, Desert aura thresholds, Beast natural attacks and tail defense, Starry Archer attack and atomic constellation choice, monk healing and critical dice syntax. 84 Node test files passed. See AUDIT.md for remaining tabletop/manual interactions and unverified external/browser checks. Development checkpoint.
+
+### Phase 42 revision 15
+Stars druid Dragon/Chalice, manual constellation switching, physical resistance, Archdruid use handling, Reliable Talent, Slippery Mind and Silver Tongue. 85 Node test files passed. See AUDIT.md for manual and unverified cases. Control build, not final release.
+
+### Phase 42 revision 16
+Wizard mastery/signature spells, atomic Second Wind, Pact Magic feature payment, manual tabletop inspiration and sneak attack critical dice, actual subclass aliases, and 16 missing PHB spell entries. Added live catalogue reference checks. See AUDIT.md for test coverage and remaining limitations.
+
+Phase 42 revision 17: expanded domain/oath spell tables, LSS spell-source and ID fallback fixes, Moon healing correction, isolated Chromium PDF test. See AUDIT.md for outstanding limits.
+
+Phase 42 revision 18: corrected wearable equipment state; giant-strength belt and resistance ring variants; selected dwarven belt, thievery gloves and archmagi robe bonuses; 88 Node test files and isolated Chromium interaction checks passed. See AUDIT.md for limits and remaining work.
+
+## Итоговая сборка Phase 42, ревизия 19
+
+Подробный статус, покрытие, ограничения и инструкция проверки: [FINAL_AUDIT.md](FINAL_AUDIT.md). Сборка для приёмочного тестирования; Supabase и структура сохранений не изменены.
