@@ -194,3 +194,101 @@ Phase 42 revision 18: corrected wearable equipment state; giant-strength belt an
 ## Итоговая сборка Phase 42, ревизия 19
 
 Подробный статус, покрытие, ограничения и инструкция проверки: [FINAL_AUDIT.md](FINAL_AUDIT.md). Сборка для приёмочного тестирования; Supabase и структура сохранений не изменены.
+
+## Phase 43.1
+Spell deduplication and item bonus review. See AUDIT_43.md. Favicon and SEO retained.
+
+## Phase 44.1
+Expanded item mechanics; see AUDIT_44.md and ITEM_AUTOMATION_AUDIT_44.csv. Full catalog automation is not complete.
+
+Phase 45.1: event-based item damage, selected weapon properties, last-charge rules. See AUDIT_45.md and ITEM_AUTOMATION_AUDIT_45.csv. Full catalog remains open.
+
+
+## Phase 46.1
+Длительность и восстановление предметов, разновидности камня Йоун, условные спасброски, плащ ускользания, дополнительные действия палочек. 94 файла Node-тестов прошли; выборочный Chromium 390 px. Полная автоматизация не завершена. См. AUDIT_46.md и ITEM_AUTOMATION_AUDIT_46.csv.
+
+## Phase 47.1
+Six spell-storage / spell-consumable item records expanded: ring, bottle, reserve Ioun stone, scroll, tattoo, gem. 95 Node test files passed; isolated 390px Chromium scenario passed. See AUDIT_47.md for remaining limitations. Full catalog automation incomplete.
+
+Phase 48.1: cursed item lifecycle, conditional gear locks, armor vulnerability, movement, HP and living armor feeding. See AUDIT_48.md.
+
+
+## Phase 49.1
+Explicit artifact spells/charges, orb control and timed call, talisman and wish depletion, selected passive immunities. See AUDIT_49.md; full catalog coverage not certified.
+
+Phase 50.1: random artifact properties, cube of force, decks, corrected Tarokka spell limits. See AUDIT_50.md. Full catalogue automation remains incomplete.
+
+
+## Phase 51.1
+Последствия карт, сохраняемые ресурсы и контекстные помехи артефактов. 99/99 Node-тестов, изолированный мобильный сценарий Chromium. Полная автоматизация каталога не завершена. См. AUDIT_51.md.
+
+
+## Phase 52.1
+Восемь индивидуальных действий магических предметов, разрешение урона по нескольким целям, отдельный учёт ресурсов. 100 Node-тестов и мобильный сценарий Chromium. Полный каталог не сертифицирован; см. AUDIT_52.md.
+
+Phase 53.1: conditions on tracked non-player targets; see AUDIT_53.md.
+
+Phase 54.1: tabletop-first item actions, optional target tracking, ointment and glue. See AUDIT_54.md.
+
+Phase 55.1: книги повышения характеристик, камни, амулет и масла; см. AUDIT_55.md.
+
+Phase 56.1: tabletop command items, liquid resources, potions, Oil of Sharpness. 104 Node test files passed; see AUDIT_56.md.
+
+### Phase 57.1
+Магические боеприпасы: выбор перед атакой, +1/+2/+3, расход и устное объявление эффектов. См. AUDIT_57.md.
+
+### Phase 58.1
+Магическая экипировка: мантии глаз, звёзд, сияющих цветов, плащ летучей мыши, шлем бдительности. См. AUDIT_58.md.
+
+
+## Phase 59.1
+Плащ летучей мыши: отдельное превращение. Мантия полезных предметов: заплаты и расход. Настольный режим. См. AUDIT_59.md и ITEM_AUTOMATION_AUDIT_59.csv. 107/107 Node-тестов, мобильный Chromium пройден.
+
+
+### Phase 60.1
+Сумка с бобами, наручи летающих кинжалов и амулет защиты от изгнания. Подробности и ограничения: AUDIT_60.md, ITEM_AUTOMATION_AUDIT_60.csv. 108/108 Node-тестов и мобильный сценарий пройдены.
+
+## Phase 61.1
+Ци, контекстные проверки и амулет планов. 109/109 Node-тестов, изолированный мобильный сценарий. Подробности: AUDIT_61.md и ITEM_AUTOMATION_AUDIT_61.csv.
+
+
+## Phase 62.1
+Таран, правление, контроль сферы и талисман. 110/110 Node-тестов; новый мобильный сценарий Chromium пройден. См. AUDIT_62.md и ITEM_AUTOMATION_AUDIT_62.csv.
+
+
+### Phase 63.1
+Жезл щупалец, жезл безопасности и перчатки воровства: настольные действия, таймер, почасовое лечение и проверки. 111/111 Node-тестов, мобильный Chromium. Подробности: AUDIT_63.md.
+
+
+Phase 64.1: жезл возмездия, кольцо затуманивания, отдельный ресурс амулета благочестия. 112/112 файлов Node-тестов; мобильный сценарий пройден. См. AUDIT_64.md.
+
+
+## Phase 65.1
+Механистический амулет, кольцо временного спасения, перчатки ловли душ. 113/113 Node-тестов; Chromium 390 px. См. AUDIT_65.md.
+
+Phase 66.1: перчатки пламенной ярости, кольцо оратора, кольцо защиты разума; 114/114 Node-тестов и мобильный сценарий. Подробности и ограничения: AUDIT_66.md.
+
+Phase 67.1: Живые перчатки, Кольцо отражения заклинаний; 115/115 Node-тестов, мобильный сценарий пройден. См. AUDIT_67.md.
+
+
+Phase 68.1: скорости и контекстные спасброски наручей стремительности, информационные свойства шлема подводных действий, ножного браслета хождения и броши живого существа. См. AUDIT_68.md. 116/116 Node-тестов; мобильный Chromium пройден.
+
+
+### Phase 69.1
+Четыре предмета: эфирный и иллюзорный доспехи, ловящий стрелы и таранный щиты. 117/117 Node-тестов, мобильный Chromium. См. AUDIT_69.md и ITEM_AUTOMATION_AUDIT_69.csv.
+
+
+## Phase 70.1
+Парящий щит, свиток защиты и контекстные свойства трёх колец. Подробности: AUDIT_70.md и ITEM_AUTOMATION_AUDIT_70.csv. 118/118 Node-тестов и мобильный сценарий прошли.
+
+
+## Phase 71.1
+Татуировки просветителя и обвивающей хватки, шапка подводного дыхания, ожерелье адаптации, медальон здоровья. 119/119 Node-тестов и мобильный Chromium пройдены. См. AUDIT_71.md и ITEM_AUTOMATION_AUDIT_71.csv.
+
+
+### Phase 72.1
+Защитные реакции: татуировка Царства Теней, иммунитет броши к Волшебной стреле, подсказки экипировки. 120/120 Node-тестов; мобильный Chromium пройден. См. AUDIT_72.md.
+
+
+## Phase 73.1
+Единый настольный раздел для 901 записи, 41 запись с 53 адресными действиями, дополнительные исправления оружия и брони. См. AUDIT_73.md и ITEM_AUTOMATION_AUDIT_73.csv. Полная сертификация свойств не выполнена.
