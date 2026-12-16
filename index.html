@@ -11,7 +11,7 @@
     // MyChar automatic deployment update check.
     // The version endpoint is requested without browser caching; character data is untouched.
     (() => {
-      const MYCHAR_BUILD_VERSION = '2026.12.10.20';
+      const MYCHAR_BUILD_VERSION = '2026.12.16.78';
       const VERSION_URL = new URL('./version.json', document.baseURI);
       let checking = false;
       async function checkMyCharVersion() {
@@ -168,6 +168,156 @@
       body.mobile-menu-open { overflow:hidden; }
     }
     @media print { #mobileMenuLayer, #mobileMenuToggle { display:none !important; } }
+
+    /* Phase 78: compact shop actions and normalized price labels. */
+    .shop-action-stack78 { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px; }
+    .shop-action-btn78 { display:inline-flex; align-items:center; justify-content:center; width:38px; height:38px; min-width:38px; min-height:38px; padding:0; border-radius:10px; line-height:1; }
+    .shop-action-btn78 i, .shop-action-btn78 svg { width:18px; height:18px; }
+    .shop-action-owned78 { background:var(--accent-soft); color:var(--accent); border-color:var(--accent); }
+    .shop-action-cart78 { color:var(--accent); }
+    .shop-price78 { display:inline-flex; align-items:center; max-width:100%; }
+    @media screen and (max-width:767px) {
+      .shop-action-stack78 { gap:5px; }
+      .shop-action-btn78 { width:36px; height:36px; min-width:36px; min-height:36px; }
+    }
+
+    /* Phase 75: compact mobile hero summary. Desktop retains its existing layout. */
+    .sheet-hero-mobile75 { display:none !important; }
+    .sheet-hero-conditions75 { display:contents; }
+    @media screen and (max-width:767px) {
+      #sheetHero75 { box-sizing:border-box; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,calc(50% - 100px)) 44px 44px; column-gap:6px; row-gap:6px; padding:9px; border-radius:12px; min-width:0; border:1px solid var(--border-color); }
+      #sheetHero75[data-dying="true"] { border-color:#ef4444; }
+      #sheetHero75 * { box-sizing:border-box; }
+      #sheetHero75 > *, #sheetHero75 .sheet-hero-top75 > *, #sheetHero75 .sheet-hero-metrics75 > * { margin-block:0; }
+      #sheetHero75 .sheet-hero-desktop75 { display:none !important; }
+      #sheetHero75 .sheet-hero-mobile75 { display:block !important; }
+      #sheetHero75 .sheet-hero-top75, #sheetHero75 .sheet-hero-metrics75 { display:contents; }
+      #sheetHero75 .sheet-hero-profile75 { position:relative; grid-area:1/1/2/3; min-width:0; align-self:center; }
+      #sheetHero75 .sheet-hero-namebtn75 { display:flex; align-items:center; gap:7px; width:100%; min-width:0; min-height:44px; padding:0; text-align:left; color:inherit; background:none; border:0; }
+      #sheetHero75 .sheet-hero-avatar75 { width:44px; height:44px; flex:0 0 44px; border-radius:9px; display:flex; align-items:center; justify-content:center; border:1px solid var(--accent); overflow:hidden; }
+      #sheetHero75 .sheet-hero-avatar75 img { width:100%; height:100%; object-fit:cover; }
+      #sheetHero75 .sheet-hero-avatar75 svg, #sheetHero75 .sheet-hero-avatar75 i { width:22px; height:22px; flex:none; }
+      #sheetHero75 .sheet-hero-identity75 { flex:1; min-width:0; }
+      #sheetHero75 .sheet-hero-nameline75 { display:flex; flex-wrap:nowrap; align-items:center; gap:3px; min-width:0; }
+      #sheetHero75 .sheet-hero-name75 { font-size:16px; font-weight:700; line-height:20px; margin:0; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+      #sheetHero75 .sheet-hero-nameline75 svg, #sheetHero75 .sheet-hero-nameline75 i { width:12px; height:12px; flex:0 0 12px; }
+      #sheetHero75 .sheet-hero-subline75 { display:flex !important; align-items:center; gap:3px; font-size:10px; line-height:13px; margin-top:1px; min-width:0; }
+      #sheetHero75 .sheet-hero-raceclass75 { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; min-width:0; }
+      #sheetHero75 .sheet-hero-level75 { flex:none; white-space:nowrap; }
+      #sheetHero75 .sheet-hero-ac75 { position:relative; grid-area:1/3/2/4; }
+      #sheetHero75 .sheet-hero-pb75 { grid-area:1/4/2/5; }
+      #sheetHero75 .sheet-hero-badge75 { display:flex; flex-direction:column; align-items:center; justify-content:center; width:44px; height:44px; border:1px solid var(--border-color); border-radius:8px; padding:2px; text-align:center; color:inherit; }
+      #sheetHero75 .sheet-hero-badge75 > :first-child { font-size:10px; line-height:12px; }
+      #sheetHero75 .sheet-hero-badge75 > :last-child { font-size:18px; font-weight:700; line-height:21px; }
+      #sheetHero75 .sheet-hero-hp75 { grid-area:2/1/3/2; min-width:0; width:100%; min-height:38px; padding:5px 0 3px; border:0; border-top:1px solid var(--border-color); border-radius:0; background:transparent; color:inherit; text-align:left; }
+      #sheetHero75 .sheet-hero-hplabel75 { display:flex; justify-content:space-between; align-items:baseline; gap:3px; font-size:11px; line-height:15px; margin:0 0 4px; }
+      #sheetHero75 .sheet-hero-hplabel75 > :last-child { font-size:11px; font-weight:700; text-align:right; min-width:0; overflow-wrap:anywhere; }
+      #sheetHero75 .sheet-hero-hpbar75, #sheetHero75 .sheet-hero-xpbar75 { width:100%; height:6px; border-radius:3px; overflow:hidden; background:var(--bg-elevated); }
+      #sheetHero75 .sheet-hero-hpbar75 > *, #sheetHero75 .sheet-hero-xpbar75 > * { height:100%; border-radius:3px; }
+      #sheetHero75 .sheet-hero-hpbar75 .bg-emerald-500 { background:#22c55e; }
+      #sheetHero75 .sheet-hero-hpbar75 .bg-amber-500 { background:#f59e0b; }
+      #sheetHero75 .sheet-hero-hpbar75 .bg-red-500 { background:#ef4444; }
+      #sheetHero75 .sheet-hero-xp75 { grid-area:2/2/3/5; display:grid; grid-template-columns:minmax(0,1fr) 36px; grid-template-rows:auto 6px; align-content:center; align-items:center; gap:4px 5px; min-width:0; min-height:38px; padding:5px 0 3px; border-top:1px solid var(--border-color); }
+      #sheetHero75 .sheet-hero-xplabel75 { display:flex !important; align-items:baseline; justify-content:space-between; gap:3px; grid-area:1/1/2/2; font-size:10px; line-height:15px; min-width:0; }
+      #sheetHero75 .sheet-hero-xplabel75 > :last-child { text-align:right; overflow-wrap:anywhere; min-width:0; }
+      #sheetHero75 .sheet-hero-xpbar75 { grid-area:2/1/3/2; }
+      #sheetHero75 .sheet-hero-xpbtn75 { grid-area:1/2/3/3; align-self:stretch; min-height:30px; border:1px solid var(--accent); border-radius:6px; padding:0 2px; background:var(--accent-soft); color:var(--accent); font-size:11px; font-weight:700; }
+      #sheetHero75 .sheet-hero-conditions75 { display:none; }
+      #sheetHero75 .sheet-hero-conditions75.has-status { display:flex; flex-wrap:wrap; gap:4px; grid-area:3/1/4/5; min-width:0; }
+      #sheetHero75 .sheet-hero-death75 { color:#fff; background:#b91c1c; border-radius:6px; padding:3px 6px; font-size:10px; font-weight:700; }
+      #sheetHero75 .sheet-hero-menu75, #sheetHero75 .sheet-hero-acmenu75 { position:absolute; top:50px; z-index:40; width:min(288px,calc(100vw - 48px)); padding:12px; border:1px solid var(--border-color); border-radius:12px; box-shadow:0 8px 24px #0005; }
+      #sheetHero75 .sheet-hero-menu75 { left:0; }
+      #sheetHero75 .sheet-hero-acmenu75 { width:min(240px,calc(100vw - 48px)); right:-50px; }
+      #sheetHero75 .sheet-hero-fullprofile75 { overflow-wrap:anywhere; padding:4px 0; }
+      #sheetHero75 button:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+    }
+
+    /* Phase 76: compact mobile sheet controls; desktop markup and actions retained. */
+    .sheet-mobile76 { display:none !important; }
+    .sheet-skill-label76, .sheet-footer-desktop76 { display:contents; }
+    @media screen and (max-width:767px) {
+      #sheetActions76 { position:fixed; z-index:30; bottom:0; left:0; right:0; box-sizing:border-box; border-top:1px solid var(--border-color); padding:6px 12px calc(6px + env(safe-area-inset-bottom, 0px)); }
+      #sheetActions76 .sheet-actions-layout76 { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:0; align-items:center; justify-items:center; overflow:visible; }
+      #sheetActions76 .sheet-actions-group76 { display:contents; }
+      #sheetActions76 .sheet-footer-desktop76 { display:none !important; }
+      #sheetActions76 .sheet-action76 { box-sizing:border-box; display:flex; align-items:center; justify-content:center; width:40px; height:40px; min-width:40px; min-height:40px; padding:0; border:1px solid var(--border-color); border-radius:9px; line-height:1; }
+      #sheetActions76 .sheet-action76.accent-bg { border-color:var(--accent); color:#fff; }
+      #sheetActions76 .sheet-action76 .sheet-mobile76 { display:block !important; width:24px; height:24px; flex:none; }
+      #sheetActions76 .sheet-action76 .sun76 { color:var(--accent); }
+      #sheetActions76 .sheet-action76 .moon76 { color:#a5b4fc; }
+      html[data-theme="light"] #sheetActions76 .moon76, html[data-theme="parchment"] #sheetActions76 .moon76 { color:#4338ca; }
+      #appRoot:has(#sheetActions76) { padding-bottom:calc(68px + env(safe-area-inset-bottom, 0px)); }
+      #sheetStats76 { display:grid; grid-template-columns:minmax(0,1fr); gap:12px; min-width:0; }
+      #sheetStats76 .sheet-stats-left76 { min-width:0; display:grid; gap:12px; }
+      #sheetStats76 .sheet-stats-left76 > *, #sheetStats76 .sheet-skills76 > * { margin-block:0; }
+      #sheetStats76 .sheet-stats-desktop76 { display:none !important; }
+      #sheetStats76 .sheet-mobile76 { display:block !important; }
+      #sheetStats76 .sheet-stats-title76 { display:flex; justify-content:space-between; align-items:center; gap:8px; min-width:0; }
+      #sheetStats76 .sheet-stats-title76 h3 { margin:0; font-size:12px; line-height:18px; font-weight:700; color:var(--text-secondary); text-transform:uppercase; }
+      #sheetStats76 .sheet-stats-title76 button { background:var(--accent-soft); border:0; border-radius:7px; color:var(--accent); padding:5px 10px; font-size:11px; font-weight:600; min-height:28px; }
+      #sheetStats76 .sheet-stats-grid76 { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; margin-top:8px; }
+      #sheetStats76 .sheet-stat76 { box-sizing:border-box; position:relative; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; width:100%; min-width:0; height:78px; padding:5px 3px; background:var(--bg-card); border:1px solid var(--border-color); border-radius:10px; color:var(--text-primary); text-align:center; }
+      #sheetStats76 .sheet-stat-name76 { font-size:clamp(10px,2.8vw,11.5px); line-height:14px; font-weight:600; color:var(--text-secondary); max-width:100%; white-space:nowrap; }
+      #sheetStats76 .sheet-stat-value76 { font-size:26px; line-height:28px; font-weight:800; color:var(--accent); font-variant-numeric:tabular-nums; }
+      #sheetStats76 .sheet-stat-meta76 { display:flex; align-items:center; justify-content:center; gap:3px; font-size:10px; line-height:15px; max-width:100%; }
+      #sheetStats76 .sheet-stat-score76 { display:inline-block; min-width:28px; padding:0 6px; border-radius:4px; background:var(--bg-elevated); font-weight:700; }
+      #sheetStats76 .sheet-stat-check76 { color:var(--text-secondary); white-space:nowrap; }
+      #sheetStats76 .sheet-save76 { height:60px; gap:4px; }
+      #sheetStats76 .sheet-save76 .sheet-stat-value76 { font-size:24px; color:var(--text-primary); }
+      #sheetStats76 .sheet-save76[data-prof="true"] { border-color:var(--accent); }
+      #sheetStats76 .sheet-save76[data-prof="true"] .sheet-stat-value76 { color:var(--accent); }
+      #sheetStats76 .sheet-save-dot76 { width:6px; height:6px; border-radius:50%; background:var(--border-color); flex:none; }
+      #sheetStats76 .sheet-save76[data-prof="true"] .sheet-save-dot76, #sheetStats76 .sheet-save-legend76 .sheet-save-dot76 { background:var(--accent); }
+      #sheetStats76 .sheet-save-label76 { display:flex; align-items:center; justify-content:center; gap:4px; max-width:100%; }
+      #sheetStats76 .sheet-save-legend76 { display:flex; align-items:center; gap:6px; font-size:10px; line-height:16px; color:var(--text-secondary); margin-top:5px; }
+      #sheetStats76 .sheet-stat-penalty76 { color:#f87171; font-size:9px; line-height:11px; position:absolute; bottom:3px; right:3px; }
+      html[data-theme="light"] #sheetStats76 .sheet-stat-penalty76, html[data-theme="parchment"] #sheetStats76 .sheet-stat-penalty76 { color:#b91c1c; }
+      #sheetStats76 .sheet-skills76 { box-sizing:border-box; min-width:0; padding:10px; border:1px solid var(--border-color); border-radius:12px; }
+      #sheetStats76 .sheet-skills-head76 { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; padding-bottom:8px; }
+      #sheetStats76 .sheet-skills-head76 h3 { font-size:14px; margin:0; line-height:20px; }
+      #sheetStats76 .sheet-skill-sort76 { display:flex; gap:4px; flex:none; }
+      #sheetStats76 .sheet-skill-sort76 button { box-sizing:border-box; min-height:26px; font-size:11px; padding:3px 8px; border:1px solid var(--border-color); border-radius:6px; }
+      #sheetStats76 .sheet-skill-row76 { display:grid; grid-template-columns:minmax(0,1fr) 148px; align-items:center; gap:6px; min-height:49px; padding:4px 0; border-bottom:1px solid var(--border-color); box-sizing:border-box; }
+      #sheetStats76 .sheet-skill-row76:last-child { border-bottom:0; }
+      #sheetStats76 .sheet-skill-left76 { display:grid; grid-template-columns:20px minmax(0,1fr); gap:5px; align-items:center; min-width:0; }
+      #sheetStats76 .sheet-skill-label76 { display:flex; flex-direction:column; min-width:0; gap:1px; }
+      #sheetStats76 .sheet-skill-name76 { font-size:11.5px; line-height:13px; font-weight:500; overflow:visible; white-space:normal; text-overflow:clip; overflow-wrap:anywhere; }
+      #sheetStats76 .sheet-skill-ability76 { font-size:9px; line-height:11px; color:var(--text-secondary); }
+      #sheetStats76 .sheet-skill-prof76 { display:flex; justify-content:center; align-items:center; box-sizing:border-box; width:20px; height:20px; padding:0; border-radius:50%; border-width:1px; border-style:solid; font-size:10px; }
+      #sheetStats76 .sheet-skill-buttons76 { display:grid; grid-template-columns:repeat(4,34px); gap:4px; }
+      #sheetStats76 .sheet-skill-buttons76 button { box-sizing:border-box; display:flex; flex-direction:column; align-items:center; justify-content:center; width:34px; min-width:34px; height:34px; padding:0; gap:0; border:1px solid var(--border-color); border-radius:7px; background:var(--bg-elevated); font-size:12px; line-height:14px; font-weight:700; font-variant-numeric:tabular-nums; }
+      #sheetStats76 .sheet-skill-buttons76 button > span { font-size:9px; line-height:9px; }
+      #sheetStats76 .sheet-skill-buttons76 button:first-child { color:#f87171; }
+      #sheetStats76 .sheet-skill-buttons76 button:nth-child(3) { color:#4ade80; }
+      html[data-theme="light"] #sheetStats76 .sheet-skill-buttons76 button:first-child, html[data-theme="parchment"] #sheetStats76 .sheet-skill-buttons76 button:first-child { color:#b91c1c; }
+      html[data-theme="light"] #sheetStats76 .sheet-skill-buttons76 button:nth-child(3), html[data-theme="parchment"] #sheetStats76 .sheet-skill-buttons76 button:nth-child(3) { color:#166534; }
+      #sheetStats76 .sheet-skill-buttons76 button:last-child { color:var(--text-secondary); }
+      #sheetActions76 button:focus-visible, #sheetStats76 button:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+    }
+    @media screen and (max-width:360px) {
+      #sheetStats76 .sheet-skill-row76 { min-height:58px; }
+      #sheetStats76 .sheet-skills76 { padding:8px; }
+      #sheetStats76 .sheet-save-label76 { gap:2px; }
+      #sheetStats76 .sheet-save-dot76 { width:5px; height:5px; }
+    }
+    /* Phase 77: mobile navigation, scroll memory and translucent return control. */
+    #sheetTop77, .battle-icon77, .battle-caption77 { display:none !important; }
+    @media screen and (max-width:767px) {
+      #sheetTabs77 { display:flex; flex-wrap:nowrap; min-width:0; max-width:100%; overflow-x:auto; overscroll-behavior-x:contain; scroll-behavior:auto; }
+      #sheetTabs77 > button { flex:0 0 auto; }
+      #sheetTop77:not([hidden]) { display:flex !important; position:fixed; z-index:31; bottom:calc(59px + env(safe-area-inset-bottom,0px)); left:50%; transform:translateX(-50%); width:44px; height:44px; padding:0; border:0; background:none; align-items:center; justify-content:center; touch-action:manipulation; }
+      #sheetTop77 .top-pill77 { display:flex; align-items:center; justify-content:center; width:34px; height:30px; border-radius:15px; background:color-mix(in srgb,var(--bg-card) 32%,transparent); border:1px solid color-mix(in srgb,var(--text-secondary) 40%,transparent); color:color-mix(in srgb,var(--text-primary) 76%,transparent); }
+      #sheetTop77 svg { width:20px; height:20px; }
+      #sheetTop77:active .top-pill77, #sheetTop77:focus-visible .top-pill77 { background:var(--bg-card); color:var(--accent); }
+      #sheetTop77:focus-visible, .battle-nav40 button:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+      nav.battle-nav40 { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:4px; padding:0; overflow:visible; min-width:0; }
+      .battle-nav40 button { box-sizing:border-box; display:flex; align-items:center; justify-content:center; min-width:0; width:100%; height:44px; min-height:44px; padding:0; border:1px solid var(--border-color); border-radius:9px; color:var(--text-primary); }
+      .battle-nav40 .battle-label77 { display:none; }
+      .battle-nav40 .battle-icon77 { display:block !important; width:24px; height:24px; flex:none; }
+      .battle-nav40 button[aria-current="location"] { background:var(--accent); color:#fff; border-color:var(--accent); }
+      .battle-caption77 { display:block !important; margin-top:5px; font-size:11px; line-height:16px; text-align:center; color:var(--text-secondary); }
+      [id^="battle40-"] { scroll-margin-top:64px; }
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -7460,6 +7610,28 @@
       return { gp: 0, cpExact: 0, isPriceless: true };
     }
 
+    function makeCostOverride78(costText, isPriceless = false) {
+      if (isPriceless) return { costText, costGp: 0, cpExact: 0, isPriceless: true };
+      const parsed = parseItemCostGp(costText);
+      return { costText, costGp: parsed.gp, cpExact: parsed.cpExact, isPriceless: false };
+    }
+
+    const ITEM_COST_OVERRIDES_78 = {
+      494: makeCostOverride78('500 зм'),
+      653: makeCostOverride78('750 зм'),
+      842: makeCostOverride78('1 000 зм'),
+      332: makeCostOverride78('2 501-25 000 зм'),
+      877: makeCostOverride78('50-5 000 зм'),
+      233: makeCostOverride78('501-5 000 зм'),
+      843: makeCostOverride78('Цена по решению мастера', true),
+      924: makeCostOverride78('Бесценный артефакт', true),
+      890: makeCostOverride78('Бесценный артефакт', true)
+    };
+
+    function getItemCostOverride78(richId) {
+      return ITEM_COST_OVERRIDES_78[Number(richId)] || null;
+    }
+
     function mapRichRarity(rar) {
       if (rar === 'Базовый (PHB)') return 'basic';
       if (rar === 'Обычный' || String(rar).startsWith('Обычн')) return 'common';
@@ -7744,6 +7916,7 @@
         if (r) {
           usedRichIds.add(r.id);
           const costInfo = parseItemCostGp(r.cost);
+          const costOverride = getItemCostOverride78(r.id);
           const am = parseArmorMeta(r.n, r.cat, r.par, r.d);
           const wm = parseWeaponMeta(r.n, r.cat, r.par, r.d, phbWeaponByName);
           return {
@@ -7753,10 +7926,10 @@
             richId: r.id,
             cat: r.cat,
             par: r.par,
-            costText: r.cost !== '—' ? r.cost : `${leg.costGp} зм`,
-            costGp: leg.costGp !== undefined ? leg.costGp : costInfo.gp,
-            cpExact: Math.round((leg.costGp !== undefined ? leg.costGp : costInfo.gp) * 100),
-            isPriceless: false,
+            costText: costOverride?.costText ?? (r.cost !== '—' ? r.cost : `${leg.costGp} зм`),
+            costGp: costOverride ? costOverride.costGp : (leg.costGp !== undefined ? leg.costGp : costInfo.gp),
+            cpExact: costOverride ? costOverride.cpExact : Math.round((leg.costGp !== undefined ? leg.costGp : costInfo.gp) * 100),
+            isPriceless: costOverride ? costOverride.isPriceless : false,
             rarityLabel: r.rar,
             richDesc: r.d || [],
             desc: leg.desc || (r.d && r.d[0]) || r.par || leg.subCategory
@@ -7776,6 +7949,7 @@
 
       const richEntries = RICH_ITEMS_RAW.filter(r => !usedRichIds.has(r.id)).map(r => {
         const costInfo = parseItemCostGp(r.cost);
+        const costOverride = getItemCostOverride78(r.id);
         const staff43=STAFF_WEAPON_IDS43.includes(r.id),mace43=MACE_WEAPON_IDS43.includes(r.id);
         const am = (staff43||mace43||r.id===77)?{armorType:null,baseAc:null,strReq:0,stealthDisadv:false,isMetal:false}:parseArmorMeta(r.n, r.cat, r.par, r.d);
         const wm = staff43?{weaponClass:'simple',damageFormula:'1d6',versatileFormula:'1d8',damageType:'дробящий',isRanged:false}:mace43?{weaponClass:'simple',damageFormula:'1d6',damageType:'дробящий',isRanged:false}:parseWeaponMeta(r.n, r.cat, r.par, r.d, phbWeaponByName);
@@ -7787,10 +7961,10 @@
           cat: r.cat,
           subCategory: r.cat,
           par: r.par,
-          costText: r.cost,
-          costGp: costInfo.gp,
-          cpExact: costInfo.cpExact,
-          isPriceless: costInfo.isPriceless,
+          costText: costOverride?.costText ?? r.cost,
+          costGp: costOverride ? costOverride.costGp : costInfo.gp,
+          cpExact: costOverride ? costOverride.cpExact : costInfo.cpExact,
+          isPriceless: costOverride ? costOverride.isPriceless : costInfo.isPriceless,
           rarity: mapRichRarity(r.rar),
           rarityLabel: r.rar,
           attunement: Boolean(r.att),
@@ -7832,6 +8006,40 @@
     // 2. MATH & RULES ENGINE
     // =========================================================================
     const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+    function formatCostGp78(gp) {
+      const num = Number(gp || 0);
+      if (!Number.isFinite(num) || num <= 0) return '0 зм';
+      const fixed = Math.abs(num - Math.round(num)) < 1e-9 ? String(Math.round(num)) : String(Number(num.toFixed(num < 1 ? 2 : 1))).replace(/\.0$/, '');
+      const parts = fixed.split('.');
+      parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+      return parts.join('.') + ' зм';
+    }
+
+    function getCompactCostDisplay78(it) {
+      const raw = String(it?.costText || '').replace(/\s+/g, ' ').trim();
+      if (raw) {
+        const compactEnough = raw.length <= 40;
+        const looksLikeCost = /(мм|см|эм|зм|пм)/i.test(raw);
+        const explicitLabel = /бесцен|цена по/i.test(raw);
+        if ((compactEnough && looksLikeCost) || explicitLabel) return raw;
+      }
+      if (!it?.isPriceless && Number(it?.costGp || 0) > 0) return formatCostGp78(it.costGp);
+      return raw && raw.length <= 40 ? raw : 'Цена не указана';
+    }
+
+    function renderShopActionButtons78(it, hasIt) {
+      const addTitle = hasIt ? 'Уже есть у героя' : 'Добавить герою';
+      const buttons = [
+        `<button onclick="handleShopAction('${it.id}','add')" class="shop-action-btn78 ${hasIt ? 'shop-action-owned78' : 'surface border'}" title="${addTitle}" aria-label="${addTitle}"><i data-lucide="${hasIt ? 'check' : 'user-plus'}" class="w-4 h-4"></i></button>`
+      ];
+      if (!it.isPriceless) {
+        buttons.push(`<button onclick="handleShopAction('${it.id}','cart')" class="shop-action-btn78 surface border shop-action-cart78" title="В корзину" aria-label="В корзину"><i data-lucide="shopping-cart" class="w-4 h-4"></i></button>`);
+        buttons.push(`<button onclick="handleShopAction('${it.id}','buy')" class="shop-action-btn78 accent-bg" title="Купить" aria-label="Купить"><i data-lucide="coins" class="w-4 h-4"></i></button>`);
+      }
+      return `<div class="shop-action-stack78 shrink-0">${buttons.join('')}</div>`;
+    }
+
     const getMod = (score) => Math.floor((Number(score || 10) - 10) / 2);
     const fmtMod = (m) => (m >= 0 ? `+${m}` : `${m}`);
     const getPB = (level) => 2 + Math.floor((Math.max(1, Number(level || 1)) - 1) / 4);
@@ -11137,7 +11345,18 @@ function computeDerived(char) {
     // =========================================================================
     // 5. MAIN RENDERER & ROUTING
     // =========================================================================
+    // Runtime-only UI state: never included in character saves or cloud payloads.
+    let sheetTabScroll77=0, sheetTabOwner77=null, battleCurrent77='health';
+    const BATTLE_NAV77=[['health','Здоровье','<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/><path d="M3 11h5l2-4 3 8 2-4h6"/>'],['weapons','Атаки','<path d="m14.5 17.5 3 3m-2-2 2-2M3 3l5 .7 11 11-3.3 3.3L4 7 3 3Zm14 0 4 0-.7 5-5 5M3 21l5-5m-6 2 4 4M9 15l-4 4"/>'],['magic','Магия','<path d="m15 4 5 5L8 21l-5-5L15 4ZM12 7l5 5M5 3v4M3 5h4M20 14v4m-2-2h4M18 1v3m-1.5-1.5h3"/>'],['resources','Ресурсы','<rect x="2" y="6" width="19" height="12" rx="2"/><path d="M23 10v4m-11-6-4 5h4l-1 3 5-6h-4l1-2"/>'],['summons','Призывы','<ellipse cx="5" cy="8" rx="2" ry="3"/><ellipse cx="10" cy="5" rx="2" ry="3"/><ellipse cx="15" cy="5" rx="2" ry="3"/><ellipse cx="20" cy="8" rx="2" ry="3"/><path d="M12 12c-2.7 0-3.7 2.7-5.8 4.4-2.5 2-.8 5.1 2.3 4.5l3.5-1 3.5 1c3.1.6 4.8-2.5 2.3-4.5C15.7 14.7 14.7 12 12 12Z"/>'],['conditions','Состояния','<path d="M12 2 3 6v6c0 5.2 4.2 8.6 9 10 4.8-1.4 9-4.8 9-10V6l-9-4ZM12 7v6m0 4h.01"/>']];
+    function mobileNav77(){return typeof window.matchMedia==='function'&&window.matchMedia('(max-width:767px)').matches;}
+    function captureSheetNav77(){const n=document.getElementById('sheetTabs77');if(n&&mobileNav77()&&n.dataset){sheetTabOwner77=n.dataset.owner;sheetTabScroll77=n.scrollLeft||0;}if(state.activeRoute==='sheet'&&sheetTabOwner77!==String(state.activeCharacterId)){sheetTabOwner77=String(state.activeCharacterId);sheetTabScroll77=0;battleCurrent77='health';}}
+    function restoreSheetNav77(){const n=document.getElementById('sheetTabs77');if(n&&mobileNav77()&&n.dataset?.owner===sheetTabOwner77)n.scrollLeft=sheetTabScroll77;updateSheetTop77();}
+    function updateSheetTop77(){const b=document.getElementById('sheetTop77');if(b)b.hidden=!(mobileNav77()&&state.activeRoute==='sheet'&&(window.scrollY||0)>300);}
+    function returnSheetTop77(){if(typeof window.scrollTo==='function')window.scrollTo({top:0,behavior:window.matchMedia?.('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});}
+    function jumpBattle77(id){const target=document.getElementById('battle40-'+id);if(!target)return;const mobile=mobileNav77();if(mobile){battleCurrent77=id;const nav=document.querySelector('.battle-nav40');nav?.querySelectorAll('button[data-battle77]').forEach(b=>{if(b.dataset.battle77===id)b.setAttribute('aria-current','location');else b.removeAttribute('aria-current');});const label=document.getElementById('battleCaption77');if(label)label.textContent=BATTLE_NAV77.find(x=>x[0]===id)?.[1]||'';}target.scrollIntoView({block:'start',behavior:mobile&&window.matchMedia?.('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});}
+    if(typeof window.addEventListener==='function'){window.addEventListener('scroll',updateSheetTop77,{passive:true});window.addEventListener('resize',updateSheetTop77,{passive:true});}
     function render() {
+      captureSheetNav77();
       const wearChar58=typeof getActiveChar==='function'?getActiveChar():null;if(wearChar58&&typeof pruneWear58==='function')pruneWear58(wearChar58);if(wearChar58&&typeof pruneSoul65==='function')pruneSoul65(wearChar58);if(wearChar58&&typeof pruneTable73==='function')pruneTable73(wearChar58);
       normalizeSpellReferences43();
       for (const c of state.characters || []) {
@@ -11167,6 +11386,7 @@ function computeDerived(char) {
         default: root.innerHTML = renderHeroes();
       }
       if (window.lucide) lucide.createIcons();
+      restoreSheetNav77();
     }
 
     document.getElementById('mainNav').addEventListener('click', (e) => { const btn = e.target.closest('.nav-btn'); if (btn) { state.activeRoute = btn.dataset.nav; render(); } });
@@ -12269,26 +12489,28 @@ function computeDerived(char) {
 
       return `
         <div class="space-y-4">
-          <div class="card border rounded-2xl p-4 shadow-sm space-y-3 ${isDying ? 'border-red-500 bg-red-950/20' : ''}">
-            <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
-              <div class="relative">
-                <button onclick="state.sheetHeaderMenuOpen=!state.sheetHeaderMenuOpen;state.acPopoverOpen=false;render()" class="flex items-center gap-3.5 text-left group">
-                  <div class="w-12 h-12 rounded-2xl accent-soft flex items-center justify-center border border-[var(--accent)]/30 shrink-0 overflow-hidden">
+          <div id="sheetHero75" data-dying="${isDying}" class="card border rounded-2xl p-4 shadow-sm space-y-3 ${isDying ? 'border-red-500 bg-red-950/20' : ''}">
+            <div class="sheet-hero-top75 flex flex-col md:flex-row md:items-center justify-between gap-3">
+              <div class="sheet-hero-profile75 relative">
+                <button onclick="state.sheetHeaderMenuOpen=!state.sheetHeaderMenuOpen;state.acPopoverOpen=false;render()" aria-expanded="${!!state.sheetHeaderMenuOpen}" aria-label="Профиль: ${esc(char.name)}" class="sheet-hero-namebtn75 flex items-center gap-3.5 text-left group">
+                  <div class="sheet-hero-avatar75 w-12 h-12 rounded-2xl accent-soft flex items-center justify-center border border-[var(--accent)]/30 shrink-0 overflow-hidden">
                     ${char.avatarUrl ? `<img src="${esc(char.avatarUrl)}" alt="${esc(char.name)}" class="w-full h-full object-cover" style="transform:scale(${char.avatarZoom || 1})" />` : `<i data-lucide="user" class="w-6 h-6 accent-text"></i>`}
                   </div>
-                  <div>
-                    <div class="flex flex-wrap items-center gap-2">
-                      <h1 class="text-xl font-bold group-hover:text-[var(--accent)] transition">${esc(char.name)}</h1>
+                  <div class="sheet-hero-identity75">
+                    <div class="sheet-hero-nameline75 flex flex-wrap items-center gap-2">
+                      <h1 class="sheet-hero-name75 text-xl font-bold group-hover:text-[var(--accent)] transition">${esc(char.name)}</h1>
                       <i data-lucide="chevron-down" class="w-4 h-4 text-muted"></i>
-                      ${isDying ? `<span class="text-xs px-2.5 py-0.5 rounded-full bg-red-600 text-white font-bold animate-pulse">${char.stabilized ? 'СТАБИЛИЗИРОВАН' : `ПРИ СМЕРТИ 0 / ${effMaxHp} HP`}</span>` : `<span class="text-xs px-2 py-0.5 rounded-full elevated border text-muted">${esc(char.alignment)}</span>`}
+                      ${isDying ? `<span class="sheet-hero-desktop75 text-xs px-2.5 py-0.5 rounded-full bg-red-600 text-white font-bold animate-pulse">${char.stabilized ? 'СТАБИЛИЗИРОВАН' : `ПРИ СМЕРТИ 0 / ${effMaxHp} HP`}</span>` : `<span class="sheet-hero-desktop75 text-xs px-2 py-0.5 rounded-full elevated border text-muted">${esc(char.alignment)}</span>`}
                     </div>
-                    <div class="text-sm text-muted">${esc(race.name)}${char.subraceName ? ` (${esc(char.subraceName)})` : ''} · ${(char.classes || []).map(c => `${CLASSES_DATA.find(x => x.id === c.classId)?.shortName || c.classId} ${c.level}`).join(' / ')}</div>
+                    <div class="sheet-hero-desktop75 text-sm text-muted">${esc(race.name)}${char.subraceName ? ` (${esc(char.subraceName)})` : ''} · ${(char.classes || []).map(c => `${CLASSES_DATA.find(x => x.id === c.classId)?.shortName || c.classId} ${c.level}`).join(' / ')}</div>
+                    <div class="sheet-hero-mobile75 sheet-hero-subline75 text-muted"><span class="sheet-hero-raceclass75">${esc(race.name)} · ${(char.classes || []).map(c => esc(CLASSES_DATA.find(x => x.id === c.classId)?.shortName || c.classId)).join(' / ')}</span><span class="sheet-hero-level75">${d.level} ур.</span></div>
                   </div>
                 </button>
                 ${state.sheetHeaderMenuOpen ? `
-                  <div class="absolute left-0 top-14 z-40 w-72 card border rounded-2xl shadow-2xl p-3 space-y-3 text-xs">
+                  <div class="sheet-hero-menu75 absolute left-0 top-14 z-40 w-72 card border rounded-2xl shadow-2xl p-3 space-y-3 text-xs">
                     <div class="space-y-1.5">
                       <div class="text-[10px] font-bold uppercase text-muted">Профиль и кастомизация</div>
+                      <div class="sheet-hero-mobile75 sheet-hero-fullprofile75"><strong>${esc(char.name)}</strong><div class="text-muted">${esc(race.name)}${char.subraceName ? ` (${esc(char.subraceName)})` : ''} · ${(char.classes || []).map(c => `${esc(CLASSES_DATA.find(x => x.id === c.classId)?.shortName || c.classId)} ${c.level}`).join(' / ')} · ${d.level} ур.</div><div class="text-muted">${esc(char.alignment || '')}</div></div>
                       <button onclick="state.sheetHeaderMenuOpen=false;openAvatarModal()" class="w-full text-left px-2.5 py-1.5 rounded-lg elevated hover:border-[var(--accent)] border flex items-center gap-2"><i data-lucide="image" class="w-3.5 h-3.5 accent-text"></i> Изменить аватар</button>
                       <button onclick="state.sheetHeaderMenuOpen=false;openProfileEditModal()" class="w-full text-left px-2.5 py-1.5 rounded-lg elevated hover:border-[var(--accent)] border flex items-center gap-2"><i data-lucide="edit-3" class="w-3.5 h-3.5 accent-text"></i> Имя и мировоззрение</button>
                     </div>
@@ -12308,20 +12530,23 @@ function computeDerived(char) {
                   </div>
                 ` : ''}
               </div>
-              <div class="flex items-center gap-2 flex-wrap">
+              <div class="sheet-hero-metrics75 flex items-center gap-2 flex-wrap">
+                <div class="sheet-hero-conditions75${isDying || (char.conditions || []).some(id => CONDITIONS_LIST.some(x => x.id === id)) || char.exhaustion > 0 ? ' has-status' : ''}">
+                ${isDying ? `<span class="sheet-hero-mobile75 sheet-hero-death75">${char.stabilized ? 'СТАБИЛИЗИРОВАН' : 'ПРИ СМЕРТИ'}</span>` : ''}
                 ${(char.conditions || []).map(cId => {
                   const cn = CONDITIONS_LIST.find(x => x.id === cId);
                   return cn ? `<span class="text-[10px] px-2 py-1 rounded-lg bg-amber-500/20 text-amber-300 font-bold border border-amber-500/30">${esc(cn.name)}</span>` : '';
                 }).join('')}
                 ${char.exhaustion > 0 ? `<span class="text-[10px] px-2 py-1 rounded-lg bg-red-500/20 text-red-300 font-bold border border-red-500/30">Ист. ${char.exhaustion}</span>` : ''}
-                <div class="elevated border rounded-xl px-3 py-1.5 text-center"><div class="text-[10px] text-muted uppercase">БМ</div><div class="font-bold text-sm">+${d.pb}</div></div>
-                <div class="relative">
-                  <button onclick="state.acPopoverOpen=!state.acPopoverOpen;state.sheetHeaderMenuOpen=false;render()" class="elevated border hover:border-[var(--accent)] rounded-xl px-3 py-1.5 text-center transition">
+                </div>
+                <div class="sheet-hero-pb75 sheet-hero-badge75 elevated border rounded-xl px-3 py-1.5 text-center"><div class="text-[10px] text-muted uppercase">БМ</div><div class="font-bold text-sm">+${d.pb}</div></div>
+                <div class="sheet-hero-ac75 relative">
+                  <button onclick="state.acPopoverOpen=!state.acPopoverOpen;state.sheetHeaderMenuOpen=false;render()" aria-label="КД ${d.ac}, формула" aria-expanded="${!!state.acPopoverOpen}" class="sheet-hero-badge75 elevated border hover:border-[var(--accent)] rounded-xl px-3 py-1.5 text-center transition">
                     <div class="text-[10px] text-muted uppercase">КД ▾</div>
                     <div class="font-bold text-sm">${d.ac}</div>
                   </button>
                   ${state.acPopoverOpen ? `
-                    <div class="absolute right-0 top-14 z-40 w-60 card border rounded-2xl shadow-2xl p-3 space-y-2 text-xs">
+                    <div class="sheet-hero-acmenu75 absolute right-0 top-14 z-40 w-60 card border rounded-2xl shadow-2xl p-3 space-y-2 text-xs">
                       <div class="font-bold uppercase text-[10px] text-muted">Формула КД</div>
                       <div class="space-y-1">
                         ${(d.acBreakdown || []).map(part => `<div class="flex justify-between"><span>${esc(part.label)}</span><span class="font-bold accent-text">${esc(part.value)}</span></div>`).join('')}
@@ -12330,38 +12555,40 @@ function computeDerived(char) {
                     </div>
                   ` : ''}
                 </div>
-                <button onclick="state.activeSheetTab='combat';render()" class="elevated border rounded-xl px-3 py-1.5 text-left min-w-[140px]">
-                  <div class="flex items-center justify-between text-xs mb-1"><span class="text-muted">ХП</span><span class="font-bold">${char.hp.current} / ${effMaxHp}${char.hp.maxHpPenalty ? ` <span class="text-red-400">(-${char.hp.maxHpPenalty})</span>` : ''}</span></div>
-                  <div class="w-full h-1.5 rounded-full bg-black/30 overflow-hidden"><div class="h-full ${hpColor}" style="width:${hpPct}%"></div></div>
+                <button onclick="state.activeSheetTab='combat';render()" aria-label="ХП ${char.hp.current} из ${effMaxHp}, открыть бой" class="sheet-hero-hp75 elevated border rounded-xl px-3 py-1.5 text-left min-w-[140px]">
+                  <div class="sheet-hero-hplabel75 flex items-center justify-between text-xs mb-1"><span class="text-muted">ХП</span><span class="font-bold">${char.hp.current} / ${effMaxHp}${char.hp.maxHpPenalty ? ` <span class="text-red-400">(-${char.hp.maxHpPenalty})</span>` : ''}</span></div>
+                  <div class="sheet-hero-hpbar75 w-full h-1.5 rounded-full bg-black/30 overflow-hidden"><div class="h-full ${hpColor}" style="width:${hpPct}%"></div></div>
                 </button>
               </div>
             </div>
-            <div class="flex items-center gap-3 text-xs">
-              <span class="font-semibold shrink-0">Ур. ${d.level}</span>
-              <div class="flex-1 h-2 rounded-full elevated overflow-hidden"><div class="h-full accent-bg" style="width:${xpPct}%"></div></div>
-              <span class="text-muted shrink-0">${char.xp} / ${nextXp} XP</span>
-              <button onclick="openAddXpModal()" class="text-xs accent-text font-semibold">+XP</button>
+            <div class="sheet-hero-xp75 flex items-center gap-3 text-xs">
+              <span class="sheet-hero-desktop75 font-semibold shrink-0">Ур. ${d.level}</span>
+              <div class="sheet-hero-xpbar75 flex-1 h-2 rounded-full elevated overflow-hidden"><div class="h-full accent-bg" style="width:${xpPct}%"></div></div>
+              <span class="sheet-hero-desktop75 text-muted shrink-0">${char.xp} / ${nextXp} XP</span>
+              <div class="sheet-hero-mobile75 sheet-hero-xplabel75"><span class="text-muted">XP</span><span>${d.level >= 20 ? `${Number(char.xp || 0).toLocaleString('ru-RU')} · макс.` : `${Number(char.xp || 0).toLocaleString('ru-RU')} / ${nextXp.toLocaleString('ru-RU')}`}</span></div>
+              <button onclick="openAddXpModal()" class="sheet-hero-xpbtn75 text-xs accent-text font-semibold">+XP</button>
             </div>
           </div>
 
-          <div class="flex gap-1.5 overflow-x-auto pb-1">${tabs.map(t => {
+          <div id="sheetTabs77" data-owner="${esc(char.id)}" class="flex gap-1.5 overflow-x-auto pb-1">${tabs.map(t => {
             const hasHpPending = t.id === 'bonuses' && (char.hpPendingLevels || []).length > 0;
             return `<button onclick="state.activeSheetTab='${t.id}';render()" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-medium border flex items-center gap-1.5 whitespace-nowrap ${state.activeSheetTab === t.id ? 'accent-bg border-transparent' : hasHpPending ? 'border-amber-400/80 bg-amber-500/15 text-amber-200 shadow-[0_0_12px_rgba(245,158,11,0.35)]' : 'surface text-muted'}"><i data-lucide="${t.icon}" class="w-4 h-4"></i><span>${t.label}</span>${hasHpPending ? `<span class="px-1.5 py-0.5 rounded-full bg-amber-400 text-black text-[10px] font-black animate-pulse">ХП!</span>` : ''}</button>`;
           }).join('')}</div>
           <div>${tabBody}</div>
         </div>
 
-        <div class="fixed bottom-0 left-0 right-0 z-30 surface border-t px-3 sm:px-6 py-2.5">
-          <div class="max-w-7xl mx-auto flex items-center justify-between gap-2 overflow-x-auto">
-            <div class="flex items-center gap-2">
-              <button onclick="saveState();showToast('Сохранено', 'success')" class="elevated border px-3 py-1.5 rounded-xl text-xs font-medium flex items-center gap-1.5"><i data-lucide="save" class="w-3.5 h-3.5"></i> Сохранить</button>
+        <button id="sheetTop77" type="button" hidden aria-label="Наверх страницы" title="Наверх страницы" onclick="returnSheetTop77()"><span class="top-pill77"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5m-6 6 6-6 6 6"/></svg></span></button>
+        <div id="sheetActions76" class="fixed bottom-0 left-0 right-0 z-30 surface border-t px-3 sm:px-6 py-2.5">
+          <div class="sheet-actions-layout76 max-w-7xl mx-auto flex items-center justify-between gap-2 overflow-x-auto">
+            <div class="sheet-actions-group76 flex items-center gap-2">
+              <button onclick="saveState();showToast('Сохранено', 'success')" aria-label="Сохранить" title="Сохранить" class="sheet-action76 elevated border px-3 py-1.5 rounded-xl text-xs font-medium flex items-center gap-1.5"><span class="sheet-footer-desktop76"><i data-lucide="save" class="w-3.5 h-3.5"></i> Сохранить</span><svg class="sheet-mobile76 save76" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3h13l4 4v13a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z"/><path d="M7 3v6h10V3M7 21v-7h10v7m-3-16v2"/></svg></button>
               <button onclick="exportCharacterJson('${esc(char.id)}')" class="desktop-export elevated border px-3 py-1.5 rounded-xl text-xs font-medium flex items-center gap-1.5"><i data-lucide="download" class="w-3.5 h-3.5"></i> Экспорт JSON · LSS</button>
               <button onclick="openPrintBundleModal()" class="desktop-export elevated border px-3 py-1.5 rounded-xl text-xs font-medium flex items-center gap-1.5"><i data-lucide="printer" class="w-3.5 h-3.5 text-amber-400"></i> Скачать PDF</button>
             </div>
-            <div class="flex items-center gap-2">
-              <button onclick="openDawn3812()" class="elevated border px-3 py-1.5 rounded-xl text-xs font-semibold">☀ Рассвет</button>
-              <button onclick="openRestModal()" class="elevated border px-3.5 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5"><i data-lucide="moon" class="w-3.5 h-3.5 text-indigo-400"></i> Отдых</button>
-              <button onclick="openLevelUpModal()" class="accent-bg px-3.5 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5"><i data-lucide="arrow-up-circle" class="w-3.5 h-3.5"></i> Повысить ур.</button>
+            <div class="sheet-actions-group76 flex items-center gap-2">
+              <button onclick="openDawn3812()" aria-label="Рассвет" title="Рассвет" class="sheet-action76 elevated border px-3 py-1.5 rounded-xl text-xs font-semibold"><span class="sheet-footer-desktop76">☀ Рассвет</span><svg class="sheet-mobile76 sun76" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/></svg></button>
+              <button onclick="openRestModal()" aria-label="Отдых" title="Отдых" class="sheet-action76 elevated border px-3.5 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5"><span class="sheet-footer-desktop76"><i data-lucide="moon" class="w-3.5 h-3.5 text-indigo-400"></i> Отдых</span><svg class="sheet-mobile76 moon76" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.9 13.35A9 9 0 1 1 10.65 3.1a7 7 0 0 0 10.25 10.25Z"/></svg></button>
+              <button onclick="openLevelUpModal()" aria-label="Повысить уровень" title="Повысить уровень" class="sheet-action76 accent-bg px-3.5 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5"><span class="sheet-footer-desktop76"><i data-lucide="arrow-up-circle" class="w-3.5 h-3.5"></i> Повысить ур.</span><svg class="sheet-mobile76 level76" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 10 8-8 8 8M4 20l8-8 8 8"/></svg></button>
             </div>
           </div>
         </div>
@@ -12383,10 +12610,10 @@ function computeDerived(char) {
     function renderSheetStats(char, d) {
       const sortedSkills = [...SKILLS].sort((a, b) => state.skillSort === 'alpha' ? a.name.localeCompare(b.name, 'ru') : a.ability.localeCompare(b.ability));
       return `
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
-          <div class="lg:col-span-5 space-y-4">
-            <div class="flex items-center justify-between"><h3 class="font-bold text-sm uppercase text-muted">Характеристики</h3><button onclick="openStatsEditorModal()" class="text-xs accent-text font-semibold hover:underline">Редактор статов и спасбросков</button></div>
-            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-2 gap-3">
+        <div id="sheetStats76" class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+          <div class="sheet-stats-left76 lg:col-span-5 space-y-4">
+            <div class="sheet-stats-desktop76 flex items-center justify-between"><h3 class="font-bold text-sm uppercase text-muted">Характеристики</h3><button onclick="openStatsEditorModal()" class="text-xs accent-text font-semibold hover:underline">Редактор статов и спасбросков</button></div>
+            <div class="sheet-stats-desktop76 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-2 gap-3">
               ${ABILITIES.map(a => {
                 const score = d.effectiveAbilities[a.key]; const mod = d.mods[a.key]; const save = d.savingThrows[a.key];
                 return `
@@ -12398,6 +12625,19 @@ function computeDerived(char) {
                 `;
               }).join('')}
             </div>
+            <section class="sheet-mobile76" aria-label="Характеристики">
+              <div class="sheet-stats-title76"><h3>Характеристики</h3><button onclick="openStatsEditorModal()" aria-label="Редактор характеристик и спасбросков">Редактор</button></div>
+              <div class="sheet-stats-grid76" data-grid="abilities">
+                ${ABILITIES.map(a=>{const check=genericCheck4208(char,d,a.key),mod=d.mods[a.key],score=d.effectiveAbilities[a.key],penalty=d.nonProfArmorPenalty&&['STR','DEX'].includes(a.key);return `<button class="sheet-stat76" data-ability="${a.key}" onclick="showRollModal('Проверка: ${a.name}', '1d20${fmtMod(check)}', '${penalty?'disadvantage':'normal'}', true)" aria-label="Проверка: ${a.name}, ${fmtMod(check)}, значение ${score}${penalty?', помеха':''}"><span class="sheet-stat-name76">${a.name}</span><strong class="sheet-stat-value76">${fmtMod(mod)}</strong><span class="sheet-stat-meta76"><span class="sheet-stat-score76">${score}</span>${check!==mod?`<span class="sheet-stat-check76">Пр. ${fmtMod(check)}</span>`:''}</span>${penalty?'<span class="sheet-stat-penalty76" title="Помеха: нет владения бронёй/щитом">П−</span>':''}</button>`;}).join('')}
+              </div>
+            </section>
+            <section class="sheet-mobile76" aria-label="Спасброски">
+              <div class="sheet-stats-title76"><h3>Спасброски</h3></div>
+              <div class="sheet-stats-grid76" data-grid="saves">
+                ${ABILITIES.map(a=>{const save=d.savingThrows[a.key],penalty=d.nonProfArmorPenalty&&['STR','DEX'].includes(a.key);return `<button class="sheet-stat76 sheet-save76" data-ability="${a.key}" data-prof="${!!save.prof}" onclick="showRollModal('Спасбросок: ${a.name}', '1d20${fmtMod(save.mod)}', '${penalty?'disadvantage':'normal'}', true)" aria-label="Спасбросок: ${a.name}, ${fmtMod(save.mod)}${save.prof?', владение':''}${penalty?', помеха':''}"><span class="sheet-save-label76"><span class="sheet-save-dot76" aria-hidden="true"></span><span class="sheet-stat-name76">${a.name}</span></span><strong class="sheet-stat-value76">${fmtMod(save.mod)}</strong>${penalty?'<span class="sheet-stat-penalty76">П−</span>':''}</button>`;}).join('')}
+              </div>
+              <div class="sheet-save-legend76"><span class="sheet-save-dot76" aria-hidden="true"></span>Владение спасброском</div>
+            </section>
             <div class="card border rounded-2xl p-4 space-y-3">
               <h3 class="font-bold text-sm">Пассивные чувства</h3>
               <div class="grid grid-cols-3 gap-2 text-center">
@@ -12407,26 +12647,26 @@ function computeDerived(char) {
               </div>
             </div>
           </div>
-          <div class="lg:col-span-7 card border rounded-2xl p-4 space-y-3">
-            <div class="flex items-center justify-between">
-              <div><h3 class="font-bold text-base">Навыки (18)</h3><div class="text-[11px] text-muted">Клик: Влад./Эксперт. · П-/П+: Помеха/Преим. · +Мод: свой модификатор</div></div>
-              <div class="flex gap-1"><button onclick="state.skillSort='alpha';render()" class="px-2.5 py-1 rounded-lg text-xs border ${state.skillSort === 'alpha' ? 'accent-bg border-transparent' : 'elevated text-muted'}">А–Я</button><button onclick="state.skillSort='stat';render()" class="px-2.5 py-1 rounded-lg text-xs border ${state.skillSort === 'stat' ? 'accent-bg border-transparent' : 'elevated text-muted'}">По статам</button></div>
+          <div class="sheet-skills76 lg:col-span-7 card border rounded-2xl p-4 space-y-3">
+            <div class="sheet-skills-head76 flex items-center justify-between">
+              <div><h3 class="font-bold text-base">Навыки (18)</h3><div class="sheet-stats-desktop76 text-[11px] text-muted">Клик: Влад./Эксперт. · П-/П+: Помеха/Преим. · +Мод: свой модификатор</div></div>
+              <div class="sheet-skill-sort76 flex gap-1"><button onclick="state.skillSort='alpha';render()" class="px-2.5 py-1 rounded-lg text-xs border ${state.skillSort === 'alpha' ? 'accent-bg border-transparent' : 'elevated text-muted'}">А–Я</button><button onclick="state.skillSort='stat';render()" class="px-2.5 py-1 rounded-lg text-xs border ${state.skillSort === 'stat' ? 'accent-bg border-transparent' : 'elevated text-muted'}">По статам</button></div>
             </div>
             <div class="divide-y divide-[var(--border-color)]">
               ${sortedSkills.map(sk => {
                 const info = d.skills[sk.id]; const ab = ABILITIES.find(x => x.key === sk.ability);
                 const skArmorDisadv = d.nonProfArmorPenalty && (sk.ability === 'STR' || sk.ability === 'DEX');
                 return `
-                  <div class="py-2 flex items-center justify-between gap-2 text-sm">
-                    <div class="flex items-center gap-2 min-w-0">
-                      <button onclick="cycleSkillProf('${sk.id}')" class="w-5 h-5 rounded-full border flex items-center justify-center text-[10px] font-bold shrink-0 ${info.exp ? 'bg-amber-500 text-black border-amber-500' : info.prof ? 'accent-bg border-transparent' : 'border-[var(--border-color)] text-muted'}">${info.exp ? 'E' : info.prof ? '✓' : info.jack ? '½' : ''}</button>
-                      <span class="truncate font-medium">${esc(sk.name)}</span><span class="text-[11px] text-muted">(${ab.short})</span>
+                  <div class="sheet-skill-row76 py-2 flex items-center justify-between gap-2 text-sm" data-skill="${esc(sk.id)}">
+                    <div class="sheet-skill-left76 flex items-center gap-2 min-w-0">
+                      <button onclick="cycleSkillProf('${sk.id}')" aria-label="${esc(sk.name)}: ${info.exp?'компетентность':info.prof?'владение':info.jack?'половина БМ':'нет владения'}. Изменить владение" class="sheet-skill-prof76 w-5 h-5 rounded-full border flex items-center justify-center text-[10px] font-bold shrink-0 ${info.exp ? 'bg-amber-500 text-black border-amber-500' : info.prof ? 'accent-bg border-transparent' : 'border-[var(--border-color)] text-muted'}">${info.exp ? 'E' : info.prof ? '✓' : info.jack ? '½' : ''}</button>
+                      <span class="sheet-skill-label76"><span class="sheet-skill-name76 truncate font-medium">${esc(sk.name)}</span><span class="sheet-skill-ability76 text-[11px] text-muted">(${ab.short})</span></span>
                     </div>
-                    <div class="flex items-center gap-1 shrink-0">
-                      <button onclick="showRollModal('Навык: ${esc(sk.name)}', '1d20${fmtMod(info.bonus)}', 'disadvantage', true)" class="px-1.5 py-1 rounded text-[10px] elevated text-red-400">П-</button>
-                      <button onclick="showRollModal('Навык: ${esc(sk.name)}', '1d20${fmtMod(info.bonus)}', '${skArmorDisadv ? 'disadvantage' : 'normal'}', true)" class="px-2.5 py-1 rounded-lg elevated font-bold text-xs min-w-[44px]">${fmtMod(info.bonus)}${skArmorDisadv ? ' <span class="text-red-400 text-[10px]">П-</span>' : ''}</button>
-                      <button onclick="showRollModal('Навык: ${esc(sk.name)}', '1d20${fmtMod(info.bonus)}', 'advantage', true)" class="px-1.5 py-1 rounded text-[10px] elevated text-emerald-400">П+</button>
-                      <button onclick="openCustomModRollModal('Навык: ${esc(sk.name)}', ${info.bonus})" title="С модификатором" class="px-1.5 py-1 rounded text-[10px] surface border text-muted">±</button>
+                    <div class="sheet-skill-buttons76 flex items-center gap-1 shrink-0">
+                      <button onclick="showRollModal('Навык: ${esc(sk.name)}', '1d20${fmtMod(info.bonus)}', 'disadvantage', true)" aria-label="${esc(sk.name)}: бросок с помехой" title="Помеха" class="px-1.5 py-1 rounded text-[10px] elevated text-red-400">П-</button>
+                      <button onclick="showRollModal('Навык: ${esc(sk.name)}', '1d20${fmtMod(info.bonus)}', '${skArmorDisadv ? 'disadvantage' : 'normal'}', true)" aria-label="${esc(sk.name)}: бросок ${fmtMod(info.bonus)}" class="px-2.5 py-1 rounded-lg elevated font-bold text-xs min-w-[44px]">${fmtMod(info.bonus)}${skArmorDisadv ? ' <span class="text-red-400 text-[10px]">П-</span>' : ''}</button>
+                      <button onclick="showRollModal('Навык: ${esc(sk.name)}', '1d20${fmtMod(info.bonus)}', 'advantage', true)" aria-label="${esc(sk.name)}: бросок с преимуществом" title="Преимущество" class="px-1.5 py-1 rounded text-[10px] elevated text-emerald-400">П+</button>
+                      <button onclick="openCustomModRollModal('Навык: ${esc(sk.name)}', ${info.bonus})" aria-label="${esc(sk.name)}: бросок со своим модификатором" title="С модификатором" class="px-1.5 py-1 rounded text-[10px] surface border text-muted">±</button>
                     </div>
                   </div>
                 `;
@@ -13601,7 +13841,7 @@ function createItemSummon29(){const c=getActiveChar(),ctx=window._itemSummon29,i
       const ds = char.deathSaves || { successes: 0, failures: 0 };
       return `
         <div class="space-y-3">
-        <nav aria-label="Разделы боя" class="battle-nav40 flex flex-wrap gap-2">${[['health','Здоровье'],['weapons','Атаки'],['magic','Магия'],['resources','Ресурсы'],['summons','Призывы'],['conditions','Состояния']].map(([id,label])=>`<button onclick="document.getElementById('battle40-${id}')?.scrollIntoView({block:'start',behavior:'smooth'})" class="surface border rounded-xl px-3 py-2 text-xs font-semibold">${label}</button>`).join('')}</nav>
+        <div><nav aria-label="Разделы боя" class="battle-nav40 flex flex-wrap gap-2">${BATTLE_NAV77.map(([id,label,paths])=>`<button type="button" data-battle77="${id}" ${battleCurrent77===id?'aria-current="location"':''} aria-label="${label}" title="${label}" onclick="jumpBattle77('${id}')" class="surface border rounded-xl px-3 py-2 text-xs font-semibold"><span class="battle-label77">${label}</span><svg class="battle-icon77" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${paths}</svg></button>`).join('')}</nav><div id="battleCaption77" class="battle-caption77" aria-live="polite">${BATTLE_NAV77.find(x=>x[0]===battleCurrent77)?.[1]||'Здоровье'}</div></div>
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
           <div class="lg:col-span-6 space-y-4">
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
@@ -17202,22 +17442,19 @@ function createTceSpirit(id,i){const c=getActiveChar(),cast=c?.lastSpellCast;if(
               <div class="space-y-2">
                 ${shopSlice.length === 0 ? '<div class="py-8 text-center text-sm text-muted">Нет предметов по выбранным фильтрам</div>' : shopSlice.map(it => {
                   const hasIt = (char.inventory || []).some(x => x.itemId === it.id);
-                  const costDisplay = it.costText || `${it.costGp || 0} зм`;
-                  return `<div class="elevated border rounded-xl p-3 flex flex-wrap items-center justify-between gap-2">
+                  const costDisplay = getCompactCostDisplay78(it);
+                  return `<div class="elevated border rounded-xl p-3 flex items-start justify-between gap-3">
                     <div class="min-w-0 flex-1">
                       <div class="flex flex-wrap items-center gap-1.5">
                         <button onclick="openRichItemModal('${it.id}')" class="font-bold text-sm text-left hover:underline">${esc(it.name)}</button>
-                        <span class="text-xs accent-text font-semibold">(${esc(costDisplay)})</span>
+                        <span class="text-xs accent-text font-semibold shop-price78">(${esc(costDisplay)})</span>
                         <span class="text-[10px] px-1.5 py-0.5 rounded surface border text-muted">${esc(it.rarityLabel || RARITY_LABELS[it.rarity] || 'Обычный')}</span>
                         ${it.attunement ? '<span class="text-[10px] px-1.5 py-0.5 rounded bg-purple-500/15 text-purple-300 border border-purple-500/30">Настройка</span>' : ''}
                         ${((it.armorType && !isArmorProficient(char, it, d.proficiencies)) || (it.itemCategory === 'weapon' && !it.isAmmunition && !isWeaponProficient(char, it, d.proficiencies))) ? '<span class="text-[10px] px-1.5 py-0.5 rounded bg-red-500/20 text-red-300 border border-red-500/30">Нет владения</span>' : ''}
                       </div>
                       <div class="text-xs text-muted line-clamp-1 mt-0.5">${esc(it.desc || it.subCategory || it.cat)}</div>
                     </div>
-                    <div class="flex gap-1.5 shrink-0">
-                      <button onclick="handleShopAction('${it.id}','add')" class="surface border px-2.5 py-1 rounded-lg text-xs">${hasIt ? '✓ есть' : '+ Добавить'}</button>
-                      ${it.isPriceless ? '' : `<button onclick="handleShopAction('${it.id}','cart')" class="accent-soft px-2.5 py-1 rounded-lg text-xs font-semibold">В корзину</button><button onclick="handleShopAction('${it.id}','buy')" class="accent-bg px-2.5 py-1 rounded-lg text-xs font-semibold">Купить</button>`}
-                    </div>
+                    ${renderShopActionButtons78(it, hasIt)}
                   </div>`;
                 }).join('')}
               </div>
@@ -18402,6 +18639,7 @@ function createTceSpirit(id,i){const c=getActiveChar(),cast=c?.lastSpellCast;if(
       if (!it) return;
       const isSaved = (state.savedItemIds || []).includes(it.id);
       const paragraphs = (it.richDesc && it.richDesc.length) ? it.richDesc : (it.desc ? [it.desc] : []);
+      const costDisplay = getCompactCostDisplay78(it);
       openModal(`
         <div class="p-4 border-b border-[var(--border-color)] flex items-start justify-between gap-3">
           <div>
@@ -18413,7 +18651,7 @@ function createTceSpirit(id,i){const c=getActiveChar(),cast=c?.lastSpellCast;if(
         <div class="p-5 space-y-4 overflow-y-auto max-h-[70vh]">
           <div class="flex flex-wrap gap-2 text-xs">
             <span class="px-2.5 py-1 rounded-lg surface border font-semibold">${esc(it.rarityLabel || RARITY_LABELS[it.rarity] || 'Обычный')}</span>
-            <span class="px-2.5 py-1 rounded-lg elevated border accent-text font-semibold">Цена: ${esc(it.costText || (it.costGp + ' зм'))}</span>
+            <span class="px-2.5 py-1 rounded-lg elevated border accent-text font-semibold">Цена: ${esc(costDisplay)}</span>
             ${it.attunement ? '<span class="px-2.5 py-1 rounded-lg bg-purple-500/15 text-purple-300 border border-purple-500/30 font-semibold">Требуется настройка</span>' : ''}
             <span class="px-2.5 py-1 rounded-lg elevated border text-muted">${esc(it.cat || it.subCategory)}</span>
           </div>
@@ -18486,7 +18724,7 @@ function createTceSpirit(id,i){const c=getActiveChar(),cast=c?.lastSpellCast;if(
       root.innerHTML = `<h1 class="text-xl font-bold mb-4">Справочник предметов D&amp;D 5e (${list.length})</h1><div class="grid grid-cols-2 gap-3">${list.map(it => `
         <div class="border border-gray-300 rounded-lg p-3 print-break text-xs space-y-1">
           <div class="font-bold text-sm">${esc(it.name)}</div>
-          <div class="text-gray-600">${esc(it.par || it.cat)} · ${esc(it.costText || (it.costGp + ' зм'))}${it.attunement ? ' · Настройка' : ''}</div>
+          <div class="text-gray-600">${esc(it.par || it.cat)} · ${esc(getCompactCostDisplay78(it))}${it.attunement ? ' · Настройка' : ''}</div>
           ${(it.richDesc && it.richDesc.length ? it.richDesc : [it.desc || '']).slice(0, 3).map(p => `<p class="leading-snug">${esc(p)}</p>`).join('')}
         </div>
       `).join('')}</div>`;
@@ -18568,7 +18806,7 @@ function createTceSpirit(id,i){const c=getActiveChar(),cast=c?.lastSpellCast;if(
                       </div>
                       <div class="flex flex-wrap items-center gap-1.5 text-[11px]">
                         <span class="px-1.5 py-0.5 rounded surface border text-muted">${esc(i.rarityLabel || RARITY_LABELS[i.rarity] || 'Обычный')}</span>
-                        <span class="accent-text font-semibold">${esc(i.costText || (i.costGp + ' зм'))}</span>
+                        <span class="accent-text font-semibold">${esc(getCompactCostDisplay78(i))}</span>
                         ${i.attunement ? '<span class="px-1.5 py-0.5 rounded bg-purple-500/15 text-purple-300 border border-purple-500/30">Настройка</span>' : ''}
                       </div>
                       <div class="text-[11px] text-muted truncate">${esc(i.par || i.cat || i.subCategory)}</div>
