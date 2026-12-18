@@ -11,7 +11,7 @@
     // MyChar automatic deployment update check.
     // The version endpoint is requested without browser caching; character data is untouched.
     (() => {
-      const MYCHAR_BUILD_VERSION = '2026.12.16.78';
+      const MYCHAR_BUILD_VERSION = '2026.12.18.80';
       const VERSION_URL = new URL('./version.json', document.baseURI);
       let checking = false;
       async function checkMyCharVersion() {
@@ -45,53 +45,90 @@
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/dist/umd/supabase.min.js"></script>
   <style>
-    :root {
-      --bg-app: #0f172a;
-      --bg-surface: #1e293b;
-      --bg-card: #1e293b;
-      --bg-elevated: #334155;
-      --border-color: #334155;
-      --text-primary: #f8fafc;
-      --text-secondary: #94a3b8;
-      --accent: #f59e0b;
-      --accent-hover: #d97706;
-      --accent-soft: rgba(245, 158, 11, 0.14);
+    :root, html[data-theme="dark"] {
+      --bg-app: #111317;
+      --bg-surface: #1C2026;
+      --bg-card: #1C2026;
+      --bg-elevated: #2D333B;
+      --border-color: #2D333B;
+      --text-primary: #F0F2F5;
+      --text-secondary: #A9B2BF;
+      --accent: #E03E3E;
+      --accent-hover: #BD3030;
+      --accent-soft: rgba(224, 62, 62, 0.14);
+      --bonus: #E08B2E;
+      --bonus-soft: rgba(224, 139, 46, 0.15);
+      --accent-on: #FFFFFF;
+      --accent-color: #E03E3E;
+      color-scheme: dark;
     }
     html[data-theme="light"] {
-      --bg-app: #f1f5f9;
-      --bg-surface: #ffffff;
-      --bg-card: #ffffff;
-      --bg-elevated: #e2e8f0;
-      --border-color: #cbd5e1;
-      --text-primary: #0f172a;
-      --text-secondary: #475569;
-      --accent: #b45309;
-      --accent-hover: #92400e;
-      --accent-soft: rgba(180, 83, 9, 0.12);
+      --bg-app: #F2F4F7;
+      --bg-surface: #FFFFFF;
+      --bg-card: #FFFFFF;
+      --bg-elevated: #D8DEE6;
+      --border-color: #D8DEE6;
+      --text-primary: #1A1E24;
+      --text-secondary: #505C69;
+      --accent: #C82838;
+      --accent-hover: #A51E2D;
+      --accent-soft: rgba(200, 40, 56, 0.14);
+      --bonus: #D97706;
+      --bonus-soft: rgba(217, 119, 6, 0.15);
+      --accent-on: #FFFFFF;
+      --accent-color: #C82838;
+      color-scheme: light;
     }
     html[data-theme="parchment"] {
-      --bg-app: #efe3c8;
-      --bg-surface: #f7efd9;
-      --bg-card: #fbf5e6;
-      --bg-elevated: #e5d5b5;
-      --border-color: #cbb68f;
-      --text-primary: #2c1e12;
-      --text-secondary: #6b533b;
-      --accent: #8b261d;
-      --accent-hover: #6e1c15;
-      --accent-soft: rgba(139, 38, 29, 0.12);
+      --bg-app: #EFE4CD;
+      --bg-surface: #F7EFE0;
+      --bg-card: #F7EFE0;
+      --bg-elevated: #CBB692;
+      --border-color: #CBB692;
+      --text-primary: #3B281B;
+      --text-secondary: #70553D;
+      --accent: #9E2A2B;
+      --accent-hover: #822123;
+      --accent-soft: rgba(158, 42, 43, 0.14);
+      --bonus: #B57C2B;
+      --bonus-soft: rgba(181, 124, 43, 0.15);
+      --accent-on: #FFFFFF;
+      --accent-color: #9E2A2B;
+      color-scheme: light;
     }
-    html[data-theme="dungeon"] {
-      --bg-app: #09090b;
-      --bg-surface: #141418;
-      --bg-card: #18181d;
-      --bg-elevated: #27272f;
-      --border-color: #2e2e38;
-      --text-primary: #f4f4f5;
-      --text-secondary: #a1a1aa;
-      --accent: #dc2626;
-      --accent-hover: #b91c1c;
-      --accent-soft: rgba(220, 38, 38, 0.16);
+    html[data-theme="vampire"] {
+      --bg-app: #0D090C;
+      --bg-surface: #1A1116;
+      --bg-card: #1A1116;
+      --bg-elevated: #4A2B36;
+      --border-color: #4A2B36;
+      --text-primary: #EAE0E4;
+      --text-secondary: #BCA8B2;
+      --accent: #C81E3A;
+      --accent-hover: #A81930;
+      --accent-soft: rgba(200, 30, 58, 0.14);
+      --bonus: #8B5CF6;
+      --bonus-soft: rgba(139, 92, 246, 0.15);
+      --accent-on: #FFFFFF;
+      --accent-color: #C81E3A;
+      color-scheme: dark;
+    }
+    html[data-theme="classic"] {
+      --bg-app: #1B1410;
+      --bg-surface: #271D17;
+      --bg-card: #271D17;
+      --bg-elevated: #35271D;
+      --border-color: #C89B4B;
+      --text-primary: #F5EBDC;
+      --text-secondary: #C9B69F;
+      --accent: #B92B27;
+      --accent-hover: #992320;
+      --accent-soft: rgba(185, 43, 39, 0.14);
+      --bonus: #2F855A;
+      --bonus-soft: rgba(47, 133, 90, 0.15);
+      --accent-on: #FFFFFF;
+      --accent-color: #B92B27;
+      color-scheme: dark;
     }
 
     body {
@@ -105,9 +142,19 @@
     .elevated { background-color: var(--bg-elevated); border-color: var(--border-color); }
     .text-muted { color: var(--text-secondary); }
     .accent-text { color: var(--accent); }
-    .accent-bg { background-color: var(--accent); color: #ffffff; }
+    .accent-bg { background-color: var(--accent); color: var(--accent-on); }
     .accent-bg:hover { background-color: var(--accent-hover); }
     .accent-soft { background-color: var(--accent-soft); color: var(--accent); }
+    .bonus-text { color:var(--bonus); }
+    .bonus-bg { background:var(--bonus); }
+    .theme-preview79 { display:flex; flex-direction:column; gap:8px; text-align:left; min-width:0; }
+    .theme-preview79[aria-pressed="true"] { outline:2px solid var(--accent); outline-offset:2px; }
+    .theme-swatches79 { display:flex; gap:4px; }
+    .theme-swatches79 span { width:20px; height:20px; border-radius:4px; border:1px solid var(--border-color); }
+    .sheet-hero-pb75 > :last-child { color:var(--bonus); }
+    #sheetHero75 .sheet-hero-xpbar75 > .accent-bg { background:var(--bonus); }
+    .shop-price78 { color:var(--bonus); }
+    .shop-action-owned78 { color:var(--bonus); }
     .compact-mode .compact-pad { padding: 0.5rem !important; }
     ::-webkit-scrollbar { width: 6px; height: 6px; }
     ::-webkit-scrollbar-track { background: transparent; }
@@ -258,7 +305,7 @@
       #sheetStats76 .sheet-stats-grid76 { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; margin-top:8px; }
       #sheetStats76 .sheet-stat76 { box-sizing:border-box; position:relative; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; width:100%; min-width:0; height:78px; padding:5px 3px; background:var(--bg-card); border:1px solid var(--border-color); border-radius:10px; color:var(--text-primary); text-align:center; }
       #sheetStats76 .sheet-stat-name76 { font-size:clamp(10px,2.8vw,11.5px); line-height:14px; font-weight:600; color:var(--text-secondary); max-width:100%; white-space:nowrap; }
-      #sheetStats76 .sheet-stat-value76 { font-size:26px; line-height:28px; font-weight:800; color:var(--accent); font-variant-numeric:tabular-nums; }
+      #sheetStats76 .sheet-stat-value76 { font-size:26px; line-height:28px; font-weight:800; color:var(--bonus); font-variant-numeric:tabular-nums; }
       #sheetStats76 .sheet-stat-meta76 { display:flex; align-items:center; justify-content:center; gap:3px; font-size:10px; line-height:15px; max-width:100%; }
       #sheetStats76 .sheet-stat-score76 { display:inline-block; min-width:28px; padding:0 6px; border-radius:4px; background:var(--bg-elevated); font-weight:700; }
       #sheetStats76 .sheet-stat-check76 { color:var(--text-secondary); white-space:nowrap; }
@@ -318,7 +365,33 @@
       .battle-caption77 { display:block !important; margin-top:5px; font-size:11px; line-height:16px; text-align:center; color:var(--text-secondary); }
       [id^="battle40-"] { scroll-margin-top:64px; }
     }
-  </style>
+  
+    /* Phase 80: surface depth and compact five-stat header. */
+    @media screen {
+      :root { --shine80:rgba(255,255,255,.08); --shadow80:0 4px 12px rgba(0,0,0,.35); }
+      html[data-theme="light"],html[data-theme="parchment"] { --shine80:rgba(255,255,255,.9); --shadow80:0 3px 10px rgba(30,25,20,.10); }
+      :is(.card,.surface,.elevated).border:not(input):not(select):not(textarea) { background-image:linear-gradient(to bottom,rgba(255,255,255,.04),rgba(0,0,0,.02)); box-shadow:inset 0 1px 0 var(--shine80),var(--shadow80); }
+      button:not(:disabled):active { translate:0 1.5px; box-shadow:inset 0 1px 0 var(--shine80),0 1px 3px rgba(0,0,0,.16); }
+      .sheet-speed-menu80 { position:absolute; top:calc(100% + 6px); right:0; width:min(250px,calc(100vw - 48px)); z-index:40; }
+      #sheetHero75 .sheet-hero-badge75 { min-height:44px; }
+    }
+    @media screen and (max-width:767px) {
+      #sheetHero75 { grid-template-columns:repeat(10,minmax(0,1fr)); }
+      #sheetHero75 .sheet-hero-profile75 { grid-area:1/1/2/11; }
+      #sheetHero75 .sheet-hero-ac75 { grid-area:2/1/3/3; }
+      #sheetHero75 .sheet-hero-pb75 { grid-area:2/3/3/5; }
+      #sheetHero75 .sheet-hero-speed80 { grid-area:2/5/3/7; }
+      #sheetHero75 .sheet-hero-init80 { grid-area:2/7/3/9; }
+      #sheetHero75 .sheet-hero-insp80 { grid-area:2/9/3/11; }
+      #sheetHero75 .sheet-hero-badge75 { width:100%; height:44px; min-width:0; }
+      #sheetHero75 .sheet-hero-badge75 > :last-child { font-size:16px; }
+      #sheetHero75 .sheet-hero-hp75 { grid-area:3/1/4/6; }
+      #sheetHero75 .sheet-hero-xp75 { grid-area:3/6/4/11; }
+      #sheetHero75 .sheet-hero-conditions75.has-status { grid-area:4/1/5/11; }
+      #sheetHero75 .sheet-hero-acmenu75 { left:0; right:auto; }
+      #sheetHero75 .sheet-speed-menu80 { left:50%; right:auto; transform:translateX(-50%); }
+    }
+</style>
 </head>
 <body class="min-h-screen flex flex-col">
   <header class="surface border-b sticky top-0 z-40">
@@ -11099,8 +11172,13 @@ function computeDerived(char) {
       try { persistLocal4101(localStorage,state); } catch(e) { showToast('Не удалось сохранить данные на устройстве. Экспортируйте JSON для резервной копии.', 'error'); }
       if (typeof scheduleAutoCloudSync === 'function') scheduleAutoCloudSync();
     }
+    function normalizeTheme79(theme) {
+      if (theme === 'dungeon') return 'vampire';
+      return ['dark','light','parchment','vampire','classic'].includes(theme) ? theme : 'dark';
+    }
     function applyThemeAndScale() {
-      document.documentElement.setAttribute('data-theme', state.settings.theme || 'dark');
+      state.settings.theme = normalizeTheme79(state.settings.theme);
+      document.documentElement.setAttribute('data-theme', state.settings.theme);
       document.documentElement.style.fontSize = `${state.settings.fontScale || 100}%`;
       document.body.classList.toggle('compact-mode', !!state.settings.compactMode);
     }
@@ -12492,7 +12570,7 @@ function computeDerived(char) {
           <div id="sheetHero75" data-dying="${isDying}" class="card border rounded-2xl p-4 shadow-sm space-y-3 ${isDying ? 'border-red-500 bg-red-950/20' : ''}">
             <div class="sheet-hero-top75 flex flex-col md:flex-row md:items-center justify-between gap-3">
               <div class="sheet-hero-profile75 relative">
-                <button onclick="state.sheetHeaderMenuOpen=!state.sheetHeaderMenuOpen;state.acPopoverOpen=false;render()" aria-expanded="${!!state.sheetHeaderMenuOpen}" aria-label="Профиль: ${esc(char.name)}" class="sheet-hero-namebtn75 flex items-center gap-3.5 text-left group">
+                <button onclick="state.sheetHeaderMenuOpen=!state.sheetHeaderMenuOpen;state.acPopoverOpen=false;state.speedPopover80=false;render()" aria-expanded="${!!state.sheetHeaderMenuOpen}" aria-label="Профиль: ${esc(char.name)}" class="sheet-hero-namebtn75 flex items-center gap-3.5 text-left group">
                   <div class="sheet-hero-avatar75 w-12 h-12 rounded-2xl accent-soft flex items-center justify-center border border-[var(--accent)]/30 shrink-0 overflow-hidden">
                     ${char.avatarUrl ? `<img src="${esc(char.avatarUrl)}" alt="${esc(char.name)}" class="w-full h-full object-cover" style="transform:scale(${char.avatarZoom || 1})" />` : `<i data-lucide="user" class="w-6 h-6 accent-text"></i>`}
                   </div>
@@ -12541,7 +12619,7 @@ function computeDerived(char) {
                 </div>
                 <div class="sheet-hero-pb75 sheet-hero-badge75 elevated border rounded-xl px-3 py-1.5 text-center"><div class="text-[10px] text-muted uppercase">БМ</div><div class="font-bold text-sm">+${d.pb}</div></div>
                 <div class="sheet-hero-ac75 relative">
-                  <button onclick="state.acPopoverOpen=!state.acPopoverOpen;state.sheetHeaderMenuOpen=false;render()" aria-label="КД ${d.ac}, формула" aria-expanded="${!!state.acPopoverOpen}" class="sheet-hero-badge75 elevated border hover:border-[var(--accent)] rounded-xl px-3 py-1.5 text-center transition">
+                  <button onclick="state.acPopoverOpen=!state.acPopoverOpen;state.sheetHeaderMenuOpen=false;state.speedPopover80=false;render()" aria-label="КД ${d.ac}, формула" aria-expanded="${!!state.acPopoverOpen}" class="sheet-hero-badge75 elevated border hover:border-[var(--accent)] rounded-xl px-3 py-1.5 text-center transition">
                     <div class="text-[10px] text-muted uppercase">КД ▾</div>
                     <div class="font-bold text-sm">${d.ac}</div>
                   </button>
@@ -12555,6 +12633,9 @@ function computeDerived(char) {
                     </div>
                   ` : ''}
                 </div>
+                <div class="sheet-hero-speed80 relative"><button onclick="state.speedPopover80=!state.speedPopover80;state.acPopoverOpen=false;state.sheetHeaderMenuOpen=false;render()" aria-label="Скорость ${d.speed} футов, подробности" aria-expanded="${!!state.speedPopover80}" class="sheet-hero-badge75 elevated border rounded-xl px-3 py-1.5"><div class="text-[10px] text-muted">Скорость</div><div class="font-bold text-sm">${d.speed}<small> фт</small></div></button>${state.speedPopover80?`<div class="sheet-speed-menu80 card border rounded-xl p-3 text-xs space-y-1"><b>Скорость ${d.speed} фт</b>${Object.entries(d.itemMovement44||{}).filter(([,v])=>v>0).map(([k,v])=>`<div class="text-xs">${({swim:'Плавание',climb:'Лазание',fly:'Полёт'})[k]} ${v} фт</div>`).join('')}${d.equipmentTraits68?.underwater?'<div class="text-xs">Дыхание под водой · тёмное зрение от шлема 60 фт</div>':''}${(typeof vision73==='function'&&(char.inventory||[]).some(i=>wearReady58(char,i,123)))?`<div class="text-xs">Тёмное зрение ${vision73(char)} фт. (ночные очки)</div>`:''}${d.equipmentTraits68?.waterWalk?'<div class="text-xs">Хождение по жидкости</div>':''}${d.healthTraits71?.adaptation?'<div class="text-xs">Дыхание в любой среде</div>':d.healthTraits71?.waterBubble?'<div class="text-xs">Дыхание под водой · пузырь</div>':''}${d.healthTraits71?.diseaseImmune?'<div class="text-xs">Иммунитет к болезням</div>':''}${d.protectionTraits72?.shadowVision?'<div class="text-xs">Тёмное зрение от татуировки 60 фт</div>':''}</div>`:''}</div>
+                <button onclick="showRollModal('Инициатива', '1d20${fmtMod(d.initBonus)}', '${initiativeMode4208(char,d)}')" aria-label="Инициатива ${fmtMod(d.initBonus)}" class="sheet-hero-init80 sheet-hero-badge75 elevated border rounded-xl px-3 py-1.5"><div class="text-[10px] text-muted">Иниц.</div><div class="font-bold text-sm">${fmtMod(d.initBonus)}</div></button>
+                <button onclick="getActiveChar().inspiration=!getActiveChar().inspiration;render()" aria-label="Вдохновение: ${char.inspiration?'есть':'нет'}" aria-pressed="${!!char.inspiration}" class="sheet-hero-insp80 sheet-hero-badge75 elevated border rounded-xl px-3 py-1.5 ${char.inspiration?'accent-soft':''}"><div class="text-[10px] text-muted">Вдохн.</div><div class="font-bold text-sm">${char.inspiration?'★':'Нет'}</div></button>
                 <button onclick="state.activeSheetTab='combat';render()" aria-label="ХП ${char.hp.current} из ${effMaxHp}, открыть бой" class="sheet-hero-hp75 elevated border rounded-xl px-3 py-1.5 text-left min-w-[140px]">
                   <div class="sheet-hero-hplabel75 flex items-center justify-between text-xs mb-1"><span class="text-muted">ХП</span><span class="font-bold">${char.hp.current} / ${effMaxHp}${char.hp.maxHpPenalty ? ` <span class="text-red-400">(-${char.hp.maxHpPenalty})</span>` : ''}</span></div>
                   <div class="sheet-hero-hpbar75 w-full h-1.5 rounded-full bg-black/30 overflow-hidden"><div class="h-full ${hpColor}" style="width:${hpPct}%"></div></div>
@@ -13844,13 +13925,6 @@ function createItemSummon29(){const c=getActiveChar(),ctx=window._itemSummon29,i
         <div><nav aria-label="Разделы боя" class="battle-nav40 flex flex-wrap gap-2">${BATTLE_NAV77.map(([id,label,paths])=>`<button type="button" data-battle77="${id}" ${battleCurrent77===id?'aria-current="location"':''} aria-label="${label}" title="${label}" onclick="jumpBattle77('${id}')" class="surface border rounded-xl px-3 py-2 text-xs font-semibold"><span class="battle-label77">${label}</span><svg class="battle-icon77" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${paths}</svg></button>`).join('')}</nav><div id="battleCaption77" class="battle-caption77" aria-live="polite">${BATTLE_NAV77.find(x=>x[0]===battleCurrent77)?.[1]||'Здоровье'}</div></div>
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
           <div class="lg:col-span-6 space-y-4">
-            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-              <div class="card border rounded-2xl p-3 text-center"><div class="text-xs text-muted">КД</div><div class="text-2xl font-black">${d.ac}</div><div class="text-[10px] text-muted truncate" title="${esc(d.acNote)}">${esc(d.acNote)}</div></div>
-              <div class="card border rounded-2xl p-3 text-center"><div class="text-xs text-muted">Скорость</div><div class="text-2xl font-black">${d.speed} <span class="text-xs font-normal">фт</span></div>${Object.entries(d.itemMovement44||{}).filter(([,v])=>v>0).map(([k,v])=>`<div class="text-xs">${({swim:'Плавание',climb:'Лазание',fly:'Полёт'})[k]} ${v} фт</div>`).join('')}${d.equipmentTraits68?.underwater?'<div class="text-xs">Дыхание под водой · тёмное зрение от шлема 60 фт</div>':''}${(typeof vision73==='function'&&(char.inventory||[]).some(i=>wearReady58(char,i,123)))?`<div class="text-xs">Тёмное зрение ${vision73(char)} фт. (ночные очки)</div>`:''}${d.equipmentTraits68?.waterWalk?'<div class="text-xs">Хождение по жидкости</div>':''}${d.healthTraits71?.adaptation?'<div class="text-xs">Дыхание в любой среде</div>':d.healthTraits71?.waterBubble?'<div class="text-xs">Дыхание под водой · пузырь</div>':''}${d.healthTraits71?.diseaseImmune?'<div class="text-xs">Иммунитет к болезням</div>':''}${d.protectionTraits72?.shadowVision?'<div class="text-xs">Тёмное зрение от татуировки 60 фт</div>':''}</div>
-              <button onclick="showRollModal('Инициатива', '1d20${fmtMod(d.initBonus)}', '${initiativeMode4208(char,d)}')" class="card border rounded-2xl p-3 text-center hover:border-[var(--accent)]"><div class="text-xs text-muted">Инициатива</div><div class="text-2xl font-black accent-text">${fmtMod(d.initBonus)}</div></button>
-              <button onclick="getActiveChar().inspiration=!getActiveChar().inspiration;render()" class="card border rounded-2xl p-3 text-center ${char.inspiration ? 'border-[var(--accent)] accent-soft' : ''}"><div class="text-xs text-muted">Вдохновение</div><div class="text-lg font-bold mt-1">${char.inspiration ? 'Есть ★' : 'Нет'}</div></button>
-            </div>
-
             <div id="battle40-health" class="card border rounded-2xl p-4 space-y-3 ${isDying ? 'border-red-500 bg-red-950/20' : ''}">
               <div class="flex items-center justify-between">
                 <h3 class="font-bold text-base">${isDying ? (char.stabilized ? 'СТАБИЛИЗИРОВАН' : 'ПРИ СМЕРТИ (0 HP)') : 'Здоровье'}</h3>
@@ -20169,7 +20243,7 @@ function createTceSpirit(id,i){const c=getActiveChar(),cast=c?.lastSpellCast;if(
 
     function renderSettings() {
       const s = state.settings;
-      return `<div class="max-w-3xl mx-auto space-y-5"><h1 class="text-2xl font-bold">Настройки и бэкап</h1>${renderAuthSettingsCard()}<div class="card border rounded-2xl p-5 space-y-3"><h2 class="font-bold text-base">Отзывы и предложения</h2><p class="text-sm text-muted">Нашли ошибку или хотите предложить улучшение? Напишите разработчику.</p><a href="mailto:afanasevaleksey007@gmail.com?subject=Charn1k%20%E2%80%94%20%D0%BE%D1%82%D0%B7%D1%8B%D0%B2%20%D0%B8%D0%BB%D0%B8%20%D0%BF%D1%80%D0%B5%D0%B4%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5" class="accent-bg inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold"><i data-lucide="mail" class="w-4 h-4"></i> afanasevaleksey007@gmail.com</a></div><div class="card border rounded-2xl p-5 space-y-4"><h2 class="font-bold text-base">Тема оформления</h2><div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">${[{ id: 'dark', l: 'Тёмная' }, { id: 'light', l: 'Светлая' }, { id: 'parchment', l: 'Пергамент' }, { id: 'dungeon', l: 'Подземелье' }].map(t => `<button onclick="state.settings.theme='${t.id}';render()" class="p-3 rounded-xl border text-sm font-semibold ${s.theme === t.id ? 'accent-bg border-transparent' : 'elevated'}">${t.l}</button>`).join('')}</div><div><div class="flex justify-between text-xs mb-1"><span>Масштаб шрифта</span><span>${s.fontScale}%</span></div><input type="range" min="70" max="120" step="5" value="${s.fontScale}" oninput="state.settings.fontScale=Number(this.value);render()" class="w-full accent-[var(--accent)]" /></div></div><div class="card border rounded-2xl p-5 space-y-3"><h2 class="font-bold text-base">Правила и модули</h2>${[{ k: 'ignoreMaterialComponents', l: 'Не учитывать материальные компоненты заклинаний (разрешение мастера)' }, { k: 'compactMode', l: 'Компактный режим' }, { k: 'trackEncumbrance', l: 'Учёт веса (СИЛ × 15 фнт)' }, { k: 'negativeHpOnDeath', l: 'Минус ХП при смерти' }, { k: 'showMountsTab', l: 'Вкладка «Скакуны»' }, { k: 'showInitiativeTab', l: 'Вкладка «Инициатива»' }].map(o => `<label class="elevated border rounded-xl p-3 flex items-center justify-between cursor-pointer text-sm"><span>${o.l}</span><input type="checkbox" ${s[o.k] ? 'checked' : ''} onchange="state.settings['${o.k}']=this.checked;render()" /></label>`).join('')}</div><div class="card border rounded-2xl p-5 flex flex-wrap gap-3"><button onclick="downloadJson('mychar_backup.json', state)" class="accent-bg px-4 py-2 rounded-xl text-sm font-semibold">Скачать бэкап JSON</button><button onclick="state=JSON.parse(JSON.stringify(DEFAULT_STATE));render()" class="bg-red-600/20 text-red-400 border border-red-500/30 px-4 py-2 rounded-xl text-sm font-semibold">Сбросить данные</button></div></div>`;
+      return `<div class="max-w-3xl mx-auto space-y-5"><h1 class="text-2xl font-bold">Настройки и бэкап</h1>${renderAuthSettingsCard()}<div class="card border rounded-2xl p-5 space-y-3"><h2 class="font-bold text-base">Отзывы и предложения</h2><p class="text-sm text-muted">Нашли ошибку или хотите предложить улучшение? Напишите разработчику.</p><a href="mailto:afanasevaleksey007@gmail.com?subject=Charn1k%20%E2%80%94%20%D0%BE%D1%82%D0%B7%D1%8B%D0%B2%20%D0%B8%D0%BB%D0%B8%20%D0%BF%D1%80%D0%B5%D0%B4%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5" class="accent-bg inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold"><i data-lucide="mail" class="w-4 h-4"></i> afanasevaleksey007@gmail.com</a></div><div class="card border rounded-2xl p-5 space-y-4"><h2 class="font-bold text-base">Тема оформления</h2><div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">${[{"id": "dark", "l": "Тёмное", "colors": ["#111317", "#1C2026", "#2D333B", "#E03E3E", "#E08B2E"]}, {"id": "light", "l": "Светлое", "colors": ["#F2F4F7", "#FFFFFF", "#D8DEE6", "#C82838", "#D97706"]}, {"id": "parchment", "l": "Пергамент", "colors": ["#EFE4CD", "#F7EFE0", "#CBB692", "#9E2A2B", "#B57C2B"]}, {"id": "vampire", "l": "Вампирское", "colors": ["#0D090C", "#1A1116", "#4A2B36", "#C81E3A", "#8B5CF6"]}, {"id": "classic", "l": "Классика D&D", "colors": ["#1B1410", "#271D17", "#C89B4B", "#B92B27", "#2F855A"]}].map(t => `<button onclick="state.settings.theme='${t.id}';render()" aria-pressed="${normalizeTheme79(s.theme)===t.id}" class="theme-preview79 p-3 rounded-xl border text-sm font-semibold surface"><span>${esc(t.l)}</span><span class="theme-swatches79" aria-hidden="true">${t.colors.map(c=>`<span style="background:${c}"></span>`).join('')}</span></button>`).join('')}</div><div><div class="flex justify-between text-xs mb-1"><span>Масштаб шрифта</span><span>${s.fontScale}%</span></div><input type="range" min="70" max="120" step="5" value="${s.fontScale}" oninput="state.settings.fontScale=Number(this.value);render()" class="w-full accent-[var(--accent)]" /></div></div><div class="card border rounded-2xl p-5 space-y-3"><h2 class="font-bold text-base">Правила и модули</h2>${[{ k: 'ignoreMaterialComponents', l: 'Не учитывать материальные компоненты заклинаний (разрешение мастера)' }, { k: 'compactMode', l: 'Компактный режим' }, { k: 'trackEncumbrance', l: 'Учёт веса (СИЛ × 15 фнт)' }, { k: 'negativeHpOnDeath', l: 'Минус ХП при смерти' }, { k: 'showMountsTab', l: 'Вкладка «Скакуны»' }, { k: 'showInitiativeTab', l: 'Вкладка «Инициатива»' }].map(o => `<label class="elevated border rounded-xl p-3 flex items-center justify-between cursor-pointer text-sm"><span>${o.l}</span><input type="checkbox" ${s[o.k] ? 'checked' : ''} onchange="state.settings['${o.k}']=this.checked;render()" /></label>`).join('')}</div><div class="card border rounded-2xl p-5 flex flex-wrap gap-3"><button onclick="downloadJson('mychar_backup.json', state)" class="accent-bg px-4 py-2 rounded-xl text-sm font-semibold">Скачать бэкап JSON</button><button onclick="state=JSON.parse(JSON.stringify(DEFAULT_STATE));render()" class="bg-red-600/20 text-red-400 border border-red-500/30 px-4 py-2 rounded-xl text-sm font-semibold">Сбросить данные</button></div></div>`;
     }
 
 
