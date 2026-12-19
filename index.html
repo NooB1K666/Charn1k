@@ -11,7 +11,7 @@
     // MyChar automatic deployment update check.
     // The version endpoint is requested without browser caching; character data is untouched.
     (() => {
-      const MYCHAR_BUILD_VERSION = '2026.12.18.80';
+      const MYCHAR_BUILD_VERSION = '2026.12.19.82';
       const VERSION_URL = new URL('./version.json', document.baseURI);
       let checking = false;
       async function checkMyCharVersion() {
@@ -391,7 +391,11 @@
       #sheetHero75 .sheet-hero-acmenu75 { left:0; right:auto; }
       #sheetHero75 .sheet-speed-menu80 { left:50%; right:auto; transform:translateX(-50%); }
     }
+[data-mobile82-items], [data-mobile82-classes] { display:contents; }
 </style>
+<link rel="stylesheet" href="./mobile-design.css?v=2026.12.19.82">
+<link rel="stylesheet" href="./mobile-art.css?v=2026.12.19.82">
+<script src="./mobile-design.js?v=2026.12.19.82"></script>
 </head>
 <body class="min-h-screen flex flex-col">
   <header class="surface border-b sticky top-0 z-40">
@@ -11463,6 +11467,7 @@ function computeDerived(char) {
         case 'settings': root.innerHTML = renderSettings(); break;
         default: root.innerHTML = renderHeroes();
       }
+      if (typeof mobileDesign82 === 'function') mobileDesign82(root);
       if (window.lucide) lucide.createIcons();
       restoreSheetNav77();
     }
@@ -13419,7 +13424,7 @@ function computeDerived(char) {
     function renderSubclassMechanicCards(char, classId, title) {
       const opts = getSubclassMechanicOptions(char,classId);
       if (!opts.length) return '';
-      return `<div class="surface border rounded-xl p-3 space-y-2"><b>${title}</b>${opts.map(f=>`<div class="elevated border rounded-lg p-2 space-y-1"><div class="flex items-center justify-between gap-2"><span class="text-xs font-semibold">${f.name}</span><span class="text-[10px] text-muted">${f.action==='bonus'?'Бонусное':f.action==='reaction'?'Реакция':f.action==='passive'?'Пассивно':f.action==='special'?'Особое':f.action==='hour'?'1 час':'Действие'}</span></div><p class="text-[11px] text-muted">${f.desc}</p><button onclick="useSubclassFeature('${f.key}')" class="accent-bg w-full py-1.5 rounded-lg text-[11px] font-bold">${f.cost==='channel'?'Использовать · Проведение':'Применить'}</button></div>`).join('')}</div>`;
+      return `<div class="surface border rounded-xl p-3 space-y-2"><b>${title}</b>${opts.map(f=>`<div data-action82="${f.action}" class="elevated border rounded-lg p-2 space-y-1"><div class="flex items-center justify-between gap-2"><span class="text-xs font-semibold">${f.name}</span><span class="text-[10px] text-muted">${f.action==='bonus'?'Бонусное':f.action==='reaction'?'Реакция':f.action==='passive'?'Пассивно':f.action==='special'?'Особое':f.action==='hour'?'1 час':'Действие'}</span></div><p class="text-[11px] text-muted">${f.desc}</p><button onclick="useSubclassFeature('${f.key}')" class="accent-bg w-full py-1.5 rounded-lg text-[11px] font-bold">${f.cost==='channel'?'Использовать · Проведение':'Применить'}</button></div>`).join('')}</div>`;
     }
 
     function consumeCharacterTurnAction(char, actionType, label) {
@@ -13914,18 +13919,10 @@ function createItemSummon29(){const c=getActiveChar(),ctx=window._itemSummon29,i
     function renderHealingItems3805(c){const rows=(c.inventory||[]).map((i,j)=>({i,j,f:healingPotion3805(i,getAllItems().find(x=>x.id===i.itemId))})).filter(x=>x.f&&x.i.quantity>0);return rows.length?`<div class="card border rounded-2xl p-4 space-y-2"><h3 class="font-bold">Зелья лечения</h3>${rows.map(({i,j})=>`<div class="flex justify-between gap-2"><span>${esc(i.name)} × ${i.quantity}</span><button class="accent-soft rounded-xl px-3 py-1" onclick="openHealingItem3805(${j})">Использовать</button></div>`).join('')}</div>`:'';}
     function openHealingItem3805(j){const c=getActiveChar(),i=c.inventory[j],f=i&&healingPotion3805(i,getAllItems().find(x=>x.id===i.itemId));if(!f||i.quantity<1)return;window._potion3805={c,i,f};openModal(`<div class="p-4 space-y-3"><h3 class="font-bold">${esc(i.name)}</h3><p class="text-xs">Использование зелья расходует один предмет. Действие контролируется за столом.</p><select id="potionFormula3805" class="surface border p-2 w-full">${(f==='choose'?['2d4+2','4d4+4','8d4+8','10d4+20']:[f]).map(x=>`<option>${x}</option>`).join('')}</select><label><input type="checkbox" id="potionExternal3805"> Лечение другого персонажа</label><input id="potionManual3805" type="number" class="surface border p-2 w-full" placeholder="Результат реальных кубиков"><button class="accent-bg p-2" onclick="confirmHealingItem3805(false)">Бросить и использовать</button> <button class="surface border p-2" onclick="confirmHealingItem3805(true)">Применить ручной результат</button></div>`);}
     function confirmHealingItem3805(manual){const ctx=window._potion3805,c=getActiveChar();if(!ctx||ctx.c!==c)return;const f=document.getElementById('potionFormula3805')?.value;if(ctx.f!=='choose'&&ctx.f!==f)return;const external=!!document.getElementById('potionExternal3805')?.checked,amount=manual?Number(document.getElementById('potionManual3805')?.value):rollFormula(f).total,blocked=!external&&(c.activeDebuffs||[]).some(x=>x.noHealing);if(!drinkPotion3805(c,ctx.i,f,amount,computeDerived(c).effectiveMaxHp,external))return showToast('Проверьте результат броска и наличие зелья','error');window._potion3805=null;closeModal();addCombatLog(ctx.i.name+': '+(blocked?'лечение заблокировано':amount+' ХП'+(external?' (другая цель)':'')));render();}
-    function renderSheetCombat(char, d) {
-      syncCompanions32(char);
-      syncMartialResources(char);
-      syncRacialResources(char);
+    function renderHealth82(char,d) {
       const isDying = !char.activeWildShape && char.hp.current === 0;
-      const ds = char.deathSaves || { successes: 0, failures: 0 };
-      return `
-        <div class="space-y-3">
-        <div><nav aria-label="Разделы боя" class="battle-nav40 flex flex-wrap gap-2">${BATTLE_NAV77.map(([id,label,paths])=>`<button type="button" data-battle77="${id}" ${battleCurrent77===id?'aria-current="location"':''} aria-label="${label}" title="${label}" onclick="jumpBattle77('${id}')" class="surface border rounded-xl px-3 py-2 text-xs font-semibold"><span class="battle-label77">${label}</span><svg class="battle-icon77" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${paths}</svg></button>`).join('')}</nav><div id="battleCaption77" class="battle-caption77" aria-live="polite">${BATTLE_NAV77.find(x=>x[0]===battleCurrent77)?.[1]||'Здоровье'}</div></div>
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
-          <div class="lg:col-span-6 space-y-4">
-            <div id="battle40-health" class="card border rounded-2xl p-4 space-y-3 ${isDying ? 'border-red-500 bg-red-950/20' : ''}">
+      const ds = char.deathSaves || { successes:0, failures:0 };
+      return `            <div id="battle40-health" class="card border rounded-2xl p-4 space-y-3 ${isDying ? 'border-red-500 bg-red-950/20' : ''}">
               <div class="flex items-center justify-between">
                 <h3 class="font-bold text-base">${isDying ? (char.stabilized ? 'СТАБИЛИЗИРОВАН' : 'ПРИ СМЕРТИ (0 HP)') : 'Здоровье'}</h3>
                 <div class="flex items-center gap-2">
@@ -13968,7 +13965,20 @@ function createItemSummon29(){const c=getActiveChar(),ctx=window._itemSummon29,i
                   ` : `<button onclick="rollCharDeathSave()" class="w-full bg-red-600 text-white py-2 rounded-xl text-xs font-bold">Бросок спаса от смерти (d20)</button>`}
                 </div>
               ` : ''}
-            </div>
+            </div>`;
+    }
+    function renderSheetCombat(char, d) {
+      syncCompanions32(char);
+      syncMartialResources(char);
+      syncRacialResources(char);
+      const isDying = !char.activeWildShape && char.hp.current === 0;
+      const ds = char.deathSaves || { successes: 0, failures: 0 };
+      return `
+        <div class="space-y-3">
+        <div><nav aria-label="Разделы боя" class="battle-nav40 flex flex-wrap gap-2">${BATTLE_NAV77.map(([id,label,paths])=>`<button type="button" data-battle77="${id}" ${battleCurrent77===id?'aria-current="location"':''} aria-label="${label}" title="${label}" onclick="jumpBattle77('${id}')" class="surface border rounded-xl px-3 py-2 text-xs font-semibold"><span class="battle-label77">${label}</span><svg class="battle-icon77" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${paths}</svg></button>`).join('')}</nav><div id="battleCaption77" class="battle-caption77" aria-live="polite">${BATTLE_NAV77.find(x=>x[0]===battleCurrent77)?.[1]||'Здоровье'}</div></div>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+          <div class="lg:col-span-6 space-y-4">
+            ${renderHealth82(char,d)}
 
             ${(() => {
               const ws = char.activeWildShape;
@@ -14131,7 +14141,7 @@ function createItemSummon29(){const c=getActiveChar(),ctx=window._itemSummon29,i
                   const dmgFormula = w.lssDamageManual4219?'':(w.twoHanded && w.versatileFormula ? w.versatileFormula : w.damageFormula) + fmtMod((w.lssDamageAddsAbility4219===false?0:abMod) + magicPlus + styleDmg + rageDamage + (usePowerAtk ? 10 : 0));
                   const rollMode = d.nonProfArmorPenalty && (abKey === 'STR' || abKey === 'DEX') ? 'disadvantage' : 'normal';
                   const legFlag = w.isLegacyWeapon ? 'true' : 'false';
-                  return `<div class="elevated border rounded-xl p-3 flex flex-wrap items-center justify-between gap-2">
+                  return `<div data-weapon82="${esc(w.name)}" data-loc82="${loc}" data-ranged82="${isRangedWep}" data-attack82="${fmtMod(atkBonus)}" data-damage82="${esc(dmgFormula)}" class="elevated border rounded-xl p-3 flex flex-wrap items-center justify-between gap-2">
                     <div class="min-w-0">
                       <div class="flex flex-wrap items-center gap-1.5">
                         <span class="font-bold text-sm">${esc(w.name)}</span>
@@ -14266,7 +14276,7 @@ function createItemSummon29(){const c=getActiveChar(),ctx=window._itemSummon29,i
               <h3 class="font-bold text-base">Классовые ресурсы</h3>
               <div class="space-y-2">${(char.classResources || []).map(r => `<div class="elevated border rounded-xl p-3 flex items-center justify-between gap-2"><div><div class="font-semibold text-sm">${esc(r.name)}</div><div class="text-[11px] text-muted">${r.resetOn === 'short' ? 'КОР. ОТДЫХ' : 'ДЛ. ОТДЫХ'} · ${r.current} / ${r.max}</div></div><div class="flex items-center gap-1.5"><button onclick="adjustResource('${r.id}', -1)" class="px-2.5 py-1 rounded-lg surface border text-xs font-bold">⚡ Тратить</button><button onclick="adjustResource('${r.id}', 1)" class="px-2.5 py-1 rounded-lg surface border text-xs font-bold">+</button></div></div>`).join('')}</div>
             </div>
-            <div class="lg:col-span-12">${renderCompanions31(char)}${renderHealingItems3805(char)}${renderItemEffects44(char)}${renderItemEvents45(char)}${renderItemEvents46(char)}${renderCurses48(char)}${renderArtifacts49(char)}${renderSpecial50(char)}${renderUnique52(char)}${renderCommands55(char)}${renderTable56(char)}${renderWear58(char)}${renderPatches59(char)}${renderTable60(char)}${renderChecks61(char)}${renderSpecial62(char)}${renderSpecial63(char)}${renderSpecial64(char)}${renderSpecial65(char)}${renderSpecial66(char)}${renderSpecial67(char)}${renderSpecial68(char)}${renderSpecial69(char)}${renderSpecial70(char)}${renderSpecial71(char)}${renderProtection72(char)}${renderTableWorkspace73(char)}${renderControl53(char)}${typeof renderChargeMagic74==='function'?renderChargeMagic74(char):''}${renderRodEnergy74(char)}${renderStorage47(char)}${renderSealed47(char)}${renderClassItems44(char)}${renderActiveItems3806(char)}${renderInfusionActions3811(char)}${renderItemSummons29(char)}${renderUniqueMartialMechanics(char)}${renderFighterMechanics(char)}${renderMechanics365(char)}${renderNatureClassMechanics(char)}${renderExpertClassMechanics(char)}${renderSorcererMechanics(char)}${renderArcaneArtificerMechanics(char)}</div>
+            <div class="lg:col-span-12"><div data-mobile82-items>${renderCompanions31(char)}${renderHealingItems3805(char)}${renderItemEffects44(char)}${renderItemEvents45(char)}${renderItemEvents46(char)}${renderCurses48(char)}${renderArtifacts49(char)}${renderSpecial50(char)}${renderUnique52(char)}${renderCommands55(char)}${renderTable56(char)}${renderWear58(char)}${renderPatches59(char)}${renderTable60(char)}${renderChecks61(char)}${renderSpecial62(char)}${renderSpecial63(char)}${renderSpecial64(char)}${renderSpecial65(char)}${renderSpecial66(char)}${renderSpecial67(char)}${renderSpecial68(char)}${renderSpecial69(char)}${renderSpecial70(char)}${renderSpecial71(char)}${renderProtection72(char)}${renderTableWorkspace73(char)}${renderControl53(char)}${typeof renderChargeMagic74==='function'?renderChargeMagic74(char):''}${renderRodEnergy74(char)}${renderStorage47(char)}${renderSealed47(char)}${renderClassItems44(char)}${renderActiveItems3806(char)}${renderInfusionActions3811(char)}${renderItemSummons29(char)}</div><div data-mobile82-classes>${renderUniqueMartialMechanics(char)}${renderFighterMechanics(char)}${renderMechanics365(char)}${renderNatureClassMechanics(char)}${renderExpertClassMechanics(char)}${renderSorcererMechanics(char)}${renderArcaneArtificerMechanics(char)}</div></div>
             ${(() => {
               const lim = getWildShapeLimits(char);
               const prep = char.preparedCreatures || [];
@@ -15153,7 +15163,8 @@ function createItemSummon29(){const c=getActiveChar(),ctx=window._itemSummon29,i
       const itemSpellIds = getActiveItemGrantedSpellIds(c);
       const allSp = getAllSpells();
       const knownIds = [...new Set([...(c.spellsKnown || []), ...itemSpellIds, ...getInnateSpellIds(c), ...Object.keys(subclassPrepared3707(c))])];
-      const known = knownIds.map(id => allSp.find(s => s.id === id)).filter(Boolean);
+      const filter82 = typeof mobile82 !== "undefined" && mobileNav77() ? mobile82.magicFilter : null;
+      const known = knownIds.map(id => allSp.find(s => s.id === id)).filter(sp=>sp && (!filter82 || (sp.actionCat || "action") === filter82));
       const prepSet = new Set([...(c.spellsPrepared || []), ...itemSpellIds, ...getInnateSpellIds(c), ...Object.keys(subclassPrepared3707(c))]);
       const isKnownOnly = Boolean(d.spellLimits?.isKnownOnly);
       const cantrips = known.filter(s => s.level === 0);
@@ -15923,7 +15934,7 @@ function createItemSummon29(){const c=getActiveChar(),ctx=window._itemSummon29,i
       showToast(`Сохранено и применено: ${val}`, 'success'); render();
     }
     function renderSheetBonuses(char, d) {
-      const race = getRace(char); const bg = char.backgroundId === 'custom' ? char.customBackground : getBackground(char); const acc = state.bonusAccordions;
+      const race = getRace(char); const bg = char.backgroundId === 'custom' ? char.customBackground : getBackground(char); const acc = typeof mobileDesign82 === "function" && mobileNav77() ? new Proxy({}, {get:()=>true}) : state.bonusAccordions;
       const classCards = [];
       const subclassCards = [];
       (char.classes || []).forEach(c => {
@@ -16161,7 +16172,7 @@ function createItemSummon29(){const c=getActiveChar(),ctx=window._itemSummon29,i
       changeAbility4210(c,a,1);changeAbility4210(c,b,1);consumeAsi4210(c,asiLevel);
       closeModal(); showToast('Характеристики увеличены!', 'success'); render();
     }
-    function renderBonusSection(key, title, count, isOpen, bodyHtml) { return `<div class="card border rounded-2xl overflow-hidden"><button onclick="state.bonusAccordions['${key}']=!state.bonusAccordions['${key}'];render()" class="w-full px-4 py-3 flex items-center justify-between text-xs font-bold uppercase surface"><span>${title} (${count})</span><i data-lucide="${isOpen ? 'chevron-up' : 'chevron-down'}" class="w-4 h-4"></i></button>${isOpen ? `<div class="p-4 pt-2 space-y-2 border-t border-[var(--border-color)]">${bodyHtml}</div>` : ''}</div>`; }
+    function renderBonusSection(key, title, count, isOpen, bodyHtml) { return `<div data-bonus82="${key}" data-count82="${count}" class="card border rounded-2xl overflow-hidden"><button onclick="state.bonusAccordions['${key}']=!state.bonusAccordions['${key}'];render()" class="w-full px-4 py-3 flex items-center justify-between text-xs font-bold uppercase surface"><span>${title} (${count})</span><i data-lucide="${isOpen ? 'chevron-up' : 'chevron-down'}" class="w-4 h-4"></i></button>${isOpen ? `<div class="p-4 pt-2 space-y-2 border-t border-[var(--border-color)]">${bodyHtml}</div>` : ''}</div>`; }
     function toggleAllBonusAccordions(open) { state.bonusAccordions = { proficiencies: open, class: open, subclass: open, race: open, bg: open, feats: open, removed: open }; render(); }
     function openNewAbilityModal() {
       openModal(`<div class="p-4 border-b border-[var(--border-color)] flex items-center justify-between"><h3 class="font-bold text-lg">Новая способность</h3><button onclick="closeModal()"><i data-lucide="x" class="w-5 h-5"></i></button></div><div class="p-4 grid grid-cols-1 md:grid-cols-2 gap-4"><div class="space-y-3"><input id="naName" type="text" placeholder="Название" oninput="updateNewAbilityPreview()" class="w-full surface border rounded-xl px-3 py-2 text-sm" /><input id="naSource" type="text" value="Homebrew" oninput="updateNewAbilityPreview()" class="w-full surface border rounded-xl px-3 py-2 text-xs" /><textarea id="naDesc" rows="3" placeholder="Описание..." oninput="updateNewAbilityPreview()" class="w-full surface border rounded-xl p-2.5 text-xs"></textarea></div><div><div class="text-xs font-bold uppercase text-muted mb-2">Живой предпросмотр</div><div id="naPreviewBox" class="elevated border rounded-xl p-3.5 text-xs text-muted">Введите данные...</div></div></div><div class="p-4 border-t border-[var(--border-color)] flex justify-end gap-2"><button onclick="closeModal()" class="elevated border px-4 py-2 rounded-xl text-sm">Отмена</button><button onclick="saveNewAbility()" class="accent-bg px-4 py-2 rounded-xl text-sm font-semibold">Создать</button></div>`);
